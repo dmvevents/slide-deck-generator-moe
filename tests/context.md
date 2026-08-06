@@ -18,9 +18,11 @@ pipeline — the half that must never regress regardless of model backend.
   `{anthropic, bedrock, openai}`.
 - **Batch failure isolation** — one job raising becomes an `!ok` GenResult
   instead of sinking the whole batch (the `Provider.generate_batch` contract).
-- **Compose + audit, every subject** — parametrized over all 14 subjects with a
-  bundled `examples/<s>/example_content.json`: fills the template and asserts a
-  real `.pptx` is produced. Documented-clean subjects (`ela`,
+- **Compose + audit, every subject with example content** — parametrized over
+  the **10 subjects** that ship a bundled `examples/<s>/example_content.json`
+  (the `math` and `life_science` pairs have none yet, so they're skipped; a guard
+  test asserts at least 10 are exercised): fills the template and asserts a real
+  `.pptx` is produced. Documented-clean subjects (`ela`,
   `ela_with_unit_intro`, `history`, `it`, `physics`) are **pinned to 0 audit
   findings** — this is the regression tripwire.
 
