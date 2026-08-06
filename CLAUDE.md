@@ -33,6 +33,9 @@ the backend is one env var (`DECK_MODEL_BACKEND`) with no pipeline code change.
    `subjects/<subject>/template.pptx`.
 5. **Audit** — `audit_layout.py:audit_deck()` measures real glyph geometry and
    reports OVERFLOW / COLLISION findings. Advisory (never raises). Clean = `[]`.
+   Complementary: `lint_template.py:lint_deck()` catches the two things the
+   geometry auditor can't — **OFF_CANVAS** boxes (outside the 20×11.25 canvas)
+   and **SCAFFOLD_TEXT** leaks (judge on the composed deck). See `TEMPLATE_FLAWS.md`.
 
 Shared seam used by BOTH the web app (`app.py:run_pipeline`) and the headless
 CLI (`run_batch.py`): `compose_deck()` + `audit_deck_file()`.

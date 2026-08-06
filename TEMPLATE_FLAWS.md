@@ -1,5 +1,15 @@
 # Template Design Flaws — Root Causes for the Design Team
 
+> **Now partly automated.** `lint_template.py` deterministically detects the two
+> flaw classes below that the geometry auditor (`audit_layout.py`) cannot see:
+> **Flaw B (off-canvas boxes)** and **Flaw C (scaffold/placeholder text that
+> leaks into the composed deck)**. Run `python lint_template.py subjects/*/template.pptx`
+> to re-check, or `pytest tests/test_lint_template.py`. The linter reproduces
+> every Flaw-B/C item listed here. **Flaw A (overlaps) and Flaw D (short boxes)
+> still need a designer's judgment** — they surface as COLLISION/OVERFLOW in the
+> geometry auditor and are fixed by hand in PowerPoint. **Math is a full rebuild
+> owned by the Math team** (they are revising the template) — not automated here.
+
 These are structural problems baked into the **original template files** that
 the generation pipeline **cannot** fix on its own. The fitter now guarantees
 readable font sizes and grows/shrinks text within the boxes it's given — but it
