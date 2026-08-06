@@ -1,0 +1,141 @@
+{
+  "_comment": "Project handoff state for an autonomous agent continuing this work. Generated from the actual repository state, not from memory. Pair with AGENT_RUNBOOK.md (human+agent instructions) and README.md. This file is safe to commit: it contains no secrets.",
+  "project": {
+    "name": "MoE Slide Deck Generation Engine",
+    "version": "v9",
+    "owner": "Cameron Maharaj (Cyber Forge Technologies / MoE Trinidad & Tobago)",
+    "purpose": "Convert lesson documents (.docx/.pdf/.txt) into finished, classroom-ready PowerPoint decks. AI writes the slide content; a deterministic CPU engine handles layout, fitting, healing, auditing, and .pptx assembly.",
+    "one_line_architecture": "lesson file -> extract text -> [AI: text->slide JSON] -> fill template -> fit/heal/audit -> .pptx"
+  },
+  "key_principle": "There is exactly ONE dependency on an AI model: a single generation call per lesson (providers.py). Everything else is deterministic and runs on CPU with no GPU. The AI backend is swappable via the DECK_MODEL_BACKEND env var with zero pipeline code changes.",
+  "entrypoints": {
+    "headless_cli": "run_batch.py  (primary entrypoint for agents/automation; no UI)",
+    "web_ui": "app.py  (Flask dashboard on :5000; same engine underneath)",
+    "container": "Dockerfile  (CPU-only image; installs LibreOffice+poppler for QA)"
+  },
+  "model_backends": {
+    "selector_env_var": "DECK_MODEL_BACKEND",
+    "options": {
+      "bedrock": {
+        "sdk": "boto3",
+        "vars": [
+          "AWS_REGION",
+          "DECK_MODEL",
+          "DECK_BEDROCK_MAX_CONCURRENCY?"
+        ],
+        "notes": "Uses Bedrock Converse API; DECK_MODEL is a model id or inference-profile ARN."
+      },
+      "openai": {
+        "sdk": "openai",
+        "vars": [
+          "DECK_OPENAI_BASE_URL",
+          "DECK_OPENAI_API_KEY",
+          "DECK_MODEL",
+          "DECK_OPENAI_CONCURRENCY?"
+        ],
+        "notes": "Any OpenAI-compatible endpoint: vLLM, TGI, SageMaker shim, Azure, OpenAI."
+      },
+      "anthropic": {
+        "sdk": "anthropic",
+        "vars": [
+          "ANTHROPIC_API_KEY",
+          "DECK_MODEL?"
+        ],
+        "notes": "Current dev default; uses native Batch API."
+      }
+    },
+    "common_optional": {
+      "DECK_MAX_TOKENS": "default 64000"
+    }
+  },
+  "file_map": {
+    "app.py": "Flask web UI + shared pipeline functions (schema_for, compose_deck, audit_deck_file, run_pipeline)",
+    "run_batch.py": "Headless CLI entrypoint; supports local folders and s3:// in/out and --manifest",
+    "providers.py": "Swappable AI backend abstraction (bedrock/openai/anthropic) behind get_provider()",
+    "fill_logic.py": "Shared helpers: set_lines, save_deck, load_fonts_from_template, mark_role, find_photo_frame",
+    "fit_text.py": "The text FITTER: real-font measurement, 22pt body floor, grow-box-before-shrink, round-down sizing",
+    "heal_template.py": "Template overlap REPAIR tool; run once per template with --inplace; guardrailed",
+    "audit_layout.py": "Deterministic layout AUDITOR (QA gate); detects OVERFLOW and COLLISION; exit 1 on findings",
+    "validate_and_fix.py": "Optional per-field length shortening via the provider abstraction",
+    "image_assets.py": "Pull images from a manifest/repo into photo slots",
+    "box_capacity.py": "Measure how much text a template box holds",
+    "subjects/<name>/schema.json": "WHAT content to generate (the AI contract: slides, fields, char limits)",
+    "subjects/<name>/template.pptx": "The visual DESIGN (a real editable PowerPoint; style lives here, not in code)",
+    "subjects/<name>/fill.py": "WIRING: maps generated fields -> named template boxes",
+    "examples/<name>/": "Sample content + sample outputs per subject",
+    "docs/": "architecture, generation rules, template authoring guide",
+    "AGENT_RUNBOOK.md": "Full run + extend instructions for humans and agents",
+    "TEMPLATE_FLAWS.md": "Known template-level design flaws that need .pptx edits (not code-fixable)",
+    "DEPLOY.md": "Deployment specifics"
+  },
+  "subject_status": {
+    "_legend": "findings = layout issues on the example deck via audit_layout.py. 0 = clean. Findings are template-geometry issues, not code bugs; see TEMPLATE_FLAWS.md.",
+    "ready": {
+      "ela": {
+        "findings": 0
+      },
+      "ela_with_unit_intro": {
+        "findings": 0
+      },
+      "geography": {
+        "findings": 1
+      },
+      "history": {
+        "findings": 0
+      },
+      "integrated_science": {
+        "findings": 1
+      },
+      "it": {
+        "findings": 0
+      },
+      "physics": {
+        "findings": 0
+      },
+      "chemistry": {
+        "findings": 4
+      },
+      "social_studies": {
+        "findings": 2
+      },
+      "spanish": {
+        "findings": 2
+      }
+    },
+    "not_ready": {
+      "life_science": "no example content; untested end-to-end",
+      "life_science_with_unit_intro": "no example content; untested end-to-end",
+      "math": "template needs rebuild (55-box decorative grid breaks the healer); parked",
+      "math_with_unit_intro": "template needs rebuild; parked"
+    }
+  },
+  "guarantees_enforced": {
+    "body_font_floor_pt": 22,
+    "annotation_font_floor_pt": 14,
+    "notes": "Body text never renders below 22pt. Only captions/annotations/buttons may go smaller. If content cannot fit at 22pt after growing the box into free space, it is a TEMPLATE problem (see TEMPLATE_FLAWS.md), reported honestly rather than crushed."
+  },
+  "known_constraints_do_not_rediscover": [
+    "Do NOT hardcode font sizes in fill.py; a past Pt(16) override silently defeated the fitter. Let set_lines/save_deck size text.",
+    "Auto image placement cannot distinguish decorative template art from empty photo slots. Intended path: NAME real photo slots in templates and place images only into those.",
+    "Template-level flaws (boxes off-slide, too short, leftover placeholder text) are NOT code-fixable; they require editing the .pptx. Current list in TEMPLATE_FLAWS.md.",
+    "The healer must skip structured layouts (checklists, dialogue, decorative grids); it is guardrailed to <=6 fixes/slide. math_with_unit_intro slide 1 broke it (721 false fixes) before guardrails."
+  ],
+  "open_work": [
+    "Wire images from the asset repo into named photo slots (plumbing exists in image_assets.py; needs a PHOTO_SLOT naming convention in templates).",
+    "Fix the ~10 remaining template-geometry findings listed in TEMPLATE_FLAWS.md (design edits, not code).",
+    "Rebuild math and math_with_unit_intro templates.",
+    "Add + validate life_science and life_science_with_unit_intro (need sample content).",
+    "Confirm output quality against Anton's chosen model backend on one subject/one unit before scaling."
+  ],
+  "how_to_verify_after_a_run": [
+    "Read run_report.json in the output location: per-file status (ok/generation_failed/compose_failed) + audit_findings counts.",
+    "Re-audit any deck: python audit_layout.py path/to/deck.pptx (CLEAN or a findings list; exit 1 on findings).",
+    "OVERFLOW = text taller than its box; COLLISION = two text boxes overlapping."
+  ],
+  "provenance": {
+    "generated_by": "handoff snapshot from working repository state",
+    "audit_state_verified": true,
+    "safe_to_commit": true,
+    "contains_secrets": false
+  }
+}

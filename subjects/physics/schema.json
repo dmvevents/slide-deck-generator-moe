@@ -1,0 +1,51 @@
+{
+  "schema": {
+    "note": "Built from the Forces and Energy (Newton's Laws) sample. Design style guide slide removed. Slide 1 is real fillable unit-intro content, not a decorative cover. Slide 20 (Thank You) is generic closing boilerplate, left static -- no schema entry. This sample bundles a whole unit (multiple concepts) into one deck, similar to the Chemistry template.",
+    "slides": [
+      { "slide_type": "unit_intro", "fields": {
+        "title": "max 25 chars", "subtitle": "max 30 chars",
+        "hook_text": "max 250 chars" } },
+      { "slide_type": "unit_goal", "fields": {
+        "goal_statement": "max 150 chars", "journey_text": "max 250 chars" } },
+      { "slide_type": "key_vocabulary", "fields": {
+        "intro_text": "max 150 chars",
+        "terms": "array of up to 6 {term, definition (max 100 chars)}" } },
+      { "slide_type": "bridge_back", "fields": {
+        "intro_text": "max 250 chars",
+        "recap_text": "max 250 chars" } },
+      { "slide_type": "concept_intro", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "body": "max 400 chars" } },
+      { "slide_type": "concept_with_sidebar", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "body": "max 300 chars",
+        "sidebar_label": "max 40 chars", "sidebar_body": "max 300 chars" },
+        "repeat_for": ["Types of Forces", "Gravity & Weight", "Friction & Resistance -- 3 total"] },
+      { "slide_type": "newtons_law", "fields": {
+        "law_number_word": "e.g. 'FIRST', 'SECOND', 'THIRD'",
+        "body": "max 350 chars",
+        "key_facts_label": "optional, max 30 chars -- null if this law has no facts box",
+        "key_facts_body": "optional, max 300 chars -- null if this law has no facts box" },
+        "repeat_for": ["First Law", "Second Law (no key facts box in template)", "Third Law"] },
+      { "slide_type": "activity", "fields": {
+        "activity_number": "e.g. '1', '2'",
+        "intro_text": "max 250 chars",
+        "subtitle": "max 40 chars",
+        "body_list": "max 350 chars -- items/scenarios for the activity" },
+        "repeat_for": ["Activity 1", "Activity 2"] },
+      { "slide_type": "summary_block", "fields": {
+        "body": "max 500 chars -- a combined review of the key concepts" } },
+      { "slide_type": "quiz", "fields": {
+        "intro_text": "max 200 chars", "questions": "array of up to 4 quiz questions" } },
+      { "slide_type": "matching_activity", "fields": {
+        "body": "max 400 chars -- instructions plus the terms/definitions to match" } },
+      { "slide_type": "fill_in_blank", "fields": {
+        "sentences": "max 400 chars -- numbered sentences with blanks",
+        "word_bank": "array of up to 6 words" } },
+      { "slide_type": "reflect", "fields": {
+        "intro_text": "max 200 chars", "questions": "array of up to 3 reflection questions" } },
+      { "slide_type": "unit_summary", "fields": {
+        "body": "max 400 chars -- checkmark-style summary of the unit" } }
+    ]
+  }
+}

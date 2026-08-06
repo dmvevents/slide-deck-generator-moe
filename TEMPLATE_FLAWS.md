@@ -1,0 +1,176 @@
+# Template Design Flaws — Root Causes for the Design Team
+
+These are structural problems baked into the **original template files** that
+the generation pipeline **cannot** fix on its own. The fitter now guarantees
+readable font sizes and grows/shrinks text within the boxes it's given — but it
+cannot move a box that a designer placed in the wrong spot, separate two boxes a
+designer stacked on top of each other, or invent space that isn't on the slide.
+
+Each item below needs a **one-time edit in PowerPoint to the template**, after
+which every deck generated from it is permanently fixed.
+
+Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
+
+---
+
+## Summary
+
+| Template | Status | Flaws needing template edits |
+|---|---|---|
+| **ela** | ✅ clean | none |
+| **ela_with_unit_intro** | ✅ clean | none |
+| **geography** | ✅ clean | none |
+| **history** | ✅ clean | none |
+| **it** | ✅ clean | none |
+| **chemistry** | ⚠ 5 | 3 overlaps, 2 off-slide buttons, 1 crowded closing box |
+| **social_studies** | ⚠ 3 | 2 overlaps, 1 scaffold-text leak |
+| **spanish** | ⚠ 3 | 1 overlap, 1 off-slide label, 1 short box |
+| **integrated_science** | ⚠ 2 | 1 off-slide button, 1 crowded closing box |
+| **physics** | ⚠ 1 | 1 off-slide button |
+| **math / math_with_unit_intro** | ⛔ parked | full rebuild by team (see note) |
+| **life_science / …_unit_intro** | ❓ untested | no sample content yet — audit after content exists |
+
+Everything below is a **template geometry problem**, not a pipeline problem.
+
+---
+
+## Flaw type A — Boxes stacked on top of each other (overlaps)
+
+Two text boxes occupy the same space, so their text prints on top of each other.
+The auto-healer fixes the *simple* case (a two-word split title like "MRS"+"GREN"),
+but it deliberately refuses to touch these because they sit inside structured
+card/label layouts where an automatic move could break the design. **A designer
+needs to nudge one box clear of the other.**
+
+**chemistry**
+- **Slide 14** — "Interactive Section" slide. The red heading **"BUILD & TEST!"**
+  sits on top of the body line "Time to put your knowledge into action…", AND the
+  **"QUIZ CHALLENGE"** card title overlaps its own card body ("Test your knowledge
+  with…"). Two separate collisions on one slide. *(TextBox 17×18, largest overlap in the set.)*
+- **Slide 15** — a heading/body pair overlaps (TextBox 19×20).
+- **Slide 18** — closing slide, the **"FOR LEARNING!"** split-title fragment overlaps
+  a decorative graphic bottom-right (TextBox 17×18).
+
+**social_studies**
+- **Slide 1** — title area, TextBox 5 overlaps TextBox 11.
+- **Slide 9** — "Inquiry and Exploration", TextBox 5 overlaps TextBox 8 (faint ghosted
+  duplicate of the opening words, top-left).
+
+**spanish**
+- **Slide 2** — the bold question **"What do you say when greeting…"** is printed
+  directly on top of the body text **"In Spanish just like in English…"**. The
+  question box and body box are stacked (TextBox 6×7, the worst overlap measured —
+  area 13,057). This is the most visible overlap in the whole set.
+
+> **Fix:** in each template, select the lower/body box and move it down (or shrink
+> the heading box) so the two no longer occupy the same vertical band. ~2 min each.
+
+---
+
+## Flaw type B — Buttons / labels pushed off the slide edge
+
+These boxes sit partly or entirely **outside the 20×11.25 canvas**, so their text
+is cut off or completely invisible. Almost always a nav button or section label
+that was dragged past the edge.
+
+**chemistry**
+- **Slide 4** — a **"BACK"** button at x=17.4 in, 7 in wide → extends to **24.4 in**,
+  i.e. **4.4 in off the right edge**. Mostly invisible. (TextBox 15)
+- **Slide 17** — a button at x=16.5 in, 6 in wide → extends to 22.5 in, **2.5 in off
+  the right edge**. (TextBox 13)
+
+**integrated_science** and **physics** (they share this template family)
+- **Slide 20** (closing) — a label at x=18.6 in, 3.1 in wide → extends to 21.7 in,
+  **1.7 in off the right edge**. (TextBox 18)
+
+**spanish**
+- **Slide 2** — a **"SECTION 1.2"** label parked at **x = −71.7 in**. It's 71 inches
+  off the *left* edge — completely invisible in every deck. Clearly a stray box that
+  got dragged far off-canvas at some point. (TextBox 5)
+
+> **Fix:** select each box and drag it back onto the slide (or delete the stray
+> SECTION 1.2 box if it's not meant to show). ~1 min each.
+
+---
+
+## Flaw type C — Scaffold / placeholder text left in the template
+
+Template instruction text that was never removed. When the content generator
+doesn't fill that specific box, the placeholder shows through in the final deck.
+
+**social_studies**
+- **Slide 9** — a media-placeholder box still contains
+  **"Insert Image / Video / Simulation Here — Keep media inside this frame so text
+  remains…"**. It currently renders faint/white inside the dashed box, but the text
+  is still in the file and can surface depending on how the deck is opened. (TextBox 11)
+
+> **Fix:** clear the placeholder text from the box in the template (leave the box
+> itself — it's exactly where a repo image should be dropped). ~1 min.
+> **Note:** this same dashed box is the natural target for the image-pull feature —
+> see the images note at the end.
+
+---
+
+## Flaw type D — Boxes too small / too low for their content
+
+A box that is physically too short for the text it receives at the 22 pt minimum,
+**and** is boxed in (by a neighbour or the slide edge) so the pipeline can't grow
+it. The pipeline holds the 22 pt readability line rather than crushing the text,
+so instead the text slightly overshoots the box. The real fix is a taller box or
+less content.
+
+**spanish**
+- **Slide 2** — the question box **"What do you say when greeting any member of your
+  family in the morning?"** is only **0.5 in tall** (room for one line) but the
+  question runs two lines. Needs ~0.4 in more height; only 0.1 in is free. (TextBox 6)
+  *(Note: this box is also half of the Flaw-A overlap on the same slide — fixing the
+  overlap by moving the body box down also frees the room this box needs. One edit
+  solves both.)*
+
+**chemistry — slide 18** and **integrated_science — slide 20** (closing slides)
+- The **"Thank you for learning with us! Any questions? Take a moment to write
+  down…"** body box sits near the slide bottom (y ≈ 9.4–9.6 in) and needs ~0.4 in
+  more height than the ~0.2–0.3 in of free space below it. Borderline — it reads
+  acceptably in the render, but it's within a hair of clipping and has no growth
+  room. Safer to make the box ~0.5 in taller (there is empty canvas above it) or
+  trim the closing message.
+
+> **Fix:** make these boxes ~0.5 in taller (pull the top edge up — there's empty
+> space above all of them), or shorten the content. ~2 min each.
+
+---
+
+## Special note — MATH templates (parked)
+
+`math` and `math_with_unit_intro` are **not** in the fixable list. Their slide 1
+contains a **decorative grid of ~55 text boxes** (many just holding "1" or "x"),
+which is a fundamentally different structure from the other subjects. The
+auto-healer misread it catastrophically (it tried 721 "fixes"). These should be
+**rebuilt from scratch by the team** using the same box structure as a working
+subject (e.g. integrated_science) rather than patched. Until then they are
+excluded from generation.
+
+---
+
+## Not a flaw (things that look wrong but aren't)
+
+- **ELA "Steps:" text** ("…Draw or insert an image of them in the top right
+  corner…") is **real generated lesson content**, not scaffold. Leave it.
+- The **decorative background art** (atoms, flasks, microscopes, phone graphics)
+  overlapping *nothing* is intentional design. The pipeline leaves it alone.
+- Boxes that appeared "off-slide" in a first pass but sit inside groups
+  (many IT slide-9 hint boxes, most social_studies boxes) are actually **on-slide**
+  once group transforms are accounted for. Verified — not flaws.
+
+---
+
+## About images (related, for planning)
+
+Every template has 13–60 picture-fill shapes, but **most are decorative template
+art that must stay** (the microscope, the flasks, the phone illustration). The
+pipeline can't reliably tell "decorative illustration" from "empty photo slot"
+on its own. The clean path — separate from the flaws above — is for the team to
+**mark true photo slots** in the templates with a naming convention (e.g. name the
+shape `PHOTO_SLOT`). The social_studies slide-9 dashed media box is a perfect
+example of an intended photo slot. Once slots are named, the pipeline drops repo
+images into exactly those and nothing else.

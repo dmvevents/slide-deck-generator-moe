@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+api_key.txt
+*.env
+uploads/
+results/
+output/
+processed/
+content/
+raw_content/
+batches/

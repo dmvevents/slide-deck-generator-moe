@@ -1,0 +1,72 @@
+{
+  "slides": [
+    { "slide_type": "unit_intro", "fields": {
+      "unit_label": "Unit 1", "title": "What is History?",
+      "hook_story": "Imagine finding an old, dusty photograph inside a box at your grandparent's house. You hold a small piece of the past in your hands.",
+      "hook_question": "How did that street look 50 years ago, and how do we know?" } },
+    { "slide_type": "prior_knowledge", "fields": {
+      "recap_text": "You already use time-related words every day. You know what you ate for breakfast this morning, and you know what you plan to do tomorrow -- that's already history in the making." } },
+    { "slide_type": "objectives", "fields": {
+      "intro_line": "By the end of this lesson, you will be able to:",
+      "outcomes": ["Define the terms past, present, and future.", "Apply the past, present, and future to a simple timeline using Trinidad and Tobago examples.", "Define history.", "Outline the importance of History to yourself.", "Explain how History is relevant to Trinidad and Tobago using specific examples.", "Explain the importance of studying History."] } },
+    { "slide_type": "concept_intro", "fields": {
+      "title": "What is History?",
+      "body": "History is the study of people, events, and changes over time using evidence such as documents, photographs, and oral accounts." } },
+    { "slide_type": "concept_two_part", "fields": {
+      "title": "Understanding Time: Past, Present, and Future",
+      "body1": "To study history, we must organise time. We divide time into three main categories: past, present, and future.",
+      "body2": "Historians organise the past using a timeline. A timeline is a line that shows events in the order they happened." } },
+    { "slide_type": "worked_example", "fields": {
+      "title": "Creating a Timeline",
+      "scenario_intro": "Let us look at a student named John Will. He lives in San Fernando. We can place events from his life on a timeline.",
+      "scenario_breakdown": "Past: John was born in 2011. Present: John is sitting in his Form 1 class today. Future: John will graduate secondary school in a few years.",
+      "explanation": "If we draw a timeline, we place 2011 on the far left. We place today in the middle, and the future events on the right." } },
+    { "slide_type": "personal_relevance", "fields": {
+      "title": "Why People Study History?",
+      "body": "People study history to learn how human actions cause changes. When we understand the past, we can understand the present better.",
+      "subtitle": "Why History Matters to Me?",
+      "personal_body": "History matters to you personally. Your personal history tells the story of who you are and where your family came from." } },
+    { "slide_type": "local_relevance", "fields": {
+      "title": "Why History Matters to Trinidad and Tobago?",
+      "body": "History is extremely important to our country. Trinidad and Tobago has a rich and varied history shaped by many different peoples and events.",
+      "example_body": "The Pitch Lake is a natural wonder. Studying its history tells us about how it formed and how it has been used for centuries.",
+      "example_caption": "The Pitch Lake in La Brea" } },
+    { "slide_type": "reading_passage", "fields": {
+      "title": "The Invention of the Steelpan",
+      "hook_sentence": "\"Trinidad and Tobago became an independent nation in 1962.\"",
+      "body": "The steelpan was created in the 20th century. By studying its history, we can understand how Trinbagonian culture developed its own unique instrument.",
+      "fact_snippet": "The steelpan is widely recognised as the only new acoustic musical instrument invented in the 20th century." } },
+    { "slide_type": "qa_pair", "fields": {
+      "question": "Read this sentence: \"Trinidad and Tobago became an independent nation in 1962.\" Is this describing the past, present, or future?",
+      "answer": "The past. It describes an event that has already happened." } },
+    { "slide_type": "evidence_discussion", "fields": {
+      "opening_scenario": "Imagine you woke up tomorrow and everyone in your town had forgotten everything that happened before today. How would that feel?",
+      "subtitle1": "Evidence analysis: Clues from the Past",
+      "body1": "Historians cannot guess what happened. They need evidence -- documents, artefacts, photographs, and oral accounts -- to piece together the past.",
+      "subtitle2": "Real world Caribbean connection",
+      "body2": "The Caribbean region shares a deep history. Many islands experienced migration, colonisation, and the growth of unique local cultures." } },
+    { "slide_type": "skill_builder", "fields": {
+      "items_list": "Event A: You started Form 1. (Present) | Event B: Indigenous Caribbean peoples settled the islands. (Past) | Event C: A new school building opens next year. (Future)",
+      "instructions": "Below are three historical events related to Trinidad and Tobago. Your job is to place them in the correct order.",
+      "task_label": "Task 1: The Trinidad and Tobago Timeline Activity",
+      "steps": "Step 1: Identify the oldest event. This happened longest ago. Step 2: Identify what is happening now. Step 3: Identify what hasn't happened yet.",
+      "closing_check": "Does that make sense so far? You just used historical reasoning to sequence real events." } },
+    { "slide_type": "qa_pair", "fields": {
+      "question": "Below are three historical events related to Trinidad and Tobago. Your job was to place them in the correct order -- what's the correct sequence?",
+      "answer": "1. Event B (Oldest / Past) 2. Event A (Now / Present) 3. Event C (Not yet / Future)" } },
+    { "slide_type": "vocabulary", "fields": {
+      "terms": [
+        {"term": "History", "definition": "The study of people, events, and changes over time using evidence."},
+        {"term": "Past", "definition": "Events that have already happened."},
+        {"term": "Present", "definition": "Events that are happening right now."},
+        {"term": "Future", "definition": "Events that have not happened yet."},
+        {"term": "Timeline", "definition": "A line used to show events in the exact order they happened."}
+      ] } },
+    { "slide_type": "closing_recap", "fields": {
+      "takeaways": [
+        "Studying history is important because it connects us to our personal identity and community.",
+        "History is the evidence-based study of the past that helps us understand the present."
+      ],
+      "reflection_prompt": "Think of one tradition your family celebrates. How far back do you think it goes?" } }
+  ]
+}

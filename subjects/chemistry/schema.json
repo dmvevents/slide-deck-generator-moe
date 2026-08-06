@@ -1,0 +1,49 @@
+{
+  "schema": {
+    "note": "Built from the Atoms/Elements/Molecules sample. Unlike most other subjects, this sample's natural unit is a WHOLE UNIT with 3 sub-sections bundled into one 18-slide deck (9.1, 9.2, 9.3 pattern: divider + content + activity, repeated 3x), not a single section. No cover slide to remove -- slide 1 is real fillable unit-intro content, not decorative. Slide 18 (Thank You) is generic closing boilerplate, left as static template default -- no schema entry.",
+    "slides": [
+      { "slide_type": "unit_intro", "fields": {
+        "unit_number": "e.g. '9.0'", "title_line1": "max 30 chars", "title_line2": "max 30 chars",
+        "section_label": "e.g. 'Chemistry Unit Introduction'",
+        "hook_text": "max 300 chars -- an inviting intro to the unit" } },
+      { "slide_type": "unit_goal", "fields": {
+        "goal_statement": "max 100 chars -- the 'My Goal' line",
+        "journey_text": "max 250 chars -- broader framing of what the unit covers" } },
+      { "slide_type": "objectives", "fields": {
+        "outcomes": "array of exactly 3 short learning-outcome bullets" } },
+      { "slide_type": "bridge_back", "fields": {
+        "recap_text": "max 300 chars -- what the previous section covered",
+        "key_takeaways": "max 250 chars" } },
+      { "slide_type": "subsection_divider", "fields": {
+        "subsection_number": "e.g. '9.1'", "title_line1": "max 25 chars", "title_line2": "max 25 chars",
+        "hook_text": "max 200 chars" },
+        "repeat_for": ["9.1", "9.2", "9.3 -- one divider per sub-section"] },
+      { "slide_type": "subsection_content", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "intro_text": "max 300 chars",
+        "key_facts_label": "max 40 chars -- varies per topic, e.g. 'Key Facts to Remember' or 'Memory Tips'",
+        "key_facts": "array of up to 5 short fact bullets" },
+        "repeat_for": ["one per sub-section, matching subsection_divider order"] },
+      { "slide_type": "activity", "fields": {
+        "activity_number": "e.g. '9.1'",
+        "intro_text": "max 200 chars",
+        "task_title": "max 40 chars",
+        "task_body": "max 300 chars -- the actual instructions/items for the activity" },
+        "repeat_for": ["one per sub-section, matching subsection_divider order"] },
+      { "slide_type": "interactive_section", "fields": {
+        "intro_text": "max 250 chars",
+        "simulation_title": "max 40 chars", "simulation_body": "max 200 chars",
+        "quiz_title": "max 30 chars", "quiz_body": "max 200 chars" } },
+      { "slide_type": "learning_checklist", "fields": {
+        "unit_number": "e.g. '(9.0)'",
+        "items": "array of exactly 3 'I can...' statements" } },
+      { "slide_type": "quick_recap", "fields": {
+        "unit_number": "e.g. '(9.0)'",
+        "topic_labels": "array of exactly 3 short topic tags matching the 3 sub-sections",
+        "points": "array of exactly 3 short recap statements, matching topic_labels order" } },
+      { "slide_type": "next_section_teaser", "fields": {
+        "body": "max 200 chars -- what's coming in the next unit",
+        "get_ready_body": "max 150 chars" } }
+    ]
+  }
+}

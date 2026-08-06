@@ -1,0 +1,54 @@
+{
+  "schema": {
+    "note": "Same lesson content as the base 'math' template, PLUS 3 unit-level slides at the front: a subject cover, a Learning Outcome page, and a unit Introduction page. Use this variant ONLY for the FIRST lesson generated in a new Math unit -- generating it for every lesson would repeat the front matter on every deck. The whole-book Tables of Contents from the source file are intentionally not included (they list the entire Form 1 curriculum, not a single unit, and can't be generated from one lesson).",
+    "slides": [
+      { "slide_type": "unit_cover", "fields": {
+        "form_label": "e.g. 'Form 1' -- the form/grade label under the MATHEMATICS title (default 'Form 1')" } },
+
+      { "slide_type": "learning_outcome", "fields": {
+        "unit_label": "e.g. 'Unit 1' -- the unit number label shown on every page (default 'Unit 1')",
+        "unit_topic": "max 30 chars -- the unit topic, e.g. 'Whole Numbers'",
+        "outcome_intro": "max 90 chars -- the lead-in line, e.g. 'Students will be able to differentiate between or among'",
+        "outcomes": "array of up to 5 short outcome strings, e.g. '(a) rectangular, triangular and square numbers,'",
+        "keywords": "max 160 chars -- a summary line of the key sub-topics covered" } },
+
+      { "slide_type": "introduction", "fields": {
+        "body": "max 600 chars -- an inviting introduction to the unit and what students will learn" } },
+
+      { "slide_type": "key_concepts", "fields": {
+        "title": "max 40 chars -- e.g. 'Key Concepts'",
+        "concepts": "array of up to 5 short 'Term: definition' strings" } },
+
+      { "slide_type": "vocabulary", "fields": {
+        "title": "max 40 chars -- e.g. 'Vocabulary & Symbols'",
+        "terms": "array of up to 9 {term (max 24 chars), definition (max 90 chars)}" } },
+
+      { "slide_type": "concept_compare", "fields": {
+        "title": "max 45 chars -- e.g. 'Odd and Even Numbers'",
+        "a_heading": "max 24 chars", "a_body": "max 260 chars",
+        "b_heading": "max 24 chars", "b_body": "max 260 chars" } },
+
+      { "slide_type": "concept_explain", "fields": {
+        "title": "max 45 chars -- e.g. 'Prime and Composite Numbers'",
+        "body": "max 520 chars -- the full explanation" } },
+
+      { "slide_type": "number_types", "fields": {
+        "title": "max 55 chars",
+        "left_body": "max 320 chars -- explanation (left block)",
+        "right_body": "max 320 chars -- worked list or examples (right block)" } },
+
+      { "slide_type": "examples", "fields": {
+        "title": "max 40 chars",
+        "a_heading": "max 24 chars", "a_body": "max 300 chars",
+        "b_heading": "max 24 chars", "b_body": "max 300 chars" } },
+
+      { "slide_type": "practice", "fields": {
+        "title": "max 40 chars",
+        "questions": "array of up to 5 short question strings" } },
+
+      { "slide_type": "history", "fields": {
+        "title": "max 45 chars",
+        "entries": "array of up to 6 {era (max 12 chars), description (max 120 chars)} in chronological order" } }
+    ]
+  }
+}

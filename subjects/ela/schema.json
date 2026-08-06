@@ -1,0 +1,47 @@
+{
+  "schema": {
+    "slides": [
+      { "slide_type": "objectives", "fields": {
+        "goal_statement": "max 150 chars -- the 'My Goal' line",
+        "outcomes": "array of up to 4 short bullet strings -- the 'By the End' list" } },
+      { "slide_type": "bridge_back", "fields": {
+        "recap_text": "max 300 chars -- links previous unit to this one" } },
+      { "slide_type": "vocab", "fields": {
+        "terms": "array of {term, definition (max 100 chars), example} -- up to 6 entries" } },
+      { "slide_type": "mistake_spotter", "fields": {
+        "mistakes": "array of {mistake, example, why, fix, revision} -- up to 2 entries" } },
+      { "slide_type": "main_lesson_step", "fields": {
+        "step_label": "e.g. 'Step 1:'",
+        "step_title": "max 40 chars",
+        "step_body": "max 350 chars",
+        "image_ref": "asset_id if this step references a diagram, else null" },
+        "repeat_for": ["each numbered step in the Main Lesson section"] },
+      { "slide_type": "pre_reading", "fields": {
+        "purpose": "max 200 chars", "world_reminder": "max 200 chars",
+        "vocab_preview": "array of {term, definition} up to 4",
+        "quick_prediction": "max 150 chars" } },
+      { "slide_type": "poem_text", "fields": {
+        "title": "poem title", "stanzas": "array of stanza strings, split for slide readability" } },
+      { "slide_type": "comprehension_qa", "fields": {
+        "questions": "array of {question, answer} -- up to 6" } },
+      { "slide_type": "mini_practice", "fields": {
+        "mode": "modeled | guided | independent",
+        "task": "max 200 chars", "content": "max 400 chars", "answer": "max 200 chars" },
+        "repeat_for": ["each lettered part (a, b, c) in Mini Practice"] },
+      { "slide_type": "check_understanding", "fields": {
+        "questions": "array of {question, answer} -- up to 3" } },
+      { "slide_type": "portfolio_project", "fields": {
+        "title": "max 60 chars", "purpose": "max 200 chars",
+        "steps": "array of up to 5 short strings", "example": "max 200 chars" } },
+      { "slide_type": "closing_recap", "fields": {
+        "checklist": "array of up to 5 short strings",
+        "recap_points": "array of up to 4 short strings",
+        "reflect_prompt": "max 150 chars" } },
+      { "slide_type": "answer_key_entry", "fields": {
+        "number": "the question number, integer",
+        "question": "restate the comprehension question",
+        "answer": "the full answer with textual evidence, max 300 chars" },
+        "repeat_for": ["each comprehension_qa question -- up to 6 entries, one per slide"] }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": {
+    "note": "Built from the 'Fundamentals of Science' sample (MRS GREN / seven characteristics of living things). This is Integrated Science content -- foundational Form 1-3 science, distinct from Biology. Style guide slide removed. Whole-unit template like Chemistry/Physics, no _with_unit_intro variant. Slide 20 (Thank You) left static.",
+    "slides": [
+      { "slide_type": "unit_intro", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "subtitle": "max 40 chars", "hook_text": "max 300 chars" } },
+      { "slide_type": "unit_goal", "fields": {
+        "goal_statement": "max 150 chars", "journey_text": "max 200 chars" } },
+      { "slide_type": "key_vocabulary", "fields": {
+        "intro_text": "max 150 chars",
+        "terms": "array of up to 6 {term, definition (max 100 chars)}" } },
+      { "slide_type": "bridge_back", "fields": {
+        "intro_text": "max 250 chars", "recap_text": "max 250 chars" } },
+      { "slide_type": "concept_intro", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "body": "max 400 chars" } },
+      { "slide_type": "mrs_gren_intro", "fields": {
+        "body": "max 200 chars",
+        "subtitle": "e.g. 'The Seven Life Processes'",
+        "processes_list": "max 400 chars -- M/R/S/G/R/E/N spelled out" } },
+      { "slide_type": "life_process_pair", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "body": "max 300 chars",
+        "key_facts_label": "optional, max 30 chars -- null if this pair has no facts box",
+        "key_facts_body": "optional, max 300 chars -- null if this pair has no facts box" },
+        "repeat_for": ["Movement & Respiration", "Sensitivity & Growth (no key facts box)", "Reproduction & Excretion"] },
+      { "slide_type": "nutrition_concept", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "body": "max 300 chars", "subtitle": "max 40 chars", "types_body": "max 300 chars" } },
+      { "slide_type": "living_vs_nonliving", "fields": {
+        "title_line1": "max 20 chars", "title_line2": "max 20 chars",
+        "body": "max 300 chars", "subtitle": "max 40 chars", "examples_body": "max 300 chars" } },
+      { "slide_type": "activity", "fields": {
+        "activity_number": "e.g. '1', '2'",
+        "intro_text": "max 250 chars", "subtitle": "max 40 chars",
+        "body": "max 400 chars" },
+        "repeat_for": ["Activity 1", "Activity 2"] },
+      { "slide_type": "mrs_gren_summary", "fields": {
+        "body": "max 500 chars -- reviews all 7 characteristics" } },
+      { "slide_type": "quiz", "fields": {
+        "intro_text": "max 200 chars", "questions": "array of up to 4 quiz questions" } },
+      { "slide_type": "matching_activity", "fields": {
+        "body": "max 400 chars -- instructions plus the terms/definitions to match" } },
+      { "slide_type": "fill_in_blank", "fields": {
+        "sentences": "max 400 chars", "word_bank": "array of up to 6 words" } },
+      { "slide_type": "reflect", "fields": {
+        "intro_text": "max 200 chars", "questions": "array of up to 3 reflection questions" } },
+      { "slide_type": "unit_summary", "fields": {
+        "body": "max 400 chars -- checkmark-style summary" } }
+    ]
+  }
+}

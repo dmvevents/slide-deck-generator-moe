@@ -1,0 +1,27 @@
+{
+  "schema": {
+    "note": "Built from IT_Flipbook_Design (Ergonomics and Computer Use, Health & Safety strand). Cover slide and the design color-reference slide have been removed from the template entirely -- not lesson content. IMPORTANT: the source sample had all 39 text boxes set to a risky autofit mode that silently clips overflow text instead of resizing -- fixed at the template level (now shrinks font instead of clipping), but keep an eye on generated content length for readability.",
+    "slides": [
+      { "slide_type": "strand_divider", "fields": {
+        "strand_title": "max 60 chars -- the strand/topic name", "unit_label": "e.g. 'Unit 1'" },
+        "repeat_for": ["one per strand/topic divider needed -- usually just 1 for the strand this lesson belongs to"] },
+      { "slide_type": "objectives", "fields": {
+        "title": "max 50 chars -- lesson topic title",
+        "intro_line": "e.g. 'By the end of this lesson, you will be able to:'",
+        "outcomes": "array of up to 5 short outcome bullets" } },
+      { "slide_type": "introduction", "fields": {
+        "body": "max 400 chars -- a relatable hook introducing the topic" } },
+      { "slide_type": "real_world_application", "fields": {
+        "scenario": "max 400 chars -- a concrete real-world scenario applying the concept" },
+        "repeat_for": ["each Real-World Application slide -- this template has 3"] },
+      { "slide_type": "concept_examples_grid", "fields": {
+        "heading": "max 40 chars -- the overarching concept name",
+        "examples": "array of exactly 3 {label, body (max 150 chars)} -- specific examples of the concept" } },
+      { "slide_type": "guided_practice", "fields": {
+        "scenarios": "array of exactly 3 {hint, scenario, question} -- each max 200 chars" } },
+      { "slide_type": "independent_practice", "fields": {
+        "statement_type": "e.g. 'True or False'",
+        "statements": "array of up to 4 statements for students to evaluate (max 150 chars each)" } }
+    ]
+  }
+}

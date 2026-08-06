@@ -1,0 +1,7 @@
+{
+  "objectives.goal_statement": {"slide_index": 0, "box_name": "TextBox 3"},
+  "objectives.outcomes": {"slide_index": 0, "box_name": "TextBox 4"},
+  "bridge_back.recap_text": {"slide_index": 2, "box_name": "TextBox 4"},
+  "vocab.terms": {"slide_index": 3, "box_name": "TextBox 4"},
+  "_comment": "Built with box_capacity.py's audit_template(). Extend this file with one entry per schema field that maps to a single text box. Array/object fields (like 'outcomes' and 'terms' here) are checked as their joined text length for now -- see validate_and_fix.py's TODO for per-item array checking."
+}

@@ -1,0 +1,7 @@
+# AI model backends -- install only the one(s) you use (see providers.py).
+# Anthropic API backend:
+anthropic
+# AWS Bedrock backend (also used for S3 in/out in run_batch.py):
+boto3
+# OpenAI-compatible backend (vLLM / TGI / SageMaker shim / Azure / OpenAI):
+openai

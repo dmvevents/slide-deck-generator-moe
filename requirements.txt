@@ -1,0 +1,8 @@
+# Core pipeline -- CPU only, no AI SDK required. This alone runs the
+# PowerPoint composition engine (templates, fitting, healing, auditing).
+flask
+python-docx
+pdfplumber
+python-pptx
+pillow
+lxml

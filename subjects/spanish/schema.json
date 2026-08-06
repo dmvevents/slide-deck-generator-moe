@@ -1,0 +1,56 @@
+{
+  "schema": {
+    "note": "Built from Form_1_Spanish_Text (Saludos y despedidas -- Greetings and Farewells). Slide 1 (table-of-contents) is untouched. Both blank cover slides already removed. Slide 22 in the original ('Answer Key') was empty in the sample -- no schema entry, flag to content team if it needs a real layout.",
+    "slides": [
+      { "slide_type": "section_intro", "fields": {
+        "spanish_title": "the Spanish section title, e.g. 'Saludos y despedidas'",
+        "section_label": "e.g. 'SECTION 1.2'",
+        "english_title": "the English translation in parentheses",
+        "prompt_question": "max 200 chars -- a 'what do you know' warm-up question",
+        "context_note": "max 250 chars -- cultural/linguistic framing for the section" } },
+      { "slide_type": "lesson_intro", "fields": {
+        "spanish_header": "e.g. '¡VAMOS A APRENDER!'", "english_header": "e.g. '(LET'S LEARN)'",
+        "objective_text": "max 300 chars -- what students will learn",
+        "cultural_note": "max 300 chars -- relevant cultural context" } },
+      { "slide_type": "vocab_table", "fields": {
+        "spanish_label": "e.g. 'Los saludos'", "english_label": "e.g. '(Greetings)'",
+        "note": "optional short usage note, max 150 chars, else null",
+        "pairs": "array of up to 6 {spanish, english} vocabulary pairs" },
+        "repeat_for": ["Greetings", "Farewells", "Titles -- one vocab_table block per group"] },
+      { "slide_type": "expressions_list", "fields": {
+        "title": "max 40 chars", "intro_text": "max 200 chars",
+        "expressions": "array of up to 6 {spanish, english} expression pairs" },
+        "repeat_for": ["useful expressions may span more than one slide -- generate one block per slide's worth"] },
+      { "slide_type": "cultural_note", "fields": {
+        "label": "e.g. 'NOTA!'", "body": "max 300 chars",
+        "subtitle1": "max 40 chars", "subtitle2": "max 40 chars" } },
+      { "slide_type": "grammar_notes", "fields": {
+        "notes": "array of exactly 3 {title, body (max 200 chars)} -- short grammar/usage rules" } },
+      { "slide_type": "roleplay_dialogue", "fields": {
+        "scenario_intro": "max 250 chars -- who, where, when",
+        "register_note": "max 200 chars -- why tú or usted is used here",
+        "section_label": "e.g. 'Greeting in Trinidad and Tobago'",
+        "dialogue_text": "the full exchange formatted as 'Speaker: Line' pairs, one per line" },
+        "repeat_for": ["each roleplay scenario in the deck"] },
+      { "slide_type": "practice_choice", "fields": {
+        "intro_text": "max 150 chars",
+        "question": "max 250 chars -- includes the multiple-choice options inline" } },
+      { "slide_type": "speak_write_task", "fields": {
+        "speak_instructions": "max 250 chars", "write_instructions": "max 300 chars" } },
+      { "slide_type": "culture_spotlight", "fields": {
+        "body": "max 400 chars -- a real-world cultural fact tied to the language point" } },
+      { "slide_type": "review_questions", "fields": {
+        "intro_text": "max 150 chars",
+        "questions": "array of up to 3 review questions, options inline where relevant" },
+        "repeat_for": ["review may span more than one slide"] },
+      { "slide_type": "task_project", "fields": {
+        "label": "e.g. 'TAREA'", "instructions": "max 400 chars" } },
+      { "slide_type": "key_takeaways", "fields": {
+        "body": "max 300 chars" } },
+      { "slide_type": "learning_checklist", "fields": {
+        "items": "array of up to 5 short 'I can...' statements" } },
+      { "slide_type": "quick_recap_reflection", "fields": {
+        "recap_text": "max 300 chars", "reflection_question": "max 250 chars" } }
+    ]
+  }
+}

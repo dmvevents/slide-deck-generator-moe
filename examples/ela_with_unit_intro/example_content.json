@@ -1,0 +1,340 @@
+{
+  "slides": [
+    {
+      "slide_type": "unit_toc",
+      "fields": {
+        "unit_title": "UNIT 2 \u2014 Word Class Crew: Nouns and Articles",
+        "sections": [
+          "2.1 Defining Nouns and Articles",
+          "2.2 Common vs Proper Nouns",
+          "2.3 Positioning Articles",
+          "2.4 Comprehension and Practice"
+        ]
+      }
+    },
+    {
+      "slide_type": "unit_framing",
+      "fields": {
+        "unit_number_label": "UNIT 2",
+        "unit_title": "Nouns and Articles",
+        "big_idea": "Words have jobs. Understanding what job a word does helps us build clear, specific sentences.",
+        "essential_question": "How do nouns and articles work together to make our writing clear and specific?"
+      }
+    },
+    {
+      "slide_type": "unit_welcome",
+      "fields": {
+        "welcome_message": "Welcome, Word Class Crew! In this unit, you will learn to identify and use different types of nouns and articles to make your sentences clear and specific."
+      }
+    },
+    {
+      "slide_type": "unit_objectives",
+      "fields": {
+        "objectives": [
+          "Define what a noun is and identify common, proper, and abstract nouns.",
+          "Choose the correct article before a noun.",
+          "Explain how articles are positioned in phrases and sentences.",
+          "Identify nouns and articles in a poem or passage."
+        ]
+      }
+    },
+    {
+      "slide_type": "objectives",
+      "fields": {
+        "goal_statement": "I will learn how to identify and use different types of nouns and articles to make my sentences clear and specific.",
+        "outcomes": [
+          "Define what a noun is and identify common, proper, and abstract nouns.",
+          "Choose the correct article (a, an, the) to place before a noun.",
+          "Explain how articles are positioned in phrases and sentences.",
+          "Identify nouns and articles in a poem."
+        ]
+      }
+    },
+    {
+      "slide_type": "bridge_back",
+      "fields": {
+        "recap_text": "In Unit 1, we focused on being Master Communicators by listening respectfully and speaking clearly. Now, we zoom in on the actual words we use. To build strong sentences, we need to know the jobs our words do, starting with the foundation of our Word Class Crew: nouns and articles."
+      }
+    },
+    {
+      "slide_type": "vocab",
+      "fields": {
+        "terms": [
+          {
+            "term": "Noun",
+            "definition": "A word that names a person, place, thing, or idea.",
+            "example": "The student walked to the shop."
+          },
+          {
+            "term": "Common Noun",
+            "definition": "A general name for any person, place, or thing.",
+            "example": "boy, school, bus"
+          },
+          {
+            "term": "Proper Noun",
+            "definition": "A specific name for a particular person, place, or thing, always starting with a capital letter.",
+            "example": "Brandon, St. Charles, Trinidad"
+          },
+          {
+            "term": "Abstract Noun",
+            "definition": "A noun that names a feeling, idea, or quality that you cannot touch or see.",
+            "example": "love, pride, courage"
+          },
+          {
+            "term": "Article",
+            "definition": "A special word used right before a noun to show if we mean a specific or general thing.",
+            "example": "a, an, the"
+          },
+          {
+            "term": "Phrase",
+            "definition": "A small group of words that stands together but does not have both a subject and a verb.",
+            "example": "the hot sun"
+          }
+        ]
+      }
+    },
+    {
+      "slide_type": "mistake_spotter",
+      "fields": {
+        "mistakes": [
+          {
+            "mistake": "Capitalising common nouns just because they seem important.",
+            "example": "My Mother makes the best Breakfast in the Morning.",
+            "why": "mother, breakfast, and morning are general things (common nouns).",
+            "fix": "Only capitalise the first word of the sentence and any proper nouns.",
+            "revision": "My mother makes the best breakfast in the morning."
+          },
+          {
+            "mistake": "Using 'a' instead of 'an' before a vowel sound.",
+            "example": "I waited for a hour to catch a maxi taxi.",
+            "why": "hour starts with a consonant letter but sounds like a vowel.",
+            "fix": "Say the word out loud; if it starts with a vowel sound, use 'an'.",
+            "revision": "I waited for an hour to catch a maxi taxi."
+          }
+        ]
+      }
+    },
+    {
+      "slide_type": "main_lesson_step",
+      "fields": {
+        "step_label": "Step 1:",
+        "step_title": "Types of Nouns",
+        "step_body": "Nouns are naming words. Common Nouns name general everyday items (dog, teacher, river). Proper Nouns name specific people or places and ALWAYS start with a capital letter (Sasha, San Fernando). Abstract Nouns name feelings or ideas you cannot touch (bravery, freedom)."
+      }
+    },
+    {
+      "slide_type": "main_lesson_step",
+      "fields": {
+        "step_label": "Step 2:",
+        "step_title": "Choosing Articles",
+        "step_body": "Articles sit before nouns like spotlights. 'The' points to a specific noun the reader knows. 'A/an' point to a general noun -- use 'a' before consonant sounds, 'an' before vowel sounds."
+      }
+    },
+    {
+      "slide_type": "main_lesson_step",
+      "fields": {
+        "step_label": "Step 3:",
+        "step_title": "Positioning Articles",
+        "step_body": "The article always comes before the noun: the bus, a coin. With an adjective, the article steps back: the big bus, a shiny coin. Quick Check: An umbrella (umbrella starts with a vowel sound)."
+      }
+    },
+    {
+      "slide_type": "pre_reading",
+      "fields": {
+        "purpose": "We are going to read a poem about an early morning routine to see how a writer uses naming words (nouns) to create a clear picture of quiet love and sacrifice.",
+        "world_reminder": "Brandon is a Form 1 student who travels a long way from Arima to attend St. Charles. He lives with his hardworking mother, Ms. Mary.",
+        "vocab_preview": [
+          {
+            "term": "Padding",
+            "definition": "walking softly and quietly"
+          },
+          {
+            "term": "Crease",
+            "definition": "a sharp, folded line pressed into fabric"
+          },
+          {
+            "term": "Hue",
+            "definition": "a colour or shade"
+          },
+          {
+            "term": "Sacrifice",
+            "definition": "giving up something valuable for someone else"
+          }
+        ],
+        "quick_prediction": "Look at the title. What kinds of activities usually happen in a kitchen before the sun comes up?"
+      }
+    },
+    {
+      "slide_type": "poem_text",
+      "fields": {
+        "title": "Before Sunrise in Mary's Kitchen",
+        "stanzas": [
+          "The kitchen clock reads four-fifteen,\nThe darkest hour I have ever seen.\nThe sky is black, the house is still,\nBut heat begins to warm the chill.\nA silver pot sits on the stove,\nA quiet act of morning love.",
+          "Ms. Mary moves without a sound,\nHer slippers padding on the ground.\nThe scent of butter, warm and sweet,\nThe quiet scraping of her feet.\nShe packs a lunch kit, zips it tight,\nBefore the sun brings in the light.",
+          "She irons khaki, sharp and clean,\nThe sharpest crease you have ever seen.\nA blue shirt waits upon the chair,\nPrepared with fierce, unspoken care.\nThe heavy iron hisses steam,\nTo build the fabric of my dream.",
+          "I watch her from my sleepy bed,\nA hundred thoughts inside my head.\nShe does not complain or stop to rest,\nShe wants her son to be the best.\nShe checks my bag, my books, my pen,\nAnd wipes the counter down again.",
+          "The PTSC bus will leave at dawn,\nBut her long day is already drawn.\nShe leaves a coin for doubles, too,\nTo make my school day feel brand new.\nA simple coin of silver hue,\nA silent way to say, 'I love you.'",
+          "A mother's love is hard to trace,\nIt does not always show its face.\nIt lives in actions, not in speech,\nIn every goal she helps me reach.\nThe sacrifice she makes each day,\nIs more than any word could say."
+        ]
+      }
+    },
+    {
+      "slide_type": "comprehension_qa",
+      "fields": {
+        "questions": [
+          {
+            "question": "Copy one phrase that gives evidence of the exact time this poem takes place.",
+            "answer": "'reads four-fifteen'"
+          },
+          {
+            "question": "What are two specific items Ms. Mary prepares for Brandon in the third stanza?",
+            "answer": "his 'khaki' (trousers) and a 'blue shirt'"
+          },
+          {
+            "question": "Which words show that Ms. Mary is working quietly?",
+            "answer": "'moves without a sound' and 'quiet scraping of her feet'"
+          },
+          {
+            "question": "Why is the coin for 'doubles' important to Brandon?",
+            "answer": "It is her special way of showing affection -- 'A silent way to say, I love you.'"
+          },
+          {
+            "question": "Identify one proper noun used in the fifth stanza.",
+            "answer": "'PTSC'"
+          },
+          {
+            "question": "What is one sacrifice Ms. Mary makes for Brandon?",
+            "answer": "Giving up her own sleep and rest -- she is awake at 'four-fifteen' and 'does not complain or stop to rest'."
+          }
+        ]
+      }
+    },
+    {
+      "slide_type": "mini_practice",
+      "fields": {
+        "mode": "modeled",
+        "task": "List the article, the common noun, and the abstract noun in: 'A quiet act of morning love.'",
+        "content": "Sentence: 'A quiet act of morning love.'",
+        "answer": "Article: A | Common noun: act (or morning) | Abstract noun: love"
+      }
+    },
+    {
+      "slide_type": "mini_practice",
+      "fields": {
+        "mode": "guided",
+        "task": "List one article and one common noun in: 'The PTSC bus will leave at dawn.'",
+        "content": "Common wrong answer: Article: PTSC, Common noun: dawn -- PTSC is a proper noun, not an article.",
+        "answer": "Article: The | Common noun: bus"
+      }
+    },
+    {
+      "slide_type": "mini_practice",
+      "fields": {
+        "mode": "independent",
+        "task": "Find: 1 definite article, 1 indefinite article, 2 common nouns, 2 proper nouns, 2 abstract nouns.",
+        "content": "He clutches a shiny coin in his pocket, thinking about the warm breakfast waiting for him. A loud maxi taxi honks its horn, but Brandon knows he must wait for the big PTSC bus.",
+        "answer": "the / a / coin, bus (any two) / Brandon, PTSC (any two) / excitement, pride (any two)"
+      }
+    },
+    {
+      "slide_type": "check_understanding",
+      "fields": {
+        "questions": [
+          {
+            "question": "Which is an abstract noun? a) kitchen b) silence c) shirt d) Arima",
+            "answer": "b) silence"
+          },
+          {
+            "question": "Ms. Mary packed _____ apple in the lunch kit.",
+            "answer": "an"
+          },
+          {
+            "question": "True or False: 'Maxi taxi' should always be capitalised.",
+            "answer": "False -- it's a common noun."
+          }
+        ]
+      }
+    },
+    {
+      "slide_type": "portfolio_project",
+      "fields": {
+        "title": "Word Class Crew Profile Card",
+        "purpose": "Shows you can use common, proper, and abstract nouns, plus articles, to accurately describe someone in your community.",
+        "steps": [
+          "Choose your subject: someone who works hard in your community.",
+          "Draw or insert an image of them in the top right corner.",
+          "Fill in the Profile Table with nouns related to them.",
+          "Write three sentences using at least two articles and one abstract noun."
+        ],
+        "example": "Name: Ms. Mary | Role: Mother | Tools: iron, lunch kit, pot | Best quality: dedication"
+      }
+    },
+    {
+      "slide_type": "closing_recap",
+      "fields": {
+        "checklist": [
+          "I can define what a noun is.",
+          "I can identify common, proper, and abstract nouns.",
+          "I can choose the correct article for a noun.",
+          "I can explain where articles belong in a phrase.",
+          "I can find nouns and articles in a poem."
+        ],
+        "recap_points": [
+          "Nouns name people, places, things, or ideas.",
+          "Common nouns are general; proper nouns are specific and capitalised; abstract nouns are feelings/ideas.",
+          "Articles (a, an, the) show if a noun is specific or general.",
+          "Use 'an' before a vowel sound, 'a' before a consonant sound."
+        ],
+        "reflect_prompt": "What was the trickiest type of noun to find in the poem today?"
+      }
+    },
+    {
+      "slide_type": "answer_key_entry",
+      "fields": {
+        "number": 1,
+        "question": "Copy one phrase that gives evidence of the exact time this poem takes place.",
+        "answer": "'reads four-fifteen'"
+      }
+    },
+    {
+      "slide_type": "answer_key_entry",
+      "fields": {
+        "number": 2,
+        "question": "What are two specific items Ms. Mary prepares for Brandon in the third stanza?",
+        "answer": "his 'khaki' (trousers) and a 'blue shirt'"
+      }
+    },
+    {
+      "slide_type": "answer_key_entry",
+      "fields": {
+        "number": 3,
+        "question": "Which words show that Ms. Mary is working quietly?",
+        "answer": "'moves without a sound' and 'quiet scraping of her feet'"
+      }
+    },
+    {
+      "slide_type": "answer_key_entry",
+      "fields": {
+        "number": 4,
+        "question": "Why is the coin for 'doubles' important to Brandon?",
+        "answer": "It is her special way of showing affection -- 'A silent way to say, I love you.'"
+      }
+    },
+    {
+      "slide_type": "answer_key_entry",
+      "fields": {
+        "number": 5,
+        "question": "Identify one proper noun used in the fifth stanza.",
+        "answer": "'PTSC'"
+      }
+    },
+    {
+      "slide_type": "answer_key_entry",
+      "fields": {
+        "number": 6,
+        "question": "What is one sacrifice Ms. Mary makes for Brandon?",
+        "answer": "Giving up her own sleep and rest -- she is awake at 'four-fifteen' and 'does not complain or stop to rest'."
+      }
+    }
+  ]
+}

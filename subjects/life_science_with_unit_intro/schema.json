@@ -1,0 +1,66 @@
+{
+  "schema": {
+    "note": "Same lesson content as the base 'life_science' template, PLUS 2 unit-level slides at the front: a unit cover and a Table of Contents. Use this variant ONLY for the FIRST lesson generated in a new Life Science unit -- generating it for every lesson would repeat the cover + TOC on every deck. The TOC is best-effort: it lists the section titles the model can infer for the unit, and any rows not provided are left blank (no leftover placeholder titles). The word 'LIFE SCIENCES' on the cover is a fixed subject label; the unit title and blurb are fillable.",
+    "slides": [
+      { "slide_type": "unit_cover", "fields": {
+        "unit_title": "max 55 chars -- the unit title, e.g. 'Characteristics of Living Things'",
+        "unit_blurb": "max 300 chars -- an inviting overview of what the unit covers and why it matters" } },
+
+      { "slide_type": "unit_toc", "fields": {
+        "sections": "array of up to 12 section titles for this unit, in order (e.g. 'What is Growth?', 'Movement & Sensitivity'). List only the sections you can reasonably infer; unused rows are left blank." } },
+
+      { "slide_type": "objectives", "fields": {
+        "goal_statement": "max 240 chars -- the 'GOAL' paragraph: what this lesson will explore",
+        "outcomes": "array of up to 4 short outcome bullets -- what students will be able to do by the end" } },
+
+      { "slide_type": "connect_recall", "fields": {
+        "subheading": "max 40 chars -- e.g. 'What You Already Know' (default is fine)",
+        "recall_body": "max 420 chars -- links the previous lesson to this one; activates prior knowledge" } },
+
+      { "slide_type": "concept", "fields": {
+        "topic_word": "max 18 chars -- the single topic word/phrase that completes 'WHAT IS ___' (e.g. 'GROWTH')",
+        "definition": "max 260 chars -- the scientific definition and a sentence of elaboration",
+        "detail_heading": "max 60 chars -- a lead-in line, e.g. 'Growth happens in two main ways:'",
+        "detail_body": "max 280 chars -- the supporting detail/mechanism" } },
+
+      { "slide_type": "key_points", "fields": {
+        "heading": "max 40 chars -- the slide heading, e.g. 'WHY GROWTH MATTERS'",
+        "points": "array of exactly 3 short points (max 110 chars each), ordered top to bottom" } },
+
+      { "slide_type": "comparison", "fields": {
+        "header_line1": "max 26 chars -- first line of the two-line header, e.g. 'HOW ANIMALS vs'",
+        "header_line2": "max 26 chars -- second line, e.g. 'PLANTS GROW'",
+        "intro": "max 150 chars -- one-sentence framing of the comparison",
+        "col_a_label": "max 26 chars -- left comparison column label, e.g. 'Animal Growth'",
+        "col_b_label": "max 26 chars -- right comparison column label, e.g. 'Plant Growth'",
+        "rows": "array of exactly 3 {feature (max 22 chars), a (max 120 chars), b (max 120 chars)} -- one row per compared feature",
+        "caption": "max 60 chars -- caption under the diagram area (default fine)" } },
+
+      { "slide_type": "worked_example", "fields": {
+        "example_body": "max 420 chars -- a worked example: scenario, steps, and conclusion",
+        "misconception": "max 300 chars -- a common mistake and its correction" } },
+
+      { "slide_type": "investigation", "fields": {
+        "title": "max 45 chars -- e.g. 'Simplified Scientific Investigation'",
+        "aim": "max 170 chars -- the aim of the investigation",
+        "materials": "max 90 chars -- the key material(s) needed",
+        "steps": "array of exactly 5 {step_title (max 30 chars), step_body (max 180 chars)} -- the numbered method" } },
+
+      { "slide_type": "results_analysis", "fields": {
+        "intro": "max 120 chars -- one line framing the results/analysis task",
+        "columns": "array of exactly 3 short column headers for the results table",
+        "analysis_prompts": "array of exactly 4 short analysis questions (defaults fine)" } },
+
+      { "slide_type": "summary_checklist", "fields": {
+        "definitions": "array of up to 3 short 'Term: definition' strings",
+        "quick_review": "array of up to 4 short recap statements",
+        "checklist": "array of exactly 3 'I can...' self-check statements" } },
+
+      { "slide_type": "quiz", "fields": {
+        "blurb": "max 140 chars -- one-line encouragement before the quiz launch (default fine)" } },
+
+      { "slide_type": "thank_you", "fields": {
+        "blurb": "max 220 chars -- closing message / reflection prompt (default fine)" } }
+    ]
+  }
+}

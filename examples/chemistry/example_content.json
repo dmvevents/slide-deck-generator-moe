@@ -1,0 +1,71 @@
+{
+  "slides": [
+    { "slide_type": "unit_intro", "fields": {
+      "unit_number": "9.0", "title_line1": "ATOMS, ELEMENTS", "title_line2": "AND MOLECULES",
+      "section_label": "Chemistry Unit Introduction",
+      "hook_text": "Discover the building blocks of everything around us! In this exciting unit, you'll explore atoms, elements, and molecules." } },
+    { "slide_type": "unit_goal", "fields": {
+      "goal_statement": "To understand atoms, elements and molecules",
+      "journey_text": "By the end of this unit, you will master the building blocks of chemistry and how they combine to form everything around us." } },
+    { "slide_type": "objectives", "fields": {
+      "outcomes": ["Describe the structure of the atom", "State the Chemical Symbols of elements 1-20", "Illustrate the atomic structure of elements 1-10"] } },
+    { "slide_type": "bridge_back", "fields": {
+      "recap_text": "We learnt about Properties of Matter: how to differentiate among solids, liquids, and gases based on their physical properties.",
+      "key_takeaways": "Particles move differently in each state, and temperature affects how particles behave." } },
+    { "slide_type": "subsection_divider", "fields": {
+      "subsection_number": "9.1", "title_line1": "STRUCTURE OF", "title_line2": "AN ATOM",
+      "hook_text": "Get ready to explore the tiny building blocks that make up everything!" } },
+    { "slide_type": "subsection_content", "fields": {
+      "title_line1": "STRUCTURE OF", "title_line2": "AN ATOM",
+      "intro_text": "Atoms are the building blocks of all matter! Every atom contains a nucleus with protons and neutrons, surrounded by electrons.",
+      "key_facts_label": "Key Facts to Remember",
+      "key_facts": ["The atomic number equals the number of protons in an atom", "Protons are positively charged, neutrons are neutral", "Electrons are negatively charged and orbit the nucleus"] } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "9.1",
+      "intro_text": "Test your knowledge of atomic structure! Complete the tasks below.",
+      "task_title": "Task 1: Label the Atom",
+      "task_body": "Look at the atom diagram and label: nucleus, protons, neutrons, and electrons." } },
+    { "slide_type": "subsection_divider", "fields": {
+      "subsection_number": "9.2", "title_line1": "CHEMICAL", "title_line2": "SYMBOLS",
+      "hook_text": "Get ready to discover the secret language of chemistry!" } },
+    { "slide_type": "subsection_content", "fields": {
+      "title_line1": "CHEMICAL", "title_line2": "SYMBOLS",
+      "intro_text": "The first 20 elements of the periodic table each have a unique symbol used by scientists worldwide.",
+      "key_facts_label": "Elements 1-20 & Memory Tips",
+      "key_facts": ["1-H Hydrogen, 2-He Helium, 3-Li Lithium, 4-Be Beryllium", "5-B Boron, 6-C Carbon, 7-N Nitrogen, 8-O Oxygen"] } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "9.2",
+      "intro_text": "Match the Element Name to Its Symbol! Test your knowledge of the first 20 elements.",
+      "task_title": "Symbol Matching Challenge",
+      "task_body": "Instructions: Draw lines to match each element name to its correct chemical symbol." } },
+    { "slide_type": "subsection_divider", "fields": {
+      "subsection_number": "9.3", "title_line1": "ATOMIC", "title_line2": "STRUCTURES",
+      "hook_text": "In this section, we will explore the atomic structures of the first 10 elements." } },
+    { "slide_type": "subsection_content", "fields": {
+      "title_line1": "ATOMIC", "title_line2": "STRUCTURES",
+      "intro_text": "For elements 1-10, the atomic number tells you the number of protons, neutrons, and electrons.",
+      "key_facts_label": "Electron Shell Filling Order",
+      "key_facts": ["Hydrogen (1): 1 proton, 0 neutrons, 1 electron in shell 1", "Helium (2): 2 protons, 2 neutrons, 2 electrons in shell 1"] } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "9.3",
+      "intro_text": "Draw the atomic structure of elements with atomic numbers 1-10.",
+      "task_title": "Sketching Challenge",
+      "task_body": "Try drawing: Hydrogen (1 proton, 1 electron), Carbon (6 protons, 6 neutrons, 6 electrons)." } },
+    { "slide_type": "interactive_section", "fields": {
+      "intro_text": "Time to put your knowledge into action! Use the interactive simulations below.",
+      "simulation_title": "BUILD AN ATOM SIMULATION",
+      "simulation_body": "Select the correct number of protons, neutrons, and electrons to build a stable atom.",
+      "quiz_title": "QUIZ CHALLENGE",
+      "quiz_body": "Test your knowledge with multiple choice questions on chemical symbols and structure." } },
+    { "slide_type": "learning_checklist", "fields": {
+      "unit_number": "(9.0)",
+      "items": ["I can describe the structure of the atom (protons, neutrons, electrons)", "I can state the Chemical Symbols of elements 1-20", "I can illustrate the atomic structure of elements 1-10"] } },
+    { "slide_type": "quick_recap", "fields": {
+      "unit_number": "(9.0)",
+      "topic_labels": ["ATOMIC STRUCTURE", "CHEMICAL SYMBOLS", "ATOMIC MODELS"],
+      "points": ["Atoms have protons and neutrons in the nucleus, with electrons orbiting around it.", "Elements 1-20 each have unique symbols. Remember: H, He, Li, Be...", "We can draw Bohr diagrams showing electron arrangements for elements 1-10."] } },
+    { "slide_type": "next_section_teaser", "fields": {
+      "body": "Coming up next: Compounds and Mixtures! You'll discover how atoms combine.",
+      "get_ready_body": "Prepare to learn how atoms combine to form compounds and mixtures." } }
+  ]
+}

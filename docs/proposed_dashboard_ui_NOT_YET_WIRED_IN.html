@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide Deck Generator</title>
+<style>
+  :root {
+    --navy: #1E2761; --navy-dark: #161d4a; --green: #4C9A2A; --green-soft: #eef7ec;
+    --ice: #eef2ff; --ink: #222; --muted: #667085; --line: #e6e8ee; --bg: #f4f6fb;
+    --amber-bg: #fff8e6; --amber-line: #f0c94b; --red: #c0392b; --ok: #1e7d34;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .topbar { background: var(--navy); color: #fff; padding: 18px 24px; display: flex;
+    align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand .mark { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(135deg,#4C9A2A,#97BC62);
+    display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff; }
+  .brand h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: .2px; }
+  .brand .sub { font-size: 12px; opacity: .8; margin-top: 1px; }
+  .help-btn { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.25);
+    padding: 8px 15px; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 600; }
+  .help-btn:hover { background: rgba(255,255,255,.24); }
+  .wrap { max-width: 780px; margin: 28px auto 60px; padding: 0 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px;
+    margin-bottom: 18px; box-shadow: 0 1px 3px rgba(16,24,40,.04); }
+  .step-head { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+  .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff;
+    display: grid; place-items: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+  .step-head h2 { font-size: 16px; margin: 0; font-weight: 700; }
+  label.fld { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 160px; gap: 14px; }
+  select, input { width: 100%; padding: 10px 11px; border-radius: 8px; border: 1px solid #cfd4e0;
+    font-size: 14px; background: #fff; color: var(--ink); }
+  select:focus, input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px var(--ice); }
+  #subjectDescription { background: var(--ice); border-left: 3px solid var(--navy); padding: 11px 14px;
+    margin-top: 13px; font-size: 13px; color: #33406b; border-radius: 6px; }
+  .drop-zone { border: 2px dashed #b9c6a9; border-radius: 12px; padding: 34px 20px; text-align: center;
+    background: #fbfdfa; cursor: pointer; transition: .18s; color: var(--muted); }
+  .drop-zone:hover, .drop-zone.dragover { background: var(--green-soft); border-color: var(--green); color: #33502a; }
+  .drop-zone .big { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .drop-zone .hint { font-size: 12.5px; }
+  .queue-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .queue-bar h2 { font-size: 15px; margin: 0; font-weight: 700; }
+  .link-btn { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer;
+    text-decoration: underline; padding: 0; }
+  .link-btn:hover { color: var(--red); }
+  #queueList { min-height: 24px; }
+  #queueList .empty { color: var(--muted); font-size: 13.5px; font-style: italic; }
+  .queue-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .queue-item:last-child { border-bottom: none; }
+  .queue-item .fn { font-weight: 600; }
+  .chip { font-size: 11.5px; background: var(--ice); color: var(--navy); padding: 2px 9px; border-radius: 20px; font-weight: 600; }
+  button.primary { background: var(--navy); color: #fff; border: none; padding: 13px 22px; border-radius: 9px;
+    font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; transition: .15s; }
+  button.primary:hover:not(:disabled) { background: var(--navy-dark); }
+  button.primary:disabled { background: #aab; cursor: not-allowed; }
+  #statusBox { display: none; margin-top: 6px; }
+  .status-row { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 6px; }
+  .spinner { width: 15px; height: 15px; border: 2.5px solid var(--line); border-top-color: var(--navy);
+    border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; text-transform: capitalize; }
+  .badge.run { background: var(--amber-bg); color: #8a6d1a; }
+  .badge.done { background: var(--green-soft); color: var(--ok); }
+  .badge.err { background: #fdecea; color: var(--red); }
+  .detail { font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; }
+  .dl { display: block; padding: 10px 13px; margin-top: 8px; background: var(--green-soft); border: 1px solid #cfe6c4;
+    border-radius: 8px; color: #245c15; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .dl:hover { background: #e2f2da; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+  /* help modal */
+  .overlay { position: fixed; inset: 0; background: rgba(20,24,40,.5); display: none;
+    align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; z-index: 50; }
+  .overlay.show { display: flex; }
+  .modal { background: #fff; max-width: 640px; width: 100%; border-radius: 14px; padding: 26px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .modal h2 { margin: 0 0 4px; color: var(--navy); font-size: 20px; }
+  .modal h3 { font-size: 14px; margin: 20px 0 6px; color: var(--navy); }
+  .modal p, .modal li { font-size: 13.5px; color: #3a4152; }
+  .modal ul { padding-left: 20px; margin: 6px 0; }
+  .modal .close { float: right; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    width: 32px; height: 32px; cursor: pointer; font-size: 18px; color: var(--muted); line-height: 1; }
+  .modal .tip { background: var(--amber-bg); border-left: 3px solid var(--amber-line); padding: 10px 13px;
+    border-radius: 6px; font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LR</div>
+    <div>
+      <h1>Slide Deck Generator</h1>
+      <div class="sub">Learning Resource Centre &middot; automated lesson decks</div>
+    </div>
+  </div>
+  <button class="help-btn" onclick="document.getElementById('helpModal').classList.add('show')">? &nbsp;Help</button>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <div class="step-head"><div class="step-num">1</div><h2>Choose the subject &amp; unit</h2></div>
+    <div class="grid2">
+      <div>
+        <label class="fld" for="subject">Subject / template</label>
+        <select id="subject"><option value="ela" title="Use this for every section EXCEPT the first one in a new unit. Produces just this section's lesson content.">ELA — Section Only</option>
+<option value="ela_with_unit_intro" title="Use this ONLY for the first section you generate in a new unit. Adds 4 extra slides at the front: Table of Contents, Big Idea/Essential Question, Welcome message, and Unit-wide Objectives. Using this for every section would repeat those 4 slides on every deck.">ELA — With Unit Intro (first section of a new unit ONLY)</option>
+<option value="geography" title="Standard Geography lesson template.">Geography</option>
+<option value="history" title="Standard History lesson template.">History</option>
+<option value="it" title="Standard IT lesson template (strand divider, objectives, guided/independent practice).">Information Technology</option>
+<option value="life_science" title="Standard Life Science lesson (objectives, connect & recall, concept, comparison table, worked example, investigation, results, summary checklist, quiz). Use for every lesson EXCEPT the first one in a new unit.">Life Science — Lesson Only</option>
+<option value="life_science_with_unit_intro" title="Use this ONLY for the first lesson generated in a new Life Science unit. Adds 2 slides at the front: a unit cover and a Table of Contents. Using it for every lesson would repeat those on every deck. The TOC is best-effort from the sections the model can infer.">Life Science — With Unit Intro (first lesson of a new unit ONLY)</option>
+<option value="math" title="Standard Math lesson (key concepts, vocabulary, concept explainers, worked examples, number types, practice questions, history timeline). Use for every lesson EXCEPT the first one in a new unit.">Mathematics — Lesson Only</option>
+<option value="math_with_unit_intro" title="Use this ONLY for the first lesson generated in a new Math unit. Adds 3 slides at the front: a subject cover, a Learning Outcome page, and a unit Introduction. Using it for every lesson would repeat those on every deck.">Mathematics — With Unit Intro (first lesson of a new unit ONLY)</option>
+<option value="social_studies" title="Standard Social Studies lesson template.">Social Studies</option>
+<option value="spanish" title="Standard Spanish lesson template, with bilingual vocabulary tables.">Spanish</option>
+</select>
+      </div>
+      <div>
+        <label class="fld" for="unit">Unit number</label>
+        <input id="unit" placeholder="e.g. 2">
+      </div>
+    </div>
+    <div id="subjectDescription"></div>
+  </div>
+
+  <div class="card">
+    <div class="step-head"><div class="step-num">2</div><h2>Add your lesson files</h2></div>
+    <div class="drop-zone" id="dropZone">
+      <div class="big">Drag files here, or click to browse</div>
+      <div class="hint">Word (.docx), PDF (.pdf) or text (.txt) &middot; one deck is generated per file</div>
+      <input type="file" id="fileInput" multiple style="display:none">
+    </div>
+    <div class="queue-bar" style="margin-top:16px;">
+      <h2>Queued files</h2>
+      <button class="link-btn" id="clearBtn">Clear queue</button>
+    </div>
+    <div id="queueList"><div class="empty">No files queued yet.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="step-head"><div class="step-num">3</div><h2>Generate</h2></div>
+    <button class="primary" id="processBtn">Generate Slide Decks</button>
+    <div id="statusBox"></div>
+  </div>
+
+  <div class="foot">Files are processed with the Anthropic Batch API. Generation runs in the background &mdash; you can keep this tab open to watch progress.</div>
+</div>
+
+<div class="overlay" id="helpModal">
+  <div class="modal">
+    <button class="close" onclick="document.getElementById('helpModal').classList.remove('show')">&times;</button>
+    <h2>How to use this</h2>
+    <p>Drop in a lesson document and get back a ready-to-use PowerPoint, built from the official subject template.</p>
+
+    <h3>Step by step</h3>
+    <ul>
+      <li><b>Pick the subject/template</b> and read the blue description below it &mdash; it tells you exactly what that template produces.</li>
+      <li><b>Type the unit number</b> (used to name the files, e.g. <i>2</i>).</li>
+      <li><b>Drag in one or more files.</b> Each file becomes its own deck. Set the subject/unit <i>before</i> dropping &mdash; each file is tagged as it lands.</li>
+      <li><b>Click Generate.</b> Download links appear here when the decks are ready.</li>
+    </ul>
+
+    <h3>"Lesson Only" vs "With Unit Intro"</h3>
+    <p>Some subjects have two templates:</p>
+    <ul>
+      <li><b>Lesson Only</b> &mdash; use for every ordinary lesson.</li>
+      <li><b>With Unit Intro</b> &mdash; use <b>only for the first lesson of a new unit</b>. It adds the unit's front matter (cover, contents / learning outcome, introduction). Using it for every lesson would repeat those pages on every deck.</li>
+    </ul>
+
+    <h3>Supported files</h3>
+    <p>Word (.docx), PDF (.pdf), and plain text (.txt).</p>
+
+    <div class="tip"><b>If generation fails with a key error:</b> the API key is read once when the server starts. If it was just added or changed, close the server window and restart <i>start_dashboard.bat</i>.</div>
+  </div>
+</div>
+
+<script>
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const queueList = document.getElementById('queueList');
+const statusBox = document.getElementById('statusBox');
+const processBtn = document.getElementById('processBtn');
+
+dropZone.onclick = () => fileInput.click();
+dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('dragover'); };
+dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+dropZone.ondrop = e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  uploadFiles(e.dataTransfer.files);
+};
+fileInput.onchange = () => uploadFiles(fileInput.files);
+
+async function uploadFiles(files) {
+  const subject = document.getElementById('subject').value;
+  const unit = document.getElementById('unit').value || '0';
+  for (const file of files) {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('subject', subject);
+    fd.append('unit', unit);
+    await fetch('/upload', { method: 'POST', body: fd });
+  }
+  refreshQueue();
+}
+
+async function refreshQueue() {
+  const res = await fetch('/queue');
+  const items = await res.json();
+  if (items.length === 0) {
+    queueList.innerHTML = '<div class="empty">No files queued yet.</div>';
+  } else {
+    queueList.innerHTML = items.map(i =>
+      `<div class="queue-item"><span class="fn">${i.filename}</span>` +
+      `<span class="chip">${i.subject}</span><span class="chip">Unit ${i.unit}</span></div>`
+    ).join('');
+  }
+}
+
+document.getElementById('clearBtn').onclick = async () => {
+  await fetch('/queue/clear', { method: 'POST' });
+  refreshQueue();
+};
+
+processBtn.onclick = async () => {
+  const res = await fetch('/process', { method: 'POST' });
+  const data = await res.json();
+  if (data.error) { alert(data.error); return; }
+  processBtn.disabled = true;
+  processBtn.textContent = 'Working…';
+  pollStatus(data.job_id);
+};
+
+function badgeClass(status) {
+  if (status === 'done') return 'done';
+  if (status === 'error') return 'err';
+  return 'run';
+}
+
+function pollStatus(jobId) {
+  statusBox.style.display = 'block';
+  const interval = setInterval(async () => {
+    const res = await fetch('/status/' + jobId);
+    const job = await res.json();
+    const running = (job.status !== 'done' && job.status !== 'error');
+    let html = '<div class="status-row">' +
+      (running ? '<div class="spinner"></div>' : '') +
+      `<span class="badge ${badgeClass(job.status)}">${job.status}</span>` +
+      `<span style="font-size:13px;color:var(--muted)">${job.deck_count || 0} file(s)</span></div>`;
+    if (job.detail) html += `<div class="detail">${job.detail}</div>`;
+    if (job.files && job.files.length > 0) {
+      html += job.files.map(f => `<a class="dl" href="/download/${f}">&#8681;&nbsp; ${f}</a>`).join('');
+    }
+    statusBox.innerHTML = html;
+    if (!running) {
+      clearInterval(interval);
+      processBtn.disabled = false;
+      processBtn.textContent = 'Generate Slide Decks';
+      refreshQueue();
+    }
+  }, 3000);
+}
+
+document.getElementById('helpModal').addEventListener('click', e => {
+  if (e.target.id === 'helpModal') e.target.classList.remove('show');
+});
+
+refreshQueue();
+
+const SUBJECT_TOOLTIPS = {"ela": "Use this for every section EXCEPT the first one in a new unit. Produces just this section's lesson content.", "ela_with_unit_intro": "Use this ONLY for the first section you generate in a new unit. Adds 4 extra slides at the front: Table of Contents, Big Idea/Essential Question, Welcome message, and Unit-wide Objectives. Using this for every section would repeat those 4 slides on every deck.", "social_studies": "Standard Social Studies lesson template.", "history": "Standard History lesson template.", "geography": "Standard Geography lesson template.", "spanish": "Standard Spanish lesson template, with bilingual vocabulary tables.", "it": "Standard IT lesson template (strand divider, objectives, guided/independent practice).", "life_science": "Standard Life Science lesson (objectives, connect & recall, concept, comparison table, worked example, investigation, results, summary checklist, quiz). Use for every lesson EXCEPT the first one in a new unit.", "life_science_with_unit_intro": "Use this ONLY for the first lesson generated in a new Life Science unit. Adds 2 slides at the front: a unit cover and a Table of Contents. Using it for every lesson would repeat those on every deck. The TOC is best-effort from the sections the model can infer.", "math": "Standard Math lesson (key concepts, vocabulary, concept explainers, worked examples, number types, practice questions, history timeline). Use for every lesson EXCEPT the first one in a new unit.", "math_with_unit_intro": "Use this ONLY for the first lesson generated in a new Math unit. Adds 3 slides at the front: a subject cover, a Learning Outcome page, and a unit Introduction. Using it for every lesson would repeat those on every deck."};
+const subjectSelect = document.getElementById('subject');
+const descBox = document.getElementById('subjectDescription');
+function updateDescription() {
+  descBox.textContent = SUBJECT_TOOLTIPS[subjectSelect.value] || 'Standard lesson template.';
+}
+subjectSelect.addEventListener('change', updateDescription);
+updateDescription();
+</script>
+</body>
+</html>

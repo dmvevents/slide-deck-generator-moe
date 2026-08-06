@@ -1,0 +1,97 @@
+{
+  "slides": [
+    { "slide_type": "section_intro", "fields": {
+      "spanish_title": "Saludos y despedidas", "section_label": "SECTION 1.2",
+      "english_title": "(Greeting, Saying Goodbye and Addressing Others)",
+      "prompt_question": "What do you say when greeting any member of your family in the morning?",
+      "context_note": "In Spanish just like in English we speak differently when speaking to friends versus adults we respect." } },
+    { "slide_type": "lesson_intro", "fields": {
+      "spanish_header": "¡VAMOS A APRENDER!", "english_header": "(LET'S LEARN)",
+      "objective_text": "In this lesson, you will learn how to begin and end a social interaction appropriately in Spanish.",
+      "cultural_note": "In Hispanic culture, it is important to show respect when interacting with elders and authority figures." } },
+    { "slide_type": "vocab_table", "fields": {
+      "spanish_label": "Los saludos", "english_label": "(Greetings)", "note": "Notice when to use Buenos and Buenas",
+      "pairs": [
+        {"spanish": "¡Hola!", "english": "Hello!"},
+        {"spanish": "Buenos días", "english": "Good morning"},
+        {"spanish": "Buenos tardes", "english": "Good afternoon"},
+        {"spanish": "Buenas noches", "english": "Good evening / Good night"}
+      ] } },
+    { "slide_type": "vocab_table", "fields": {
+      "spanish_label": "Las despedidas", "english_label": "(Farewells)", "note": null,
+      "pairs": [
+        {"spanish": "Adiós", "english": "Goodbye"},
+        {"spanish": "Chao", "english": "Goodbye"},
+        {"spanish": "Hasta luego", "english": "See you later"},
+        {"spanish": "Hasta mañana", "english": "See you tomorrow"},
+        {"spanish": "Hasta pronto", "english": "See you soon"},
+        {"spanish": "Nos vemos", "english": "See you"}
+      ] } },
+    { "slide_type": "vocab_table", "fields": {
+      "spanish_label": "Los títulos", "english_label": "(Titles)", "note": null,
+      "pairs": [
+        {"spanish": "Señor", "english": "Mr. / Sir"},
+        {"spanish": "Señora", "english": "Mrs. / Madam"},
+        {"spanish": "Señorita", "english": "Miss"},
+        {"spanish": "Profesor", "english": "male teacher"},
+        {"spanish": "Profesora", "english": "female teacher"}
+      ] } },
+    { "slide_type": "expressions_list", "fields": {
+      "title": "Expresiones útiles", "intro_text": "These expressions will help you have a natural conversation in Spanish.",
+      "expressions": [
+        {"spanish": "¿Cómo estás?", "english": "How are you? (Familiar)"},
+        {"spanish": "¿Cómo está usted?", "english": "How are you? (Formal)"}
+      ] } },
+    { "slide_type": "expressions_list", "fields": {
+      "title": "Expresiones útiles (continued)", "intro_text": "",
+      "expressions": [
+        {"spanish": "Bastante bien", "english": "Quite well"},
+        {"spanish": "Bien, gracias", "english": "Well, thank you"},
+        {"spanish": "Regular", "english": "OK / So-so"}
+      ] } },
+    { "slide_type": "cultural_note", "fields": {
+      "label": "NOTA!",
+      "body": "Did you notice that some vowels have a little mark on them? These are called accent marks and they change how a word is pronounced.",
+      "subtitle1": "Punctuation marks", "subtitle2": "Accent marks" } },
+    { "slide_type": "grammar_notes", "fields": {
+      "notes": [
+        {"title": "Abbreviations", "body": "Title abbreviations begin with a capital letter and end with a period, e.g. Sr., Sra."},
+        {"title": "Using titles", "body": "Use Señor, Señora, or Señorita followed by a surname to address someone formally."},
+        {"title": "Tú vs usted", "body": "We use the familiar register (tú) with friends and classmates, and the formal (usted) with adults and strangers."}
+      ] } },
+    { "slide_type": "roleplay_dialogue", "fields": {
+      "scenario_intro": "Maya arrives at her school in San Fernando in the morning. She greets her classmate Carlos, then her teacher.",
+      "register_note": "Maya uses the familiar register (tú) with Carlos because they are classmates, and the formal (usted) with her teacher.",
+      "section_label": "Greeting in Trinidad and Tobago",
+      "dialogue_text": "Maya: ¡Hola, Carlos! ¿Cómo estás?\nCarlos: Bastante bien.\nMaya: Buenos días, Profesora García. ¿Cómo está usted?\nProfesora García: Muy bien, gracias. ¿Y tú?\nMaya: Excelente, gracias, Maya." } },
+    { "slide_type": "roleplay_dialogue", "fields": {
+      "scenario_intro": "Sofía and Tomás are leaving a community youth library in Panamá in the afternoon.",
+      "register_note": "Sofía and Tomás are friends, so they use their first names and the familiar register.",
+      "section_label": "Saying goodbye in Panamá",
+      "dialogue_text": "Sofia: Tengo que irme. ¡Adiós, Tomás!\nTomás: Hasta mañana, Sofía.\nSofia: Nos vemos." } },
+    { "slide_type": "practice_choice", "fields": {
+      "intro_text": "Let us practise choosing the right expressions.",
+      "question": "1. You see your friend at school. Which greeting should you use? A) Buenos días, Señor B) ¡Hola! C) Buenas noches, Doctora" } },
+    { "slide_type": "speak_write_task", "fields": {
+      "speak_instructions": "Practice a social exchange with a classmate. Create your own scenario and dialogue.",
+      "write_instructions": "Write a short dialogue. You are greeting a male teacher (Profesor Tomás) in the morning and saying goodbye at the end of class." } },
+    { "slide_type": "culture_spotlight", "fields": {
+      "body": "In many Latin American countries, such as Panama and Costa Rica, people often use titles even among friends' families as a sign of respect." } },
+    { "slide_type": "review_questions", "fields": {
+      "intro_text": "Complete the following questions to check your understanding.",
+      "questions": ["1. Select the correct greeting for the morning.", "2. Which register would you use with your school principal?"] } },
+    { "slide_type": "review_questions", "fields": {
+      "intro_text": "Select the expression that best fits the situation.",
+      "questions": ["1. You are leaving the school at 5pm. What do you say?", "2. You are addressing your female teacher formally. What title do you use?"] } },
+    { "slide_type": "task_project", "fields": {
+      "label": "TAREA",
+      "instructions": "Create a two-panel comic strip. In Panel 1, draw yourself greeting a friend in the morning. In Panel 2, draw yourself saying goodbye to a teacher in the afternoon." } },
+    { "slide_type": "key_takeaways", "fields": {
+      "body": "Use Buenos días, Buenas tardes, and Buenas noches depending on the time of day, and choose tú or usted based on your relationship with the listener." } },
+    { "slide_type": "learning_checklist", "fields": {
+      "items": ["I can greet persons appropriately at different times of the day.", "I can say goodbye using multiple expressions.", "I can choose between tú and usted correctly.", "I can address people using appropriate titles."] } },
+    { "slide_type": "quick_recap_reflection", "fields": {
+      "recap_text": "In this lesson, you explored how to confidently start and end conversations in Spanish, using appropriate greetings, farewells, and titles.",
+      "reflection_question": "Why is it important to change the way we speak (using tú or usted) depending on who we are talking to?" } }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": {
+    "note": "Built from Social_Studies_Styled_Sample (Family/Belonging/Identity, Unit 2, Sec 2). Slide 1 (cover) and slide 2 (table-of-contents legend) are NOT filled per-lesson -- they're deck furniture, reused as-is.",
+    "slides": [
+      { "slide_type": "unit_intro", "fields": {
+        "title": "max 60 chars -- unit topic title",
+        "unit_label": "e.g. 'Unit 2'",
+        "focus_label": "e.g. 'STUDENT FOCUS' -- usually static, include only if it varies",
+        "intro_text": "max 300 chars -- what students will explore in this section",
+        "objectives": "array of up to 4 short learning-objective bullets" } },
+      { "slide_type": "step_into_story", "fields": {
+        "story_part1": "max 500 chars -- opening narrative/scenario",
+        "story_part2": "max 300 chars -- the connecting insight/question raised by the story" } },
+      { "slide_type": "what_you_already_know", "fields": {
+        "recap_text": "max 350 chars -- links previous unit's learning to this one" } },
+      { "slide_type": "what_youll_discover", "fields": {
+        "intro_line": "e.g. 'In this unit, you will learn to:'",
+        "outcomes": "array of up to 5 short outcome bullets" } },
+      { "slide_type": "explore_the_topic", "fields": {
+        "subtitle": "max 60 chars",
+        "intro_text": "max 250 chars",
+        "key_term_callout": "max 150 chars -- a boxed/highlighted key term + short definition",
+        "body_paragraphs": "array of up to 4 short paragraphs (max 250 chars each) explaining the concept" } },
+      { "slide_type": "concept_block", "fields": {
+        "subtitle": "max 60 chars",
+        "intro_text": "max 200 chars",
+        "items": "array of exactly 3 {label, body (max 200 chars)} -- a 3-part breakdown of the concept" } },
+      { "slide_type": "concept_grid", "fields": {
+        "title": "max 50 chars",
+        "subtitle": "max 60 chars",
+        "intro_text": "max 250 chars",
+        "items": "array of up to 5 short items (max 120 chars each) -- a multi-part whole-topic breakdown" } },
+      { "slide_type": "case_study", "fields": {
+        "title": "max 40 chars",
+        "subtitle": "max 40 chars",
+        "scenario": "max 400 chars -- names, situation, the question the case study poses",
+        "media_note": "optional -- leave null unless a specific image/video is referenced" } },
+      { "slide_type": "discussion_callouts", "fields": {
+        "prompt_intro": "max 200 chars",
+        "evidence_body": "max 250 chars -- body text under the 'Evidence Corner' label",
+        "local_context_body": "max 250 chars -- body text under the 'Life in the Caribbean' label",
+        "closing_question": "max 150 chars -- under 'Share your Perspective'" } },
+      { "slide_type": "skill_builder", "fields": {
+        "subtitle": "max 40 chars",
+        "instructions": "max 200 chars",
+        "scenarios": "array of up to 4 short scenario lines (max 150 chars each) for students to classify/respond to" } },
+      { "slide_type": "test_your_understanding", "fields": {
+        "subtitle": "max 60 chars",
+        "questions": "array of up to 4 question strings",
+        "reminder": "max 150 chars -- instructional note, e.g. answer format guidance" } },
+      { "slide_type": "check_your_responses", "fields": {
+        "answers": "array of {number, answer (max 200 chars)} matching test_your_understanding questions" } },
+      { "slide_type": "vocabulary", "fields": {
+        "title": "e.g. 'Important Terms'",
+        "terms": "array of {term, definition (max 120 chars)} -- up to 8 entries" } },
+      { "slide_type": "closing_recap", "fields": {
+        "reflection_prompt": "max 200 chars",
+        "title": "e.g. 'Key Takeaways'",
+        "takeaways": "array of up to 4 short takeaway bullets (max 150 chars each)" } }
+    ]
+  }
+}

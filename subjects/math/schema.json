@@ -1,0 +1,46 @@
+{
+  "schema": {
+    "note": "Built from the Form 1 Math workbook mockup (Unit 1: Whole Numbers), in the tall 'book page' format. This is a STANDARD lesson template -- no unit cover / learning outcome / introduction (use the 'math_with_unit_intro' variant for the first lesson of a new unit). The source file's duplicate design variants, the whole-book Tables of Contents (those list the entire Form 1 curriculum, not one unit, so they can't be generated per-lesson), the two design 'options' slides, and the placeholder problem slides were all dropped. The 'concept_compare' slide carries a decorative even/odd diagram in its artwork; its headings/bodies are fillable, but that background graphic reads best for an odd/even style comparison. NOTE: the source had every text box on a risky autofit mode that silently clips overflow; fixed at the template level to shrink-to-fit, but keep within the character limits below.",
+    "slides": [
+      { "slide_type": "key_concepts", "fields": {
+        "unit_label": "e.g. 'Unit 1' -- the unit number label shown on every page (default 'Unit 1')",
+        "title": "max 40 chars -- e.g. 'Key Concepts'",
+        "concepts": "array of up to 5 short 'Term: definition' strings" } },
+
+      { "slide_type": "vocabulary", "fields": {
+        "title": "max 40 chars -- e.g. 'Vocabulary & Symbols'",
+        "terms": "array of up to 9 {term (max 24 chars), definition (max 90 chars)} -- key words for the lesson" } },
+
+      { "slide_type": "concept_compare", "fields": {
+        "title": "max 45 chars -- e.g. 'Odd and Even Numbers'",
+        "a_heading": "max 24 chars -- first sub-concept heading, e.g. 'Even Numbers'",
+        "a_body": "max 260 chars -- explanation of the first sub-concept",
+        "b_heading": "max 24 chars -- second sub-concept heading, e.g. 'Odd Numbers'",
+        "b_body": "max 260 chars -- explanation of the second sub-concept" } },
+
+      { "slide_type": "concept_explain", "fields": {
+        "title": "max 45 chars -- e.g. 'Prime and Composite Numbers'",
+        "body": "max 520 chars -- the full explanation, including any notes or important points" } },
+
+      { "slide_type": "number_types", "fields": {
+        "title": "max 55 chars -- e.g. 'Square, Triangular and Rectangular Numbers'",
+        "left_body": "max 320 chars -- the explanation text (left block)",
+        "right_body": "max 320 chars -- a worked list or examples (right block)" } },
+
+      { "slide_type": "examples", "fields": {
+        "title": "max 40 chars -- e.g. 'Examples'",
+        "a_heading": "max 24 chars -- left example heading",
+        "a_body": "max 300 chars -- the left worked example",
+        "b_heading": "max 24 chars -- right example heading",
+        "b_body": "max 300 chars -- the right worked example" } },
+
+      { "slide_type": "practice", "fields": {
+        "title": "max 40 chars -- e.g. 'Practice Questions'",
+        "questions": "array of up to 5 short question strings (the '1.', '2.' numbering is added automatically)" } },
+
+      { "slide_type": "history", "fields": {
+        "title": "max 45 chars -- e.g. 'History of Mathematics'",
+        "entries": "array of up to 6 {era (max 12 chars, e.g. '300 BC'), description (max 120 chars)} in chronological order" } }
+    ]
+  }
+}

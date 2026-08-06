@@ -1,0 +1,76 @@
+{
+  "slides": [
+    { "slide_type": "unit_intro", "fields": {
+      "title": "FORCES AND ENERGY", "subtitle": "Forces and Motion",
+      "hook_text": "Discover how forces make things move, stop, or change direction!" } },
+    { "slide_type": "unit_goal", "fields": {
+      "goal_statement": "To understand and apply Newton's three laws of motion to real-world situations.",
+      "journey_text": "By the end of this unit, you will be able to identify different types of forces and explain how they affect motion." } },
+    { "slide_type": "key_vocabulary", "fields": {
+      "intro_text": "Before we begin, let's learn the key words you'll need for this unit.",
+      "terms": [
+        {"term": "Force", "definition": "A push or pull that acts on an object"},
+        {"term": "Gravity", "definition": "The force that pulls objects toward Earth"}
+      ] } },
+    { "slide_type": "bridge_back", "fields": {
+      "intro_text": "Think about what you already know! Have you ever wondered why a ball stops rolling?",
+      "recap_text": "When you push a shopping cart, it moves. When you stop pushing, it eventually stops too." } },
+    { "slide_type": "concept_intro", "fields": {
+      "title_line1": "WHAT ARE", "title_line2": "FORCES?",
+      "body": "A force is a push or a pull that acts on an object. Forces are everywhere around us, from gravity holding us down to friction slowing a rolling ball." } },
+    { "slide_type": "concept_with_sidebar", "fields": {
+      "title_line1": "TYPES OF", "title_line2": "FORCES",
+      "body": "Forces come in two main types: contact forces and non-contact forces.",
+      "sidebar_label": "Common Forces You Should Know",
+      "sidebar_body": "Gravity - pulls objects toward Earth. Friction - opposes motion between surfaces." } },
+    { "slide_type": "newtons_law", "fields": {
+      "law_number_word": "FIRST",
+      "body": "Newton's First Law says: an object at rest stays at rest, and an object in motion stays in motion, unless acted on by a force.",
+      "key_facts_label": "Key Facts",
+      "key_facts_body": "Objects don't change their motion on their own. A ball on a flat surface stays still until pushed." } },
+    { "slide_type": "newtons_law", "fields": {
+      "law_number_word": "SECOND",
+      "body": "Newton's Second Law says: Force = Mass x Acceleration (F = ma). The more mass an object has, the more force is needed to accelerate it.",
+      "key_facts_label": null, "key_facts_body": null } },
+    { "slide_type": "newtons_law", "fields": {
+      "law_number_word": "THIRD",
+      "body": "Newton's Third Law says: for every action, there is an equal and opposite reaction.",
+      "key_facts_label": "Key Facts",
+      "key_facts_body": "Action and reaction forces act on different objects. A swimmer pushes water backward and moves forward." } },
+    { "slide_type": "concept_with_sidebar", "fields": {
+      "title_line1": "GRAVITY", "title_line2": "& WEIGHT",
+      "body": "Gravity is a non-contact force that pulls objects toward the center of the Earth.",
+      "sidebar_label": "Mass vs Weight",
+      "sidebar_body": "Mass is measured in kilograms (kg) and stays the same everywhere. Weight changes depending on gravity." } },
+    { "slide_type": "concept_with_sidebar", "fields": {
+      "title_line1": "FRICTION", "title_line2": "& RESISTANCE",
+      "body": "Friction is a contact force that opposes motion between two surfaces touching each other.",
+      "sidebar_label": "Examples to Think About",
+      "sidebar_body": "Rubbing your hands together creates heat from friction. Car tyres grip the road using friction." } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "1",
+      "intro_text": "Look at the situations below. For each one, identify the force(s) at play.",
+      "subtitle": "Forces in Action",
+      "body_list": "A coconut falling from a tree in Port of Spain. A boy pushing a wheelbarrow up a hill." } },
+    { "slide_type": "summary_block", "fields": {
+      "body": "Let's review all three of Newton's Laws together: First Law (Inertia) - objects resist changes in motion. Second Law (F=ma) - force equals mass times acceleration. Third Law (Action-Reaction) - every action has an equal and opposite reaction." } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "2",
+      "intro_text": "Newton's Laws in Action! Read each scenario below and identify which law applies.",
+      "subtitle": "Task: Name the Law",
+      "body_list": "1. A book stays on a desk until you push it = ___ 2. A heavy cart needs more force to push than a light one = ___" } },
+    { "slide_type": "quiz", "fields": {
+      "intro_text": "Test your knowledge! Answer these questions to see how much you have learned.",
+      "questions": ["What is the formula for Newton's Second Law?", "Name two contact forces.", "What happens to an object at rest with no force acting on it?"] } },
+    { "slide_type": "matching_activity", "fields": {
+      "body": "Match each physics term to its correct definition! Gravity - the force pulling objects down. Friction - a force that opposes motion." } },
+    { "slide_type": "fill_in_blank", "fields": {
+      "sentences": "1. A push or pull acting on an object is called a ___. 2. The force that pulls objects toward Earth is ___.",
+      "word_bank": ["force", "gravity", "friction", "mass", "reaction"] } },
+    { "slide_type": "reflect", "fields": {
+      "intro_text": "Take a moment to think about everything you have learned about forces.",
+      "questions": ["What was the most surprising thing you learned about forces?", "How do you see Newton's Laws in your everyday life?"] } },
+    { "slide_type": "unit_summary", "fields": {
+      "body": "A force is a push or pull measured in Newtons. Newton's Three Laws explain how objects move and interact." } }
+  ]
+}

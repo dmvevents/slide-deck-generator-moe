@@ -1,0 +1,74 @@
+{
+  "slides": [
+    { "slide_type": "unit_intro", "fields": {
+      "title": "Family, Belonging, and Identity", "unit_label": "Unit 2",
+      "intro_text": "In this section, students explore how the traits they inherit and the environment they grow up in shape who they are.",
+      "objectives": ["Define environment in relation to the individual, society, and culture.", "Define genes and heredity.", "Explain how heredity and environment interact.", "Identify the five aspects of oneself."] } },
+    { "slide_type": "step_into_story", "fields": {
+      "story_part1": "During the lunch break at their secondary school in San Fernando, John, Saleem, and Julia were comparing their morning routines and family traditions.",
+      "story_part2": "Even though John, Saleem, and Julia live in very different households, they realised they all shared something -- curiosity about why they are who they are." } },
+    { "slide_type": "what_you_already_know", "fields": {
+      "recap_text": "In Unit 1, you learned about uniqueness and how your heredity and environment work together to shape who you become." } },
+    { "slide_type": "what_youll_discover", "fields": {
+      "intro_line": "In this unit, you will learn to:",
+      "outcomes": ["Define the terms family and kinship.", "List and explain different family relationships.", "Describe different family structures in Trinidad and Tobago.", "Explain the functions families serve in society."] } },
+    { "slide_type": "explore_the_topic", "fields": {
+      "subtitle": "Key terms for understanding the individual",
+      "intro_text": "To understand who we are, we must look at two main elements: what we inherit, and what we experience.",
+      "key_term_callout": "Heredity is the passing down of physical or mental characteristics from parents to their children through genes.",
+      "body_paragraphs": [
+        "How does heredity work? It works through genes. Genes are tiny instructions passed down from your parents.",
+        "However, you are not just a product of your genes. You are also shaped by your environment -- your family, community, and culture.",
+        "Together, heredity and your environment build your personality, your habits, and your outlook on life.",
+        "Because everyone has a different mix of genes and a different environment, every person turns out to be unique."
+      ] } },
+    { "slide_type": "concept_block", "fields": {
+      "subtitle": "How heredity and environment shape us",
+      "intro_text": "How exactly do heredity and environment shape us? Let us break it down into three areas.",
+      "items": [
+        {"label": "Physical Appearance", "body": "Heredity determines your natural skin tone, height, and eye colour. Environment can affect your fitness and health habits."},
+        {"label": "Personality & Behaviour", "body": "Heredity: You might be born naturally calm or energetic. Environment: Your upbringing shapes how you express it."},
+        {"label": "Beliefs & Attitudes", "body": "Heredity: Genes do not teach you what to believe. Environment: Your family and culture shape your values."}
+      ] } },
+    { "slide_type": "concept_grid", "fields": {
+      "title": "The Five Aspects of Oneself", "subtitle": "A whole-person view of the individual",
+      "intro_text": "You are a complex person. You can look at yourself through five different aspects.",
+      "items": ["Physical: Your body, your health, and your appearance.", "Social: How you relate to and interact with others.", "Emotional: How you feel and express your feelings.", "Intellectual: How you think, learn, and reason.", "Spiritual: Your values, beliefs, and sense of purpose."] } },
+    { "slide_type": "case_study", "fields": {
+      "title": "Inquiry and Exploration", "subtitle": "Trait Sorter",
+      "scenario": "Let us look at Jamal and Jada. They are twins in our Character Cast. They share the same genes but grew up in different environments after age 8. Which traits do you think stayed the same, and which changed?" } },
+    { "slide_type": "discussion_callouts", "fields": {
+      "prompt_intro": "Look around your community. Think about the local food shops, the music, and the traditions you see every day.",
+      "evidence_body": "Scientists often study identical twins who were raised in different households to see how much of who we are comes from genes versus environment.",
+      "local_context_body": "In the Caribbean, our environment is rich in culture. You might inherit traits from your parents, but your community shapes how you express them.",
+      "closing_question": "Which do you think has a stronger influence on your everyday behaviour -- heredity or environment?" } },
+    { "slide_type": "skill_builder", "fields": {
+      "subtitle": "Trait Sorter",
+      "instructions": "Let us practice identifying aspects of oneself. Read the following actions and decide which aspect of oneself they show.",
+      "scenarios": ["Maya decides to return a wallet she found in the maxi taxi.", "Leo learns to play a new song on the steel pan after weeks of practice.", "Priya comforts her friend who is feeling sad about a test result.", "Jason joins a football team to stay active and healthy."] } },
+    { "slide_type": "test_your_understanding", "fields": {
+      "subtitle": "End of chapter questions",
+      "questions": ["What are genes?", "Give one example of how your environment affects your beliefs.", "True or False: Your physical appearance is only determined by heredity."],
+      "reminder": "Use full sentences and explain your reasoning where possible." } },
+    { "slide_type": "check_your_responses", "fields": {
+      "answers": [
+        {"number": 1, "answer": "Genes are tiny instructions inside your body that carry heredity from your parents."},
+        {"number": 2, "answer": "Answers will vary -- accept any reasonable example connecting environment to a belief or value."},
+        {"number": 3, "answer": "False -- environment can also affect physical appearance, such as through fitness and health habits."}
+      ] } },
+    { "slide_type": "vocabulary", "fields": {
+      "terms": [
+        {"term": "Ancestry", "definition": "Your past family members, tracing back through previous generations."},
+        {"term": "Common law union", "definition": "A relationship where two adults live together and share responsibilities without a legal marriage."},
+        {"term": "Custom", "definition": "A widely accepted way of behaving or doing something specific to a society."},
+        {"term": "Extended family", "definition": "A family consisting of parents, children, and other relatives living together or nearby."},
+        {"term": "Family", "definition": "A group of people related by blood, marriage, or adoption, usually living together."},
+        {"term": "Kinship", "definition": "The bond between people related by blood or marriage."},
+        {"term": "Marriage", "definition": "A legal and formal union between two people."},
+        {"term": "Nuclear family", "definition": "A family consisting of two parents and their children living together."}
+      ] } },
+    { "slide_type": "closing_recap", "fields": {
+      "reflection_prompt": "Which of the family functions do you think is the most important for a person's development?",
+      "takeaways": ["Families come in various forms: nuclear, extended, single-parent, and blended.", "Heredity and environment work together to shape who we are.", "Kinship bonds are formed through blood, marriage, or adoption.", "Every family serves important functions like care, support, and belonging."] } }
+  ]
+}

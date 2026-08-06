@@ -1,0 +1,51 @@
+{
+  "schema": {
+    "note": "Built from History_Sample (Unit 1, What is History?). Slide 1 (table-of-contents legend) is deck furniture, reused as-is, not filled per-lesson. Cover slide already removed from the template.",
+    "slides": [
+      { "slide_type": "unit_intro", "fields": {
+        "unit_label": "e.g. 'Unit 1'", "title": "max 50 chars -- lesson topic title",
+        "hook_story": "max 400 chars -- an opening scenario/story hooking the topic",
+        "hook_question": "max 200 chars -- the question the hook raises" } },
+      { "slide_type": "prior_knowledge", "fields": {
+        "recap_text": "max 400 chars -- connects what students already know to this lesson" } },
+      { "slide_type": "objectives", "fields": {
+        "intro_line": "e.g. 'By the end of this lesson, you will be able to:'",
+        "outcomes": "array of up to 6 short outcome bullets, one per box" } },
+      { "slide_type": "concept_intro", "fields": {
+        "title": "max 50 chars", "body": "max 350 chars -- core definition/explanation" } },
+      { "slide_type": "concept_two_part", "fields": {
+        "title": "max 60 chars", "body1": "max 250 chars", "body2": "max 250 chars" } },
+      { "slide_type": "worked_example", "fields": {
+        "title": "max 40 chars",
+        "scenario_intro": "max 250 chars -- sets up the example character/situation",
+        "scenario_breakdown": "max 300 chars -- the past/present/future (or equivalent) breakdown",
+        "explanation": "max 250 chars -- how to read/build the example" } },
+      { "slide_type": "personal_relevance", "fields": {
+        "title": "max 50 chars", "body": "max 300 chars -- general importance",
+        "subtitle": "max 40 chars", "personal_body": "max 250 chars -- why it matters to the individual" } },
+      { "slide_type": "local_relevance", "fields": {
+        "title": "max 60 chars", "body": "max 300 chars -- general local importance",
+        "example_body": "max 250 chars -- specific local example", "example_caption": "max 60 chars" } },
+      { "slide_type": "reading_passage", "fields": {
+        "title": "max 50 chars", "hook_sentence": "max 200 chars -- a quoted sentence used for a later question",
+        "body": "max 300 chars", "fact_snippet": "max 200 chars -- a notable fact pulled out visually" } },
+      { "slide_type": "qa_pair", "fields": {
+        "question": "max 250 chars", "answer": "max 200 chars" },
+        "repeat_for": ["each standalone question/answer slide in the deck"] },
+      { "slide_type": "evidence_discussion", "fields": {
+        "opening_scenario": "max 300 chars",
+        "subtitle1": "max 40 chars", "body1": "max 300 chars",
+        "subtitle2": "max 40 chars", "body2": "max 300 chars -- regional/local connection" } },
+      { "slide_type": "skill_builder", "fields": {
+        "items_list": "max 300 chars -- the events/items students will work with",
+        "instructions": "max 250 chars", "task_label": "max 80 chars",
+        "steps": "max 300 chars -- numbered steps for the activity",
+        "closing_check": "max 200 chars -- a wrap-up prompt" } },
+      { "slide_type": "vocabulary", "fields": {
+        "terms": "array of {term, definition (max 150 chars)} -- up to 5 entries" } },
+      { "slide_type": "closing_recap", "fields": {
+        "takeaways": "array of exactly 2 short takeaway statements (max 200 chars each)",
+        "reflection_prompt": "max 200 chars" } }
+    ]
+  }
+}

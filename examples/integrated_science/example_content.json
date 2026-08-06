@@ -1,0 +1,76 @@
+{
+  "slides": [
+    { "slide_type": "unit_intro", "fields": {
+      "title_line1": "FUNDAMENTALS", "title_line2": "OF SCIENCE",
+      "subtitle": "Exploring the World Around Us",
+      "hook_text": "Discover the building blocks of science! In this book, we'll explore what makes living things alive." } },
+    { "slide_type": "unit_goal", "fields": {
+      "goal_statement": "To identify and explain the seven characteristics of living things.",
+      "journey_text": "By the end of this unit, you will be able to list the seven life processes using MRS GREN." } },
+    { "slide_type": "key_vocabulary", "fields": {
+      "intro_text": "Before we begin, let's learn the key words you'll need for this unit.",
+      "terms": [
+        {"term": "Organism", "definition": "Any living thing"},
+        {"term": "Nutrition", "definition": "Taking in and using food for energy"}
+      ] } },
+    { "slide_type": "bridge_back", "fields": {
+      "intro_text": "Think about what you already know! Have you ever wondered what makes something alive?",
+      "recap_text": "Living things need food, water and air to survive. Plants and animals both grow and change." } },
+    { "slide_type": "concept_intro", "fields": {
+      "title_line1": "WHAT ARE", "title_line2": "LIVING THINGS?",
+      "body": "Living things, also called organisms, are found everywhere - in the soil, water, and air around us." } },
+    { "slide_type": "mrs_gren_intro", "fields": {
+      "body": "MRS GREN is a handy acronym to remember the seven life processes.",
+      "subtitle": "The Seven Life Processes",
+      "processes_list": "M - Movement: changing position. R - Respiration: releasing energy. S - Sensitivity: responding to stimuli. G - Growth. R - Reproduction. E - Excretion. N - Nutrition." } },
+    { "slide_type": "life_process_pair", "fields": {
+      "title_line1": "MOVEMENT", "title_line2": "& RESPIRATION",
+      "body": "Movement is the ability to change position. Animals move their whole body, plants move parts of themselves.",
+      "key_facts_label": "Key Facts",
+      "key_facts_body": "Movement in animals: walking, swimming, flying. Movement in plants: growing toward light." } },
+    { "slide_type": "life_process_pair", "fields": {
+      "title_line1": "SENSITIVITY", "title_line2": "& GROWTH",
+      "body": "Sensitivity is the ability to detect and respond to changes in the environment. Growth is a permanent increase in size.",
+      "key_facts_label": null, "key_facts_body": null } },
+    { "slide_type": "life_process_pair", "fields": {
+      "title_line1": "REPRODUCTION", "title_line2": "& EXCRETION",
+      "body": "Reproduction is the process by which living things produce new organisms.",
+      "key_facts_label": "Key Facts",
+      "key_facts_body": "Plants reproduce by seeds or spores. Animals reproduce sexually or asexually." } },
+    { "slide_type": "nutrition_concept", "fields": {
+      "title_line1": "WHAT IS", "title_line2": "NUTRITION?",
+      "body": "Nutrition is the process of taking in food and using it for energy and growth.",
+      "subtitle": "Two Types of Nutrition",
+      "types_body": "Autotrophic - organisms make their own food (e.g. plants). Heterotrophic - organisms eat other organisms." } },
+    { "slide_type": "living_vs_nonliving", "fields": {
+      "title_line1": "LIVING VS", "title_line2": "NON-LIVING",
+      "body": "How do we tell if something is alive? Living things show ALL seven characteristics.",
+      "subtitle": "Examples to Compare",
+      "examples_body": "Living: a mango tree, a manicou, bacteria. Non-living: a rock, water, a glass marble." } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "1",
+      "intro_text": "Look at the items below. Sort each one into the correct category.",
+      "subtitle": "Items to Classify",
+      "body": "A coconut tree, a glass marble, a cotton shirt. A stray dog, a stereo, a puddle of rainwater." } },
+    { "slide_type": "mrs_gren_summary", "fields": {
+      "body": "Let's review all seven characteristics together: Movement - all living things move in some way. Respiration - releases energy from food. Sensitivity - responding to the environment." } },
+    { "slide_type": "activity", "fields": {
+      "activity_number": "2",
+      "intro_text": "MRS GREN in Action! Read each scenario below and identify which life process applies.",
+      "subtitle": "Task: Name the Life Process",
+      "body": "1. A plant bends towards sunlight = ___ 2. A dog pants to cool down = ___" } },
+    { "slide_type": "quiz", "fields": {
+      "intro_text": "Test your knowledge! Answer these questions to see how much you have learned.",
+      "questions": ["What does MRS GREN stand for?", "Name two differences between living and non-living things.", "Give an example of a non-contact stimulus response."] } },
+    { "slide_type": "matching_activity", "fields": {
+      "body": "Match each life process to its correct definition! Movement - changing position. Nutrition - taking in food for energy." } },
+    { "slide_type": "fill_in_blank", "fields": {
+      "sentences": "1. The seven life processes are remembered using the acronym ___. 2. Plants make their own food through ___.",
+      "word_bank": ["MRS GREN", "respiration", "sensitivity", "excretion", "nutrition"] } },
+    { "slide_type": "reflect", "fields": {
+      "intro_text": "Take a moment to think about everything you have learned about the seven life processes.",
+      "questions": ["What was the most surprising life process you learned about?", "How do you show each of the seven characteristics yourself?"] } },
+    { "slide_type": "unit_summary", "fields": {
+      "body": "Living things show seven characteristics remembered by MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, and Nutrition." } }
+  ]
+}

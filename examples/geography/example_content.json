@@ -1,0 +1,78 @@
+{
+  "slides": [
+    { "slide_type": "unit_intro", "fields": { "unit_label": "Unit 1", "title": "Introduction to Geography" } },
+    { "slide_type": "prior_knowledge", "fields": {
+      "recap_text": "You already know what your local neighbourhood looks like. You can recognise its streets, buildings, and natural features.",
+      "investigate_scenario": "Saleem travels from his home to school. Along the way, he notices steep hills, a busy market, and a river he must cross.",
+      "key_questions": ["What is Geography?", "How does it help us understand the world we live in?"] } },
+    { "slide_type": "objectives", "fields": {
+      "intro_line": "By the end of this section, you will be able to:",
+      "outcomes": ["Define Geography and its three main branches.", "Explain why studying Geography is important.", "Identify the key elements of a map and modern electronic maps.", "Describe how people use and affect the environment.", "Explain the concept of sustainable use and how it benefits the environment."] } },
+    { "slide_type": "concept_overview", "fields": {
+      "intro_line": "Geography has three main branches:", "title": "What is Geography?",
+      "body": "Geography is the study of the Earth and everything on it. The word comes from Greek words meaning 'earth description.'",
+      "branch_names": ["Physical Geography", "Human Geography", "Human-Environment Interaction"] } },
+    { "slide_type": "concept_three_part", "fields": {
+      "items": [
+        {"label": "Physical Geography", "body": "This looks at the natural features of the Earth like mountains, rivers, and climate."},
+        {"label": "Human Geography", "body": "This is the study of humans and their activities. It looks at where people live and how they build cities."},
+        {"label": "Human-Environment Interaction", "body": "This is the study of how people and nature affect each other."}
+      ] } },
+    { "slide_type": "modelled_thinking", "fields": {
+      "intro_text": "This looks at the natural features of the Earth and how people interact with them.",
+      "guiding_question": "When I look out the window, how do I categorise what I see?",
+      "step1": "First, I look for things nature created, like clouds and hills. These are Physical Geography.",
+      "step2": "Next, I look for things people built, like houses and roads. These are Human Geography.",
+      "step3": "Finally, I look for connections. A bridge built over a river is a human-environment interaction." } },
+    { "slide_type": "worked_example", "fields": {
+      "scenario_intro": "Imagine you are visiting the Caroni Swamp.",
+      "facts": [
+        "The mangrove trees and the water represent Physical Geography.",
+        "A tour guide operating a boat represents Human Geography.",
+        "The tour guide educating visitors on how the swamp is both used and protected represents Human-Environment Interaction."
+      ],
+      "quiz_prompt": "Is a new highway built through a valley an example of Physical Geography, Human Geography, or Human-Environment Interaction?" } },
+    { "slide_type": "reasons_grid", "fields": {
+      "title": "Why is Regional Integration Important in the Caribbean?",
+      "reasons": [
+        {"label": "Economic Strength", "body": "Countries can trade goods without heavy taxes, making everyone stronger."},
+        {"label": "Problem Solving", "body": "Countries can share the cost of important services like universities."},
+        {"label": "Disaster Relief", "body": "If a hurricane damages one island, other islands can send help quickly."},
+        {"label": "Global Voice", "body": "When the Caribbean speaks as one united group, larger countries listen."}
+      ] } },
+    { "slide_type": "group_scenario", "fields": {
+      "intro_text": "Let us join Maya, Rajiv, and Malik. They are Form 1 students who live on different islands.",
+      "character_notes": "Maya is excellent at reading maps and planning. Malik is very creative with building models. Rajiv is skilled at research.",
+      "scenario_body": "Maya, Rajiv, and Malik have to build a 3D map of the Caribbean for Geography class, combining their different skills.",
+      "collaboration_point": "If Maya tried to do it all alone, it would take weeks. Working together, they finish it in days." } },
+    { "slide_type": "connection_example", "fields": {
+      "example_body": "Trinidad and Tobago might have oil and natural gas. Jamaica might produce bauxite. By trading these resources, both countries benefit.",
+      "closing_line": "This is exactly how Caribbean integration works." } },
+    { "slide_type": "real_world_examples", "fields": {
+      "intro_text": "Countries do not just share money and resources -- they also cooperate in non-political areas.",
+      "examples": [
+        {"label": "Sports", "body": "The West Indies Cricket Team brings players from many islands to play as one team."},
+        {"label": "Education", "body": "The University of the West Indies (UWI) has campuses in Jamaica, Barbados, and Trinidad and Tobago."},
+        {"label": "Culture", "body": "CARIFESTA is a massive regional arts festival. Dancers, singers, and artists from across the Caribbean gather to perform."},
+        {"label": "Disaster Preparedness", "body": "The Caribbean Disaster Emergency Management Agency (CDEMA) coordinates relief efforts across the region."}
+      ] } },
+    { "slide_type": "discussion_corner", "fields": {
+      "scenario_reference": "Think about Maya, Rajiv, and Malik's group project.",
+      "discussion_question": "What would happen if one group member refused to share their supplies or skills with the others?" } },
+    { "slide_type": "reflection_questions", "fields": {
+      "questions": ["Define the term interdependence.", "Name two non-political areas of cooperation in the Caribbean."] } },
+    { "slide_type": "chapter_summary", "fields": {
+      "points": [
+        "Integration means bringing parts together to make a stronger whole.",
+        "Regional Integration in the Caribbean involves countries working together for mutual benefit.",
+        "Caribbean countries are small, making interdependence necessary for survival and growth.",
+        "Countries cooperate in non-political areas like sports, education, culture, and disaster relief."
+      ] } },
+    { "slide_type": "suggested_project", "fields": {
+      "instructions": "Work in groups of three. Create a 30-second radio commercial or a short skit promoting Caribbean unity and cooperation.",
+      "project_title": "Project: The Integration Jingle" } },
+    { "slide_type": "check_understanding", "fields": {
+      "question_stem": "Which of the following best defines regional integration? True or False: Caribbean countries only cooperate on trade.",
+      "options": "a) A country closing its borders to trade  b) Neighboring countries agreeing to work together for shared benefit  c) One country controlling another's government  d) Countries competing without any cooperation" } }
+  ]
+}

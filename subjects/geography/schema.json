@@ -1,0 +1,54 @@
+{
+  "schema": {
+    "note": "Built from Geography_Final_Template (Intro to Geography -> Regional Integration, one continuous lesson flow). Slide 1 (table-of-contents legend) is deck furniture, untouched. Cover slide already removed.",
+    "slides": [
+      { "slide_type": "unit_intro", "fields": {
+        "unit_label": "e.g. 'Unit 1'", "title": "max 40 chars -- lesson topic title" } },
+      { "slide_type": "prior_knowledge", "fields": {
+        "recap_text": "max 300 chars -- what students already know/can relate to",
+        "investigate_scenario": "max 350 chars -- a relatable scenario introducing the topic",
+        "key_questions": "array of up to 2 guiding questions" } },
+      { "slide_type": "objectives", "fields": {
+        "intro_line": "e.g. 'By the end of this section, you will be able to:'",
+        "outcomes": "array of up to 5 short outcome bullets, one per box" } },
+      { "slide_type": "concept_overview", "fields": {
+        "intro_line": "max 60 chars", "title": "max 40 chars",
+        "body": "max 300 chars -- core definition",
+        "branch_names": "array of exactly 3 short category/branch names" } },
+      { "slide_type": "concept_three_part", "fields": {
+        "items": "array of exactly 3 {label, body (max 200 chars)}" } },
+      { "slide_type": "modelled_thinking", "fields": {
+        "intro_text": "max 250 chars", "guiding_question": "max 250 chars",
+        "step1": "max 200 chars", "step2": "max 200 chars", "step3": "max 200 chars" } },
+      { "slide_type": "worked_example", "fields": {
+        "scenario_intro": "max 100 chars",
+        "facts": "array of exactly 3 short observation statements (max 150 chars each)",
+        "quiz_prompt": "max 250 chars -- a question testing the concept just modelled" } },
+      { "slide_type": "reasons_grid", "fields": {
+        "title": "max 70 chars",
+        "reasons": "array of up to 4 {label, body (max 200 chars)}" } },
+      { "slide_type": "group_scenario", "fields": {
+        "intro_text": "max 250 chars -- introduces the characters/situation",
+        "character_notes": "max 300 chars -- brief strengths/roles of each character",
+        "scenario_body": "max 300 chars -- the task/project they must complete",
+        "collaboration_point": "max 250 chars -- what happens if they don't work together" } },
+      { "slide_type": "connection_example", "fields": {
+        "example_body": "max 350 chars -- a concrete example linking concept to real countries/places",
+        "closing_line": "max 150 chars" } },
+      { "slide_type": "real_world_examples", "fields": {
+        "intro_text": "max 250 chars",
+        "examples": "array of up to 4 {label, body (max 200 chars)}" } },
+      { "slide_type": "discussion_corner", "fields": {
+        "scenario_reference": "max 150 chars", "discussion_question": "max 250 chars" } },
+      { "slide_type": "reflection_questions", "fields": {
+        "questions": "array of up to 2 open reflection questions (no printed answer)" } },
+      { "slide_type": "chapter_summary", "fields": {
+        "points": "array of up to 4 short summary statements (max 200 chars each)" } },
+      { "slide_type": "suggested_project", "fields": {
+        "instructions": "max 300 chars", "project_title": "max 60 chars" } },
+      { "slide_type": "check_understanding", "fields": {
+        "question_stem": "max 300 chars -- the question(s), can include a True/False follow-up",
+        "options": "max 300 chars -- multiple-choice options as one formatted block" } }
+    ]
+  }
+}
