@@ -10,3 +10,9 @@ processed/
 content/
 raw_content/
 batches/
+
+# Python virtualenv + tooling caches (adopt-and-operate additions)
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
