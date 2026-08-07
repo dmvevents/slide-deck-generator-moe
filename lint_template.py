@@ -34,12 +34,25 @@ from pptx.oxml.ns import qn
 
 from audit_layout import _abs_rect_pt, _iter_text_shapes
 
-# Slide canvas for every template in this repo (see TEMPLATE_FLAWS.md).
+# Most templates in this repo are 20.0 x 11.25 in (16:9), but NOT all: the
+# math / math_with_unit_intro templates are tall "book page" pages
+# (20.0 x 23.375 in). Measuring a box against a hardcoded 11.25 in height
+# therefore false-flags every box on the lower half of a math page as
+# OFF_CANVAS. The canvas is read PER-DECK from the presentation's own
+# slide_width/slide_height (see _canvas_pt), so the linter is correct for
+# any page geometry. These constants remain only as the documented default.
 CANVAS_W_IN = 20.0
 CANVAS_H_IN = 11.25
 PT_PER_IN = 72.0
-CANVAS_W_PT = CANVAS_W_IN * PT_PER_IN
-CANVAS_H_PT = CANVAS_H_IN * PT_PER_IN
+EMU_PER_IN = 914400.0
+
+
+def _canvas_pt(prs) -> tuple[float, float]:
+    """Actual (width, height) of this deck's slides in points, read from the
+    presentation rather than assumed, so non-16:9 templates (e.g. math's tall
+    book page) are measured against their real edges."""
+    return (prs.slide_width / EMU_PER_IN * PT_PER_IN,
+            prs.slide_height / EMU_PER_IN * PT_PER_IN)
 
 # A box is only flagged if it pokes out by more than this, so hairline
 # rounding / intentional bleed doesn't trip the linter.
@@ -72,6 +85,8 @@ def lint_deck(pptx_path) -> list[dict]:
     deck; a genuinely unreadable file will raise from Presentation()."""
     prs = Presentation(str(pptx_path))
     findings: list[dict] = []
+    canvas_w_pt, canvas_h_pt = _canvas_pt(prs)
+    canvas_w_in, canvas_h_in = canvas_w_pt / PT_PER_IN, canvas_h_pt / PT_PER_IN
 
     for si, slide in enumerate(prs.slides, start=1):
         for shp in _iter_text_shapes(slide.shapes):
@@ -85,10 +100,10 @@ def lint_deck(pptx_path) -> list[dict]:
                     off.append(f"left={left/PT_PER_IN:.1f}in")
                 if top < -EDGE_TOLERANCE_PT:
                     off.append(f"top={top/PT_PER_IN:.1f}in")
-                if right > CANVAS_W_PT + EDGE_TOLERANCE_PT:
-                    off.append(f"right={right/PT_PER_IN:.1f}in>{CANVAS_W_IN}")
-                if bottom > CANVAS_H_PT + EDGE_TOLERANCE_PT:
-                    off.append(f"bottom={bottom/PT_PER_IN:.1f}in>{CANVAS_H_IN}")
+                if right > canvas_w_pt + EDGE_TOLERANCE_PT:
+                    off.append(f"right={right/PT_PER_IN:.1f}in>{canvas_w_in:g}")
+                if bottom > canvas_h_pt + EDGE_TOLERANCE_PT:
+                    off.append(f"bottom={bottom/PT_PER_IN:.1f}in>{canvas_h_in:g}")
                 if off:
                     findings.append({
                         "slide": si, "type": "OFF_CANVAS", "box": shp.name,

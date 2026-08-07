@@ -96,3 +96,28 @@ def test_it_lorem_ipsum_is_a_fill_target_not_a_leak(tmp_path):
 
 def test_canvas_constants_match_documented_dimensions():
     assert (CANVAS_W_IN, CANVAS_H_IN) == (20.0, 11.25)
+
+
+# --------------------------------------------------------------------------
+# Dimension-aware canvas: math templates are tall "book pages" (20 x 23.375),
+# NOT 16:9. The linter must measure each deck against its OWN slide size, so
+# math's lower-half boxes are not false-flagged against a hardcoded 11.25 in.
+# --------------------------------------------------------------------------
+@pytest.mark.parametrize("subject", ["math", "math_with_unit_intro"])
+def test_math_book_page_templates_lint_clean_on_their_own_canvas(subject):
+    # Before the per-deck canvas fix these reported 51 / 97 spurious OFF_CANVAS
+    # findings (every box below y=11.25 on the 23.375-in-tall page). They must
+    # now be clean when measured against the real 20 x 23.375 canvas.
+    findings = lint_deck(SUBJ / subject / "template.pptx")
+    off = [f for f in findings if f["type"] == "OFF_CANVAS"]
+    assert off == [], f"{subject} false-flagged against wrong canvas height: {off}"
+
+
+@pytest.mark.parametrize("subject",
+                         ["life_science", "life_science_with_unit_intro"])
+def test_life_science_closing_and_header_boxes_on_canvas(subject):
+    # Was: '& QUICK CHECKS' header (right=20.6) + 'FOR' closing word (right=21.7)
+    # off the right edge. Both pulled on-canvas; template must be off-canvas clean.
+    findings = lint_deck(SUBJ / subject / "template.pptx")
+    off = [f for f in findings if f["type"] == "OFF_CANVAS"]
+    assert off == [], f"{subject} off-canvas boxes regressed: {off}"
