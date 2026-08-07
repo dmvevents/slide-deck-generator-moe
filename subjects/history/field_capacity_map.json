@@ -1,0 +1,151 @@
+{
+  "unit_intro.unit_label": {
+    "slide_index": 1,
+    "box_name": "TextBox 4"
+  },
+  "unit_intro.title": {
+    "slide_index": 1,
+    "box_name": "TextBox 5"
+  },
+  "unit_intro.hook_story": {
+    "slide_index": 1,
+    "box_name": "TextBox 7"
+  },
+  "unit_intro.hook_question": {
+    "slide_index": 1,
+    "box_name": "TextBox 8"
+  },
+  "prior_knowledge.recap_text": {
+    "slide_index": 2,
+    "box_name": "TextBox 14"
+  },
+  "concept_intro.title": {
+    "slide_index": 4,
+    "box_name": "TextBox 5"
+  },
+  "concept_intro.body": {
+    "slide_index": 4,
+    "box_name": "TextBox 6"
+  },
+  "concept_two_part.title": {
+    "slide_index": 5,
+    "box_name": "TextBox 5"
+  },
+  "concept_two_part.body1": {
+    "slide_index": 5,
+    "box_name": "TextBox 6"
+  },
+  "concept_two_part.body2": {
+    "slide_index": 5,
+    "box_name": "TextBox 7"
+  },
+  "worked_example.title": {
+    "slide_index": 6,
+    "box_name": "TextBox 15"
+  },
+  "worked_example.scenario_intro": {
+    "slide_index": 6,
+    "box_name": "TextBox 17"
+  },
+  "worked_example.scenario_breakdown": {
+    "slide_index": 6,
+    "box_name": "TextBox 16"
+  },
+  "worked_example.explanation": {
+    "slide_index": 6,
+    "box_name": "TextBox 14"
+  },
+  "personal_relevance.title": {
+    "slide_index": 7,
+    "box_name": "TextBox 12"
+  },
+  "personal_relevance.body": {
+    "slide_index": 7,
+    "box_name": "TextBox 13"
+  },
+  "personal_relevance.subtitle": {
+    "slide_index": 7,
+    "box_name": "TextBox 15"
+  },
+  "personal_relevance.personal_body": {
+    "slide_index": 7,
+    "box_name": "TextBox 14"
+  },
+  "local_relevance.title": {
+    "slide_index": 8,
+    "box_name": "TextBox 11"
+  },
+  "local_relevance.body": {
+    "slide_index": 8,
+    "box_name": "TextBox 12"
+  },
+  "local_relevance.example_body": {
+    "slide_index": 8,
+    "box_name": "TextBox 13"
+  },
+  "local_relevance.example_caption": {
+    "slide_index": 8,
+    "box_name": "TextBox 14"
+  },
+  "reading_passage.title": {
+    "slide_index": 9,
+    "box_name": "TextBox 19"
+  },
+  "reading_passage.hook_sentence": {
+    "slide_index": 9,
+    "box_name": "TextBox 20"
+  },
+  "reading_passage.body": {
+    "slide_index": 9,
+    "box_name": "TextBox 21"
+  },
+  "reading_passage.fact_snippet": {
+    "slide_index": 9,
+    "box_name": "TextBox 22"
+  },
+  "evidence_discussion.opening_scenario": {
+    "slide_index": 11,
+    "box_name": "TextBox 7"
+  },
+  "evidence_discussion.subtitle1": {
+    "slide_index": 11,
+    "box_name": "TextBox 9"
+  },
+  "evidence_discussion.body1": {
+    "slide_index": 11,
+    "box_name": "TextBox 10"
+  },
+  "evidence_discussion.subtitle2": {
+    "slide_index": 11,
+    "box_name": "TextBox 11"
+  },
+  "evidence_discussion.body2": {
+    "slide_index": 11,
+    "box_name": "TextBox 12"
+  },
+  "skill_builder.items_list": {
+    "slide_index": 12,
+    "box_name": "TextBox 14"
+  },
+  "skill_builder.instructions": {
+    "slide_index": 12,
+    "box_name": "TextBox 16"
+  },
+  "skill_builder.task_label": {
+    "slide_index": 12,
+    "box_name": "TextBox 17"
+  },
+  "skill_builder.steps": {
+    "slide_index": 12,
+    "box_name": "TextBox 18"
+  },
+  "skill_builder.closing_check": {
+    "slide_index": 12,
+    "box_name": "TextBox 19"
+  },
+  "closing_recap.reflection_prompt": {
+    "slide_index": 15,
+    "box_name": "TextBox 13"
+  },
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+}

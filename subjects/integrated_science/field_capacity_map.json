@@ -1,0 +1,123 @@
+{
+  "unit_intro.subtitle": {
+    "slide_index": 0,
+    "box_name": "TextBox 17"
+  },
+  "unit_intro.hook_text": {
+    "slide_index": 0,
+    "box_name": "TextBox 18"
+  },
+  "unit_goal.goal_statement": {
+    "slide_index": 1,
+    "box_name": "TextBox 17"
+  },
+  "unit_goal.journey_text": {
+    "slide_index": 1,
+    "box_name": "TextBox 15"
+  },
+  "key_vocabulary.intro_text": {
+    "slide_index": 2,
+    "box_name": "TextBox 15"
+  },
+  "bridge_back.intro_text": {
+    "slide_index": 3,
+    "box_name": "TextBox 20"
+  },
+  "bridge_back.recap_text": {
+    "slide_index": 3,
+    "box_name": "TextBox 22"
+  },
+  "concept_intro.title_line1": {
+    "slide_index": 4,
+    "box_name": "TextBox 8"
+  },
+  "concept_intro.title_line2": {
+    "slide_index": 4,
+    "box_name": "TextBox 9"
+  },
+  "concept_intro.body": {
+    "slide_index": 4,
+    "box_name": "TextBox 10"
+  },
+  "mrs_gren_intro.body": {
+    "slide_index": 5,
+    "box_name": "TextBox 15"
+  },
+  "mrs_gren_intro.subtitle": {
+    "slide_index": 5,
+    "box_name": "TextBox 16"
+  },
+  "mrs_gren_intro.processes_list": {
+    "slide_index": 5,
+    "box_name": "TextBox 17"
+  },
+  "nutrition_concept.title_line1": {
+    "slide_index": 9,
+    "box_name": "TextBox 14"
+  },
+  "nutrition_concept.title_line2": {
+    "slide_index": 9,
+    "box_name": "TextBox 15"
+  },
+  "nutrition_concept.body": {
+    "slide_index": 9,
+    "box_name": "TextBox 16"
+  },
+  "nutrition_concept.subtitle": {
+    "slide_index": 9,
+    "box_name": "TextBox 17"
+  },
+  "nutrition_concept.types_body": {
+    "slide_index": 9,
+    "box_name": "TextBox 18"
+  },
+  "living_vs_nonliving.title_line1": {
+    "slide_index": 10,
+    "box_name": "TextBox 12"
+  },
+  "living_vs_nonliving.title_line2": {
+    "slide_index": 10,
+    "box_name": "TextBox 13"
+  },
+  "living_vs_nonliving.body": {
+    "slide_index": 10,
+    "box_name": "TextBox 14"
+  },
+  "living_vs_nonliving.subtitle": {
+    "slide_index": 10,
+    "box_name": "TextBox 15"
+  },
+  "living_vs_nonliving.examples_body": {
+    "slide_index": 10,
+    "box_name": "TextBox 16"
+  },
+  "mrs_gren_summary.body": {
+    "slide_index": 12,
+    "box_name": "TextBox 10"
+  },
+  "quiz.intro_text": {
+    "slide_index": 14,
+    "box_name": "TextBox 19"
+  },
+  "matching_activity.body": {
+    "slide_index": 15,
+    "box_name": "TextBox 10"
+  },
+  "fill_in_blank.sentences": {
+    "slide_index": 16,
+    "box_name": "TextBox 15"
+  },
+  "reflect.intro_text": {
+    "slide_index": 17,
+    "box_name": "TextBox 19"
+  },
+  "reflect.questions": {
+    "slide_index": 17,
+    "box_name": "TextBox 21"
+  },
+  "unit_summary.body": {
+    "slide_index": 18,
+    "box_name": "TextBox 8"
+  },
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+}
