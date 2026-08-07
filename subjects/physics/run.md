@@ -7,7 +7,7 @@ All commands run from the **repo root** with the project venv (`.venv/bin/python
 ```bash
 .venv/bin/python lint_template.py subjects/physics/template.pptx
 ```
-Verified result: 1 OFF_CANVAS — slide 20 'FOR' extends to 21.7in (>20.0); shared closing-button template with integrated_science.
+Verified result: clean (0 OFF_CANVAS). The former slide-20 'FOR' button (was off-canvas to 21.7in) was moved on-canvas — Flaw B fix, commit 6952171.
 
 ## 2. Compose + audit the bundled example (offline, no model)
 

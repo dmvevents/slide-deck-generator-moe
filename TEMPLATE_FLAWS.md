@@ -32,13 +32,20 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 | **geography** | ✅ clean | none |
 | **history** | ✅ clean | none |
 | **it** | ✅ clean | none |
-| **chemistry** | ⚠ 5 | 3 overlaps, 2 off-slide buttons, 1 crowded closing box |
+| **chemistry** | ⚠ 3 | 3 overlaps, 1 crowded closing box · ~~2 off-slide buttons~~ ✅ fixed (commit 6952171) |
 | **social_studies** | ⚠ 3 | 2 overlaps, 1 scaffold-text leak |
-| **spanish** | ⚠ 3 | 1 overlap, 1 off-slide label, 1 short box |
-| **integrated_science** | ⚠ 2 | 1 off-slide button, 1 crowded closing box |
-| **physics** | ⚠ 1 | 1 off-slide button |
+| **spanish** | ⚠ 2 | 1 overlap, 1 short box · ~~1 off-slide label~~ ✅ fixed (commit 6952171) |
+| **integrated_science** | ⚠ 1 | 1 crowded closing box · ~~1 off-slide button~~ ✅ fixed (commit 6952171) |
+| **physics** | ✅ clean | ~~1 off-slide button~~ ✅ fixed (commit 6952171) — now linter-clean AND audit-clean |
 | **math / math_with_unit_intro** | ⛔ parked | full rebuild by team (see note) |
 | **life_science / …_unit_intro** | ❓ untested | no sample content yet — audit after content exists |
+
+> **Flaw B (off-canvas boxes) — DONE.** All 5 documented off-slide boxes were
+> moved back on-canvas (commit `6952171`): spanish slide-2 SECTION 1.2,
+> chemistry slides 4 & 17, physics + integrated_science slide 20. `lint_template.py`
+> now reports **0 OFF_CANVAS** on all four subjects; the Flaw-B items detailed
+> below are retained for the historical record. **Flaw A (overlaps), C
+> (scaffold text), D (short boxes) still need a designer's judgment in PowerPoint.**
 
 Everything below is a **template geometry problem**, not a pipeline problem.
 

@@ -7,7 +7,7 @@ All commands run from the **repo root** with the project venv (`.venv/bin/python
 ```bash
 .venv/bin/python lint_template.py subjects/chemistry/template.pptx
 ```
-Verified result: 2 OFF_CANVAS — slide 4 'BACK' extends to 24.4in (>20.0); slide 17 'SECTION…' to 22.5in.
+Verified result: clean (0 OFF_CANVAS). Both former off-canvas buttons (slide 4 'BACK' to 24.4in; slide 17 'SECTION…' to 22.5in) moved on-canvas — Flaw B fix, commit 6952171. (Flaw-A overlaps on slides 14/15/18 remain — designer judgment.)
 
 ## 2. Compose + audit the bundled example (offline, no model)
 

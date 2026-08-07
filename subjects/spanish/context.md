@@ -13,7 +13,7 @@ One subject = three files (see `../context.md` for the shared contract):
 **minor findings** — composes fine; a few documented template-geometry flaws remain (design edits, not code).
 
 - TEMPLATE_FLAWS.md design count: **3 (1 overlap, 1 off-slide label, 1 short box)**.
-- Template linter (`lint_template.py`, verified): 1 OFF_CANVAS — slide 2 'SECTION 1.2' parked at x=-71.7in (71in off the LEFT edge, invisible).
+- Template linter (`lint_template.py`, verified): **clean (0 OFF_CANVAS)**. The 'SECTION 1.2' label (was parked at x=-71.7in, 71in off the LEFT edge, invisible) was moved into the header band at x=16.0in — Flaw B fix, commit 6952171. (Note: slide 2 still has a Flaw-A overlap + Flaw-D short box on the question/body pair — designer judgment, not auto-fixed.)
 - Composed-example geometry audit (verified): **2 finding(s)**.
 
 ## slide_types in `schema.json` (verified)

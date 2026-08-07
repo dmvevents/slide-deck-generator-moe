@@ -7,7 +7,7 @@ All commands run from the **repo root** with the project venv (`.venv/bin/python
 ```bash
 .venv/bin/python lint_template.py subjects/spanish/template.pptx
 ```
-Verified result: 1 OFF_CANVAS — slide 2 'SECTION 1.2' parked at x=-71.7in (71in off the LEFT edge, invisible).
+Verified result: clean (0 OFF_CANVAS). The 'SECTION 1.2' label (was at x=-71.7in, 71in off the LEFT edge) was moved into the header band at x=16.0in — Flaw B fix, commit 6952171. (slide 2 still has a Flaw-A overlap + Flaw-D short box — designer judgment.)
 
 ## 2. Compose + audit the bundled example (offline, no model)
 

@@ -13,7 +13,7 @@ One subject = three files (see `../context.md` for the shared contract):
 **minor findings** — composes fine; a few documented template-geometry flaws remain (design edits, not code).
 
 - TEMPLATE_FLAWS.md design count: **1 (1 off-slide button)**.
-- Template linter (`lint_template.py`, verified): 1 OFF_CANVAS — slide 20 'FOR' extends to 21.7in (>20.0); shared closing-button template with integrated_science.
+- Template linter (`lint_template.py`, verified): **clean (0 OFF_CANVAS)**. The former slide-20 'FOR' button (was off-canvas to 21.7in, shared closing-button template with integrated_science) was moved on-canvas — Flaw B fix, commit 6952171. Physics is now both linter-clean and composed-audit-clean.
 - Composed-example geometry audit (verified): **0 finding(s)**.
 
 ## slide_types in `schema.json` (verified)
