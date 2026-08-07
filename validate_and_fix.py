@@ -71,10 +71,17 @@ def validate_and_fix(content: dict, template_path: str, field_capacity_map: dict
     prs = Presentation(template_path)
     slides = list(prs.slides)
     # `client` kept for backwards-compat; prefer the provider abstraction
-    # so shortening runs on whatever backend is configured.
-    if client is None:
-        from providers import get_provider
-        client = get_provider()
+    # so shortening runs on whatever backend is configured. The provider is
+    # instantiated LAZILY -- only when a field is actually over its limit and
+    # a rewrite is needed. This keeps composing a deck whose content already
+    # fits fully $0 (no provider, no API key required), which is exactly the
+    # case for pre-validated content and offline layout audits.
+    def _get_client():
+        nonlocal client
+        if client is None:
+            from providers import get_provider
+            client = get_provider()
+        return client
 
     flagged_for_review = []
 
@@ -109,7 +116,7 @@ def validate_and_fix(content: dict, template_path: str, field_capacity_map: dict
             # Over the safe limit -- try shortening, up to max_retries times
             current_text = value
             for attempt in range(max_retries):
-                current_text = rewrite_to_fit(client, current_text, limit)
+                current_text = rewrite_to_fit(_get_client(), current_text, limit)
                 if len(current_text) <= limit:
                     block["fields"][field_name] = current_text
                     break

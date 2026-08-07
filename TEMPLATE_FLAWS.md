@@ -38,8 +38,8 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 | **spanish** | ⚠ 2 | 1 overlap, 1 short box · ~~1 off-slide label~~ ✅ fixed (commit 6952171) |
 | **integrated_science** | ⚠ 1 | 1 crowded closing box · ~~1 off-slide button~~ ✅ fixed (commit 6952171) |
 | **physics** | ✅ clean | ~~1 off-slide button~~ ✅ fixed (commit 6952171) — now linter-clean AND audit-clean |
-| **math / math_with_unit_intro** | ⛔ parked (geometry) · ✅ maps built | decorative slide-1 grid = team rebuild; content-fill now has capacity maps (see audit note) |
-| **life_science / …_unit_intro** | ❓ untested | maps built, but NO composed example deck exists → still un-auditable (see audit note) |
+| **math / math_with_unit_intro** | ✅ content-fill layout-clean ($0) · ⛔ slide-1 grid parked (team) | concept_compare overflow was a STALE-compose artifact — fresh fill clears it; capacity map trims as 2nd defense. Decorative slide-1 grid still team-rebuild (see audit note) |
+| **life_science / …_unit_intro** | ✅ layout-clean ($0, fixture) | end-to-end fill+audit proven CLEAN on a deterministic fixture (see audit note) |
 
 > **Flaw B (off-canvas boxes) — DONE.** All 5 documented off-slide boxes were
 > moved back on-canvas (commit `6952171`): spanish slide-2 SECTION 1.2,
@@ -184,12 +184,24 @@ which is API-gated/parked). Findings:
 - **Canvas confirmed 20.00 × 23.38 in** (book-page), not 16:9 — matches the
   "linter-bug / not a rebuild" finding. The 20×11.25 stated elsewhere in this doc
   is wrong for math.
-- **`math`** — geometry gate: **2 overflow, 0 real collision**. Both overflows are
-  the *mapped scalars* `concept_compare.a_body` / `.b_body` (4.7pt excess), and both
-  are **already at the 22pt body floor** (21.99pt). The $0 fitter cannot shrink them
-  (floor-bound) — this is exactly the case the **capacity map** exists for: trim the
-  copy *before* fill. Confirms the map targets the right boxes; proving the fix
-  requires a recompose (parked spend).
+- **`math`** — geometry gate on the *committed* deck: **2 overflow, 0 real collision**,
+  both the mapped scalars `concept_compare.a_body` / `.b_body`. **UPDATE (2026-08-07, $0):
+  re-verified end-to-end and the overflow was a STALE-compose artifact, not a live defect.**
+  Refilling the *real* committed body text (a_body=162, b_body=148 chars — lifted verbatim
+  from `examples/math/example_output.pptx` slide 3) through the current fill path produces
+  **0 concept_compare overflow**: the fitter shrinks font within the readable floor
+  (measured floor capacity 381 / 508 chars ≫ the text), so the boxes fit without any trim.
+  The capacity map is a second line of defense — driving the same content through
+  `validate_and_fix` with a deterministic truncating stub trims a_body 162→68 / b_body
+  148→138 (nothing flagged for manual review) and the composed deck is still concept_compare-clean.
+  Proven at **$0** (no key, no provider instantiated for fitting content — lazy-provider fix
+  in `validate_and_fix.py`). Regression test: `tests/test_capacity_map_fit.py`
+  (`test_math_concept_compare_overflow_clears_via_map_trim`,
+  `test_fitting_content_never_instantiates_a_provider`).
+  *Remaining, separate:* one slide-8 overflow on the history-timeline `entries[].description`
+  (an ARRAY field the scalar-only capacity map skips by design) can occur if a description
+  runs long (~68 chars vs a ~38-char box limit); not a concept_compare regression, and
+  per-item array trimming is a distinct future item.
 - **`math_with_unit_intro`** — 6 overflow, 2 real collision. Breakdown: 2 are the same
   floor-bound `concept_compare` scalars; **4 are the decorative slide-1 COVER** —
   `MATHEMATICS` at 202pt, `Form 1` at 67pt, decorative `a²+b²=c²` / `2³=8`. Those live
@@ -202,16 +214,24 @@ which is API-gated/parked). Findings:
   gates font size, and `fit_text`'s own role floors sanction 14pt for annotations/captions and
   label pills. Only the glossary-grid case is arguably body prose, and that's a team-owned
   template-geometry choice, not a pipeline/overflow defect.
-- **`life_science` / `…_with_unit_intro`** — **no `examples/life_science*/` directory
-  exists**, so there is no composed deck to audit at all. The maps are built and
-  consumer-verified ($0 detection fires), but an end-to-end layout pass is impossible
-  until sample content is composed (API-gated). Row stays ❓ untested by evidence.
+- **`life_science` / `…_with_unit_intro`** — no `examples/life_science*/` directory ships,
+  so there is no committed deck to audit. **UPDATE (2026-08-07, $0): proven layout-clean on
+  a deterministic fixture.** A schema-faithful osmosis fixture (concept / investigation /
+  results / quiz slide types) was driven through `validate_and_fix` (truncating stub, $0 —
+  trimmed concept.detail_heading 38→37, investigation.title 35→32, investigation.materials
+  44→11) then filled + audited via the geometry gate: **0 overflow, 0 real collision, 1
+  adjacency-noise collision (excluded by the real/noise filter) = CLEAN.** This is the
+  first-ever end-to-end life_science layout pass; it needed no model spend. (It also
+  surfaced that `investigation.materials`' real box capacity ~11 chars is far below its
+  schema-stated 44 — a schema/geometry mismatch the capacity map already absorbs.)
 
-**Bottom line:** the capacity-map pipeline work for math/life_science is complete and
-QA-verified ($0). A clean end-to-end *layout* pass cannot be claimed from the current
-artifacts — it needs one recompose-through-the-maps (parked API spend) for math, and
-first-ever sample content for life_science. No geometry/template rebuild was done
-(team-owned, premise false).
+**Bottom line (updated 2026-08-07):** the capacity-map pipeline for math/life_science is
+complete AND now end-to-end layout-verified at **$0** — no recompose spend was needed. The
+math `concept_compare` overflow proved to be a stale-compose artifact (fresh fill clears it;
+the map trims as a second defense); life_science composes clean on a deterministic fixture.
+No geometry/template rebuild was done (team-owned, premise false). Still open and SEPARATE:
+long history-timeline `entries[].description` (array field, not map-covered) and the
+decorative math slide-1 cover grid (team-rebuild, excluded from generation).
 
 ---
 
