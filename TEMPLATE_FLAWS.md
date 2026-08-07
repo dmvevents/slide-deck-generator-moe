@@ -5,8 +5,9 @@
 > **Flaw B (off-canvas boxes)** and **Flaw C (scaffold/placeholder text that
 > leaks into the composed deck)**. Run `python lint_template.py subjects/*/template.pptx`
 > to re-check, or `pytest tests/test_lint_template.py`. The linter reproduces
-> every Flaw-B/C item listed here. **Flaw A (overlaps) and Flaw D (short boxes)
-> still need a designer's judgment** — they surface as COLLISION/OVERFLOW in the
+> every Flaw-B/C item listed here (Flaw B + Flaw C are both now FIXED in the
+> templates — commits `6952171` and `be346cc`). **Flaw A (overlaps) and Flaw D
+> (short boxes) still need a designer's judgment** — they surface as COLLISION/OVERFLOW in the
 > geometry auditor and are fixed by hand in PowerPoint. **Math is a full rebuild
 > owned by the Math team** (they are revising the template) — not automated here.
 
@@ -33,7 +34,7 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 | **history** | ✅ clean | none |
 | **it** | ✅ clean | none |
 | **chemistry** | ⚠ 3 | 3 overlaps, 1 crowded closing box · ~~2 off-slide buttons~~ ✅ fixed (commit 6952171) |
-| **social_studies** | ⚠ 3 | 2 overlaps, 1 scaffold-text leak |
+| **social_studies** | ⚠ 2 | 2 overlaps · ~~1 scaffold-text leak~~ ✅ fixed (commit be346cc) |
 | **spanish** | ⚠ 2 | 1 overlap, 1 short box · ~~1 off-slide label~~ ✅ fixed (commit 6952171) |
 | **integrated_science** | ⚠ 1 | 1 crowded closing box · ~~1 off-slide button~~ ✅ fixed (commit 6952171) |
 | **physics** | ✅ clean | ~~1 off-slide button~~ ✅ fixed (commit 6952171) — now linter-clean AND audit-clean |
@@ -44,8 +45,9 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 > moved back on-canvas (commit `6952171`): spanish slide-2 SECTION 1.2,
 > chemistry slides 4 & 17, physics + integrated_science slide 20. `lint_template.py`
 > now reports **0 OFF_CANVAS** on all four subjects; the Flaw-B items detailed
-> below are retained for the historical record. **Flaw A (overlaps), C
-> (scaffold text), D (short boxes) still need a designer's judgment in PowerPoint.**
+> below are retained for the historical record. **Flaw C (scaffold text) is also
+> DONE** (commit `be346cc` — the one social_studies marker cleared). **Flaw A
+> (overlaps) and D (short boxes) still need a designer's judgment in PowerPoint.**
 
 Everything below is a **template geometry problem**, not a pipeline problem.
 
@@ -115,14 +117,18 @@ that was dragged past the edge.
 Template instruction text that was never removed. When the content generator
 doesn't fill that specific box, the placeholder shows through in the final deck.
 
-**social_studies**
-- **Slide 9** — a media-placeholder box still contains
+**social_studies** — ✅ **FIXED (commit `be346cc`).**
+- **Slide 9** — a media-placeholder box (TextBox 11) carried
   **"Insert Image / Video / Simulation Here — Keep media inside this frame so text
-  remains…"**. It currently renders faint/white inside the dashed box, but the text
-  is still in the file and can surface depending on how the deck is opened. (TextBox 11)
+  remains…"**. The generator never fills this frame, so the placeholder survived into
+  composed decks. **Resolved:** the placeholder text was cleared from the template
+  while the frame box itself was preserved (still 0×−0.02in, 11.14×9.46in) so the
+  generator can still populate it. social_studies was the ONLY template of 14 carrying
+  this marker; `lint_template.py` is now scaffold-clean across all 14. Regression
+  guard + positive detector test: `tests/test_lint_template.py`
+  (`test_social_studies_media_placeholder_no_longer_leaks`,
+  `test_scaffold_detector_fires_on_a_media_placeholder`).
 
-> **Fix:** clear the placeholder text from the box in the template (leave the box
-> itself — it's exactly where a repo image should be dropped). ~1 min.
 > **Note:** this same dashed box is the natural target for the image-pull feature —
 > see the images note at the end.
 

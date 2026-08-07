@@ -70,16 +70,42 @@ def test_chemistry_has_no_offslide_buttons():
 # --------------------------------------------------------------------------
 # Documented Flaw C (scaffold leak) — judged on the COMPOSED deck
 # --------------------------------------------------------------------------
-def test_social_studies_media_placeholder_leaks_into_composed_deck(tmp_path):
+def test_social_studies_media_placeholder_no_longer_leaks(tmp_path):
+    # Flaw C (social_studies slide 9 media-frame scaffold) was FIXED in commit
+    # be346cc, which cleared the "Insert Image / Video / Simulation Here / Keep
+    # media inside this frame" text from the template while keeping the box.
+    # This is now a REGRESSION GUARD: the composed deck must stay scaffold-clean.
+    # (The predecessor asserted the leak was still present; it was an inverted
+    #  tripwire that correctly started failing once the leak was removed.)
     content = json.loads(
         (ROOT / "examples" / "social_studies" / "example_content.json").read_text())
     fill = app.load_fill_module("social_studies")
     out = tmp_path / "ss.pptx"
     fill.fill_deck_from_content(
         content, str(SUBJ / "social_studies" / "template.pptx"), str(out))
-    findings = lint_deck(out)
-    scaffold = [f for f in findings if f["type"] == "SCAFFOLD_TEXT"]
-    assert scaffold, "the 'Insert Image / Video / Simulation Here' leak was not caught"
+    scaffold = [f for f in lint_deck(out) if f["type"] == "SCAFFOLD_TEXT"]
+    assert scaffold == [], (
+        f"social_studies scaffold leak regressed (Flaw C reintroduced): {scaffold}")
+
+
+def test_scaffold_detector_fires_on_a_media_placeholder(tmp_path):
+    # Positive counterpart to the regression guard above: prove SCAFFOLD_TEXT
+    # detection actually works, so the "no longer leaks" assertion can't pass
+    # vacuously if the detector itself breaks. Builds a minimal deck carrying
+    # the exact marker text and asserts lint_deck flags it.
+    from pptx import Presentation
+    from pptx.util import Inches
+
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[6])  # blank layout
+    tb = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(4), Inches(1))
+    tb.text_frame.text = ("Insert Image / Video / Simulation Here — "
+                          "Keep media inside this frame")
+    out = tmp_path / "marker.pptx"
+    prs.save(str(out))
+    scaffold = [f for f in lint_deck(out) if f["type"] == "SCAFFOLD_TEXT"]
+    assert scaffold, "SCAFFOLD_TEXT detector failed to flag a known marker"
+    assert scaffold[0]["box"] == "TextBox 1"
 
 
 def test_it_lorem_ipsum_is_a_fill_target_not_a_leak(tmp_path):
