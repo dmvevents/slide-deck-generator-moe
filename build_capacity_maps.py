@@ -37,6 +37,7 @@ import ast
 import glob
 import json
 import os
+import re
 
 from pptx import Presentation
 
@@ -88,30 +89,103 @@ def _scalar_field_from_arg(arg):
     return None
 
 
-class FillWalker(ast.NodeVisitor):
-    """Walks fill_deck_from_content, tracking the current (slide_type, slide_index)
-    binding and recording scalar field->box wirings."""
+class FillWalker:
+    """Walks fill_deck_from_content and the helper functions it calls, tracking the
+    current (slide_type, slide_index) binding and recording scalar field->box wirings.
 
-    def __init__(self):
-        self.cur_type = None
-        self.cur_slide = None
+    Handles three subject idioms:
+      * direct:   s = slides[N]; set_lines(get_shape(s,"TextBox X").text_frame, [d["f"]])
+      * helper:   _set(s, "TextBox X", d["f"])                     (math/life_science)
+      * offset:   fill_lesson_core(slides, 3, by_type) -> inside, s = slides[off + N]
+                  is resolved by carrying the call-site offset into the helper walk.
+
+    `funcs` maps function name -> its FunctionDef so calls to helpers can be followed.
+    """
+
+    def __init__(self, funcs):
+        self.funcs = funcs
         self.entries = {}      # "type.field" -> {slide_index, box_name}
         self.skipped = []      # human-readable notes for anything ambiguous
 
-    def visit_Assign(self, node):
-        # d = by_type["<type>"][...]  -> set current slide_type
-        if (len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                and node.targets[0].id == "d"):
-            t = self._type_from_by_type(node.value)
-            if t is not None:
-                self.cur_type = t
-        # s = slides[N]  -> set current slide index
-        if (len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                and node.targets[0].id == "s"):
-            idx = self._index_from_slides(node.value)
-            if idx is not None:
-                self.cur_slide = idx
-        self.generic_visit(node)
+    def run(self, fn_node):
+        if fn_node is not None:
+            self._walk_body(fn_node.body, cur={"type": None, "slide": None},
+                            offset_name=None, offset_val=0, seen=set())
+
+    def _walk_body(self, body, cur, offset_name, offset_val, seen):
+        """Walk statements in order so d/s bindings flow top-to-bottom. `cur` is a
+        mutable dict carried through nested blocks so an `if` block inherits the
+        binding set just above it."""
+        for stmt in body:
+            self._walk_stmt(stmt, cur, offset_name, offset_val, seen)
+
+    def _walk_stmt(self, stmt, cur, offset_name, offset_val, seen):
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 \
+                and isinstance(stmt.targets[0], ast.Name):
+            tgt = stmt.targets[0].id
+            if tgt == "d":
+                t = self._type_from_by_type(stmt.value)
+                if t is not None:
+                    cur["type"] = t
+            elif tgt == "s":
+                idx = self._index_from_slides(stmt.value, offset_name, offset_val)
+                if idx is not None:
+                    cur["slide"] = idx
+            return
+        # recurse into nested blocks (if / for / with), sharing the same `cur` so
+        # bindings established just before an `if` remain visible inside it.
+        for field in ("body", "orelse", "finalbody"):
+            block = getattr(stmt, field, None)
+            if isinstance(block, list):
+                self._walk_body(block, cur, offset_name, offset_val, seen)
+        # expression statements = the actual set_lines/_set/helper calls
+        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+            self._handle_call(stmt.value, cur, offset_name, offset_val, seen)
+
+    def _handle_call(self, node, cur, offset_name, offset_val, seen):
+        fn = node.func.id if isinstance(node.func, ast.Name) else None
+        # --- fill helpers: set_lines / set_second_paragraph / _set ---
+        box = field = None
+        if fn == "set_lines" and node.args:
+            first = node.args[0]
+            if isinstance(first, ast.Attribute) and first.attr == "text_frame":
+                box = _is_get_shape(first.value)
+            field = _scalar_field_from_arg(node.args[1]) if len(node.args) >= 2 else None
+        elif fn == "set_second_paragraph" and node.args:
+            box = _is_get_shape(node.args[0])
+            field = _scalar_field_from_arg(node.args[1]) if len(node.args) >= 2 else None
+        elif fn == "_set" and len(node.args) >= 3:
+            # _set(slide, "TextBox X", <value>)  -- box is a bare string literal
+            box = _str_const(node.args[1])
+            field = _scalar_field_from_arg(node.args[2])
+
+        if box and field:
+            if cur["type"] is not None and cur["slide"] is not None:
+                key = f"{cur['type']}.{field}"
+                if key not in self.entries:
+                    self.entries[key] = {"slide_index": cur["slide"], "box_name": box}
+            else:
+                self.skipped.append(f"{fn} {box}/{field}: no slide/type binding in scope")
+            return
+
+        # --- following a helper call: fill_lesson_core(slides, <off>, by_type) ---
+        if fn in self.funcs and fn not in seen:
+            helper = self.funcs[fn]
+            off_name, off_val = self._resolve_offset(helper, node)
+            self._walk_body(helper.body, {"type": None, "slide": None},
+                            off_name, off_val, seen | {fn})
+
+    @staticmethod
+    def _resolve_offset(helper_def, call_node):
+        """If the helper has an `off`/`offset` parameter, resolve its int value from
+        the matching positional arg at this call site. Returns (param_name, value)."""
+        params = [a.arg for a in helper_def.args.args]
+        for i, name in enumerate(params):
+            if name in ("off", "offset") and i < len(call_node.args):
+                val = _int_const(call_node.args[i])
+                if val is not None:
+                    return name, val
+        return None, 0
 
     @staticmethod
     def _type_from_by_type(value):
@@ -125,46 +199,71 @@ class FillWalker(ast.NodeVisitor):
         return None
 
     @staticmethod
-    def _index_from_slides(value):
-        if (isinstance(value, ast.Subscript) and isinstance(value.value, ast.Name)
+    def _index_from_slides(value, offset_name, offset_val):
+        # slides[<int>]  (absolute)  or  slides[off + <int>]  (offset-relative)
+        if not (isinstance(value, ast.Subscript) and isinstance(value.value, ast.Name)
                 and value.value.id == "slides"):
-            return _int_const(value.slice)
+            return None
+        sl = value.slice
+        n = _int_const(sl)
+        if n is not None:
+            return n
+        if (offset_name and isinstance(sl, ast.BinOp) and isinstance(sl.op, ast.Add)):
+            a, b = sl.left, sl.right
+            name = num = None
+            for side in (a, b):
+                if isinstance(side, ast.Name) and side.id == offset_name:
+                    name = side.id
+                elif _int_const(side) is not None:
+                    num = _int_const(side)
+            if name is not None and num is not None:
+                return offset_val + num
         return None
 
-    def visit_Call(self, node):
-        fn = node.func.id if isinstance(node.func, ast.Name) else None
-        if fn in ("set_lines", "set_second_paragraph") and node.args:
-            box = None
-            field = None
-            if fn == "set_lines":
-                # set_lines(get_shape(s, "TextBox X").text_frame, <arg>)
-                first = node.args[0]
-                if isinstance(first, ast.Attribute) and first.attr == "text_frame":
-                    box = _is_get_shape(first.value)
-                field = _scalar_field_from_arg(node.args[1]) if len(node.args) >= 2 else None
-            else:  # set_second_paragraph(get_shape(s, "TextBox X"), <scalar>)
-                box = _is_get_shape(node.args[0])
-                field = _scalar_field_from_arg(node.args[1]) if len(node.args) >= 2 else None
 
-            if box and field and self.cur_type is not None and self.cur_slide is not None:
-                key = f"{self.cur_type}.{field}"
-                # first binding wins; note collisions instead of silently overwriting
-                if key not in self.entries:
-                    self.entries[key] = {"slide_index": self.cur_slide, "box_name": box}
-            elif box and field and (self.cur_type is None or self.cur_slide is None):
-                self.skipped.append(f"{fn} {box}/{field}: no slide/type binding in scope")
-        self.generic_visit(node)
+_ARRAY_RE = re.compile(r"\barray\b|\blist of\b", re.I)
+
+
+def schema_array_fields(subject_dir):
+    """Return the set of "slide_type.field" keys the schema marks as ARRAYS.
+
+    schema.json shape: {"schema": {"slides": [{"slide_type": t,
+    "fields": {name: "<description>"}}]}}. A description starting/containing
+    "array of…" / "list of…" is an array field, which validate_and_fix.py skips
+    (it type-guards on str). This is the authoritative scalar/array discriminator
+    -- the AST alone cannot tell `_set(s, box, d["concepts"])` (an array passed
+    bare, no `[]` default) from a scalar. Missing schema -> empty set (AST-only).
+    """
+    path = os.path.join(subject_dir, "schema.json")
+    if not os.path.exists(path):
+        return set()
+    root = json.load(open(path))
+    sch = root.get("schema", root)
+    arrays = set()
+    for sl in sch.get("slides", []):
+        st = sl.get("slide_type")
+        for name, desc in (sl.get("fields") or {}).items():
+            if isinstance(desc, str) and _ARRAY_RE.search(desc):
+                arrays.add(f"{st}.{name}")
+    return arrays
 
 
 def build_map_for_fill(fill_path):
     src = open(fill_path).read()
     tree = ast.parse(src)
-    walker = FillWalker()
-    # only walk the fill function body
-    for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and node.name == "fill_deck_from_content":
-            walker.visit(node)
-            break
+    # index every top-level function so the walker can follow calls into helpers
+    # (fill_lesson_core, _set, etc.) with their call-site offset resolved.
+    funcs = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+    walker = FillWalker(funcs)
+    walker.run(funcs.get("fill_deck_from_content"))
+    # Drop entries the schema marks as arrays -- the AST can misread a bare
+    # `d["array_field"]` as scalar; the schema description is authoritative.
+    arrays = schema_array_fields(os.path.dirname(fill_path))
+    dropped_arrays = [k for k in walker.entries if k in arrays]
+    for k in dropped_arrays:
+        del walker.entries[k]
+    for k in dropped_arrays:
+        walker.skipped.append(f"{k}: schema marks array -> not a scalar length-check")
     return walker.entries, walker.skipped
 
 

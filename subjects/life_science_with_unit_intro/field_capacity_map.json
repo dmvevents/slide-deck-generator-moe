@@ -1,0 +1,87 @@
+{
+  "unit_cover.unit_title": {
+    "slide_index": 0,
+    "box_name": "TextBox 17"
+  },
+  "unit_cover.unit_blurb": {
+    "slide_index": 0,
+    "box_name": "TextBox 18"
+  },
+  "objectives.goal_statement": {
+    "slide_index": 2,
+    "box_name": "TextBox 12"
+  },
+  "connect_recall.subheading": {
+    "slide_index": 3,
+    "box_name": "TextBox 26"
+  },
+  "connect_recall.recall_body": {
+    "slide_index": 3,
+    "box_name": "TextBox 24"
+  },
+  "concept.topic_word": {
+    "slide_index": 4,
+    "box_name": "TextBox 17"
+  },
+  "concept.definition": {
+    "slide_index": 4,
+    "box_name": "TextBox 18"
+  },
+  "concept.detail_heading": {
+    "slide_index": 4,
+    "box_name": "TextBox 19"
+  },
+  "concept.detail_body": {
+    "slide_index": 4,
+    "box_name": "TextBox 20"
+  },
+  "key_points.heading": {
+    "slide_index": 5,
+    "box_name": "TextBox 26"
+  },
+  "comparison.header_line1": {
+    "slide_index": 6,
+    "box_name": "TextBox 26"
+  },
+  "comparison.header_line2": {
+    "slide_index": 6,
+    "box_name": "TextBox 27"
+  },
+  "comparison.intro": {
+    "slide_index": 6,
+    "box_name": "TextBox 28"
+  },
+  "comparison.col_a_label": {
+    "slide_index": 6,
+    "box_name": "TextBox 14"
+  },
+  "comparison.col_b_label": {
+    "slide_index": 6,
+    "box_name": "TextBox 29"
+  },
+  "comparison.caption": {
+    "slide_index": 6,
+    "box_name": "TextBox 38"
+  },
+  "worked_example.example_body": {
+    "slide_index": 7,
+    "box_name": "TextBox 14"
+  },
+  "worked_example.misconception": {
+    "slide_index": 7,
+    "box_name": "TextBox 17"
+  },
+  "investigation.title": {
+    "slide_index": 8,
+    "box_name": "TextBox 17"
+  },
+  "investigation.materials": {
+    "slide_index": 8,
+    "box_name": "TextBox 35"
+  },
+  "results_analysis.intro": {
+    "slide_index": 9,
+    "box_name": "TextBox 9"
+  },
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+}

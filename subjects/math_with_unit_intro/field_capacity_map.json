@@ -1,0 +1,91 @@
+{
+  "learning_outcome.unit_topic": {
+    "slide_index": 1,
+    "box_name": "TextBox 22"
+  },
+  "learning_outcome.outcome_intro": {
+    "slide_index": 1,
+    "box_name": "TextBox 25"
+  },
+  "learning_outcome.keywords": {
+    "slide_index": 1,
+    "box_name": "TextBox 23"
+  },
+  "key_concepts.title": {
+    "slide_index": 3,
+    "box_name": "TextBox 6"
+  },
+  "vocabulary.title": {
+    "slide_index": 4,
+    "box_name": "TextBox 57"
+  },
+  "concept_compare.title": {
+    "slide_index": 5,
+    "box_name": "TextBox 2"
+  },
+  "concept_compare.a_heading": {
+    "slide_index": 5,
+    "box_name": "TextBox 7"
+  },
+  "concept_compare.a_body": {
+    "slide_index": 5,
+    "box_name": "TextBox 8"
+  },
+  "concept_compare.b_heading": {
+    "slide_index": 5,
+    "box_name": "TextBox 9"
+  },
+  "concept_compare.b_body": {
+    "slide_index": 5,
+    "box_name": "TextBox 10"
+  },
+  "concept_explain.title": {
+    "slide_index": 6,
+    "box_name": "TextBox 6"
+  },
+  "concept_explain.body": {
+    "slide_index": 6,
+    "box_name": "TextBox 10"
+  },
+  "number_types.title": {
+    "slide_index": 7,
+    "box_name": "TextBox 19"
+  },
+  "number_types.left_body": {
+    "slide_index": 7,
+    "box_name": "TextBox 11"
+  },
+  "number_types.right_body": {
+    "slide_index": 7,
+    "box_name": "TextBox 15"
+  },
+  "examples.title": {
+    "slide_index": 8,
+    "box_name": "TextBox 6"
+  },
+  "examples.a_heading": {
+    "slide_index": 8,
+    "box_name": "TextBox 10"
+  },
+  "examples.a_body": {
+    "slide_index": 8,
+    "box_name": "TextBox 11"
+  },
+  "examples.b_heading": {
+    "slide_index": 8,
+    "box_name": "TextBox 15"
+  },
+  "examples.b_body": {
+    "slide_index": 8,
+    "box_name": "TextBox 16"
+  },
+  "practice.title": {
+    "slide_index": 9,
+    "box_name": "TextBox 3"
+  },
+  "history.title": {
+    "slide_index": 10,
+    "box_name": "TextBox 3"
+  },
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+}
