@@ -20,7 +20,19 @@ Subject/unit can be given globally (--subject it --unit 2) or per-file in
 a manifest. Files whose name can't be mapped to a subject are skipped and
 reported -- one bad file never sinks the batch.
 
+DRY RUN (--dry-run): resolve every job through the REAL offline path
+(extract text, pick schema, make deck_id) but STOP before the two spend
+points -- it never instantiates a provider (no API key needed) and never
+calls generate_batch. Instead it writes a dry_run_report.json that groups
+each would-be deck by routing engine (generate+compose vs generate-only
+fallback for subjects with no template) and estimates prompt tokens + a
+dollar cost, so a 20k-slide batch can be sized and reviewed BEFORE any
+live model spend is approved. Exit code 0; produces zero decks and $0 cost.
+
 Examples:
+  # size a batch with NO spend and NO key -- prints routing + cost estimate
+  python run_batch.py --manifest run.json --output ./plan --dry-run
+
   # simplest: a folder, one subject, Anthropic backend (default)
   python run_batch.py --input ./lessons --subject it --unit 2 --output ./decks
 
@@ -149,6 +161,150 @@ def _build_jobs(files, default_subject, default_unit, manifest):
     return jobs, meta, failures
 
 
+# ----------------------------------------------------------------------
+# Dry-run cost model. Prices are USD per 1M tokens (input, output) and are
+# advisory only -- they let a 20k-slide batch be sized before spend is
+# approved. Update as needed; unknown models fall back to DEFAULT_PRICE.
+# ----------------------------------------------------------------------
+_PRICE_PER_MTOK = {
+    # model substring -> (input_per_1M, output_per_1M) USD
+    "claude-sonnet-4-5":            (3.00, 15.00),
+    "claude-3-5-sonnet":            (3.00, 15.00),
+    "claude-opus":                  (15.00, 75.00),
+    "claude-haiku":                 (0.80, 4.00),
+    "claude-3-5-haiku":             (0.80, 4.00),
+}
+_DEFAULT_PRICE = (3.00, 15.00)          # assume Sonnet-class if unknown
+_CHARS_PER_TOKEN = 4                    # standard rough estimate
+# Batch APIs (Anthropic Message Batches, Bedrock) bill at ~50% of on-demand.
+_BATCH_DISCOUNT = 0.5
+# Typical OUTPUT size per deck, grounded in the repo's real generated
+# artifacts: examples/*/example_content.json measure 845-3,622 tokens
+# (mean ~1,922). We bill the mean, NOT DECK_MAX_TOKENS (64k) -- that is the
+# max_tokens CEILING, not typical usage, and using it overstates output cost
+# ~30x. The report carries the ceiling separately as a worst-case bound.
+_TYPICAL_OUTPUT_TOKENS = 2000
+# Override for sizing: DECK_DRYRUN_OUTPUT_TOKENS wins if set.
+
+
+def _price_for(model):
+    m = (model or "").lower()
+    for key, price in _PRICE_PER_MTOK.items():
+        if key in m:
+            return price
+    return _DEFAULT_PRICE
+
+
+def _estimate_job_cost(job, model, out_token_budget):
+    """(in_tokens, out_tokens, usd) for one resolved job, batch-discounted."""
+    prompt_chars = len(job.get("system", "")) + len(job.get("user", ""))
+    in_tok = max(1, prompt_chars // _CHARS_PER_TOKEN)
+    out_tok = out_token_budget
+    in_price, out_price = _price_for(model)
+    usd = ((in_tok / 1_000_000) * in_price
+           + (out_tok / 1_000_000) * out_price) * _BATCH_DISCOUNT
+    return in_tok, out_tok, usd
+
+
+def _dry_run(jobs, meta, read_failures, out_dest, model,
+             out_token_budget, out_token_ceiling=None):
+    """Everything run_batch does EXCEPT the two spend points (get_provider,
+    generate_batch). Groups would-be decks by routing engine, estimates
+    tokens + cost, writes dry_run_report.json. Returns exit code 0.
+
+    out_token_budget is the TYPICAL per-deck output (grounded on real
+    artifacts); out_token_ceiling (optional) is the max_tokens worst case,
+    reported alongside so the batch's upper cost bound is visible too."""
+    # Routing: a subject with a full template/schema/fill entry goes
+    # generate+compose; anything else can still be generated but has no
+    # template to compose into (this mirrors compose_deck's own gate).
+    has_template = set(getattr(pipeline, "SUBJECT_REGISTRY", {}).keys())
+
+    by_routing = {"generate+compose": [], "generate-only (no template)": []}
+    by_subject = {}
+    totals = {"in_tokens": 0, "out_tokens": 0, "usd": 0.0, "usd_ceiling": 0.0}
+    deck_rows = []
+
+    for job in jobs:
+        info = meta[job["id"]]
+        subject = info["subject"]
+        routing = ("generate+compose" if subject in has_template
+                   else "generate-only (no template)")
+        in_tok, out_tok, usd = _estimate_job_cost(job, model, out_token_budget)
+        totals["in_tokens"] += in_tok
+        totals["out_tokens"] += out_tok
+        totals["usd"] += usd
+        if out_token_ceiling:
+            _, _, usd_ceil = _estimate_job_cost(job, model, out_token_ceiling)
+            totals["usd_ceiling"] += usd_ceil
+
+        row = {"deck_id": job["id"], "subject": subject, "unit": info["unit"],
+               "source": info["source"], "routing": routing,
+               "est_input_tokens": in_tok, "est_output_tokens": out_tok,
+               "est_cost_usd": round(usd, 4),
+               "has_capacity_map": bool(
+                   getattr(pipeline, "SUBJECT_REGISTRY", {})
+                   .get(subject, {}).get("capacity_map"))}
+        deck_rows.append(row)
+        by_routing[routing].append(job["id"])
+        by_subject.setdefault(subject, {"count": 0, "routing": routing,
+                                        "est_cost_usd": 0.0})
+        by_subject[subject]["count"] += 1
+        by_subject[subject]["est_cost_usd"] = round(
+            by_subject[subject]["est_cost_usd"] + usd, 4)
+
+    report = {
+        "mode": "dry-run",
+        "spend": 0,
+        "note": "No provider instantiated, no API key required, no model "
+                "calls made. Token/cost figures are estimates (chars/4, "
+                "batch-discounted) to size the batch before spend approval.",
+        "model_assumed": model or "(default: claude-sonnet-4-5)",
+        "output_tokens_per_deck_typical": out_token_budget,
+        "output_tokens_per_deck_ceiling": out_token_ceiling,
+        "totals": {
+            "jobs_resolved": len(jobs),
+            "read_failures": len(read_failures),
+            "generate_and_compose": len(by_routing["generate+compose"]),
+            "generate_only_fallback":
+                len(by_routing["generate-only (no template)"]),
+            "est_input_tokens": totals["in_tokens"],
+            "est_output_tokens": totals["out_tokens"],
+            "est_total_cost_usd": round(totals["usd"], 2),
+            "est_total_cost_usd_worst_case_ceiling":
+                round(totals["usd_ceiling"], 2) if out_token_ceiling else None,
+        },
+        "by_routing": {k: len(v) for k, v in by_routing.items()},
+        "by_subject": by_subject,
+        "decks": deck_rows,
+        "read_failures": read_failures,
+    }
+
+    # Write locally (never to s3 in a dry run -- keep it side-effect free
+    # beyond one local report file).
+    dest = Path(out_dest) if not _is_s3(out_dest) else Path(".")
+    dest.mkdir(parents=True, exist_ok=True)
+    rp = dest / "dry_run_report.json"
+    json.dump(report, open(rp, "w"), indent=2)
+
+    t = report["totals"]
+    print(f"[dry-run] {t['jobs_resolved']} job(s) resolved, "
+          f"{t['read_failures']} unreadable", flush=True)
+    print(f"[dry-run] routing: {t['generate_and_compose']} generate+compose, "
+          f"{t['generate_only_fallback']} generate-only (no template)",
+          flush=True)
+    print(f"[dry-run] est tokens: {t['est_input_tokens']:,} in / "
+          f"{t['est_output_tokens']:,} out", flush=True)
+    ceil = t.get("est_total_cost_usd_worst_case_ceiling")
+    ceil_str = f" (worst-case ceiling ${ceil:.2f})" if ceil else ""
+    print(f"[dry-run] est cost: ${t['est_total_cost_usd']:.2f}{ceil_str} "
+          f"(batch-discounted, model={report['model_assumed']}, "
+          f"~{out_token_budget} out tok/deck)", flush=True)
+    print(f"[dry-run] report -> {rp}  |  $0 spent, 0 decks composed",
+          flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Headless slide-deck batch runner")
     ap.add_argument("--input", help="folder or s3:// prefix of lesson files")
@@ -158,6 +314,9 @@ def main():
     ap.add_argument("--output", required=True, help="folder or s3:// prefix for decks")
     ap.add_argument("--image-manifest-url", default=None,
                     help="optional image asset_manifest.json URL")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="resolve jobs + size the batch WITHOUT instantiating "
+                         "a provider or calling any model (no key, $0, 0 decks)")
     args = ap.parse_args()
 
     if args.image_manifest_url:
@@ -168,9 +327,13 @@ def main():
     if not src:
         ap.error("provide --input or a manifest with an 'input' field")
 
-    provider = get_provider()
-    print(f"[run] backend={provider.name} "
-          f"model={os.environ.get('DECK_MODEL','(default)')}", flush=True)
+    # In a dry run we never touch a provider (no key, no client, no spend).
+    # The real run instantiates it up front so a misconfig fails fast.
+    provider = None
+    if not args.dry_run:
+        provider = get_provider()
+        print(f"[run] backend={provider.name} "
+              f"model={os.environ.get('DECK_MODEL','(default)')}", flush=True)
 
     with tempfile.TemporaryDirectory() as work:
         files = _download_inputs(src, work)
@@ -180,6 +343,17 @@ def main():
             files, args.subject, args.unit, manifest)
         for f in read_failures:
             print(f"[skip] {f}", flush=True)
+
+        if args.dry_run:
+            # Same real job-resolution above; stop before any spend and size
+            # the batch instead. Report goes to --output locally.
+            model = os.environ.get("DECK_MODEL", "claude-sonnet-4-5")
+            out_typical = int(os.environ.get("DECK_DRYRUN_OUTPUT_TOKENS",
+                                             str(_TYPICAL_OUTPUT_TOKENS)))
+            out_ceiling = int(os.environ.get("DECK_MAX_TOKENS", "64000"))
+            return _dry_run(jobs, meta, read_failures, args.output,
+                            model, out_typical, out_ceiling)
+
         if not jobs:
             json.dump({"decks": [], "read_failures": read_failures},
                       open(Path(work) / "run_report.json", "w"), indent=2)
