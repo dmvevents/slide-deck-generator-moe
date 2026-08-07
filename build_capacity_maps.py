@@ -74,10 +74,16 @@ def _scalar_field_from_arg(arg):
     if (isinstance(arg, ast.Subscript) and isinstance(arg.value, ast.Name)
             and arg.value.id == "d"):
         return _str_const(arg.slice)
-    # d.get("field") / d.get("field", "")
+    # d.get("field") / d.get("field", "")  -- but NOT d.get("field", []).
+    # A list/dict default means the field is an array passed RAW to set_lines
+    # (e.g. set_lines(..., d.get("objectives", []))), which validate_and_fix
+    # skips (it type-guards on str). Only a scalar default (or none) is a
+    # length-checkable string field.
     if (isinstance(arg, ast.Call) and isinstance(arg.func, ast.Attribute)
             and arg.func.attr == "get" and isinstance(arg.func.value, ast.Name)
             and arg.func.value.id == "d" and arg.args):
+        if len(arg.args) >= 2 and isinstance(arg.args[1], (ast.List, ast.Dict, ast.Tuple)):
+            return None  # array/object default -> not a scalar field
         return _str_const(arg.args[0])
     return None
 
