@@ -38,29 +38,33 @@ def test_clean_templates_have_no_offcanvas(subject):
 
 
 # --------------------------------------------------------------------------
-# Documented Flaw B (off-canvas) — pin the exact known offenders
+# Documented Flaw B (off-canvas) — FIXED in-template; these now guard that the
+# once-off-canvas boxes stay on-canvas (regression tripwires for the fix).
 # --------------------------------------------------------------------------
-def test_spanish_section_label_is_far_off_left_edge():
-    # TEMPLATE_FLAWS.md: spanish slide 2 "SECTION 1.2" parked at x = -71.7 in.
+def test_spanish_section_label_is_on_canvas():
+    # Was: spanish slide 2 "SECTION 1.2" parked at x = -71.7 in (71 in off left).
+    # Now moved into the header band; must no longer be off-canvas.
     findings = lint_deck(SUBJ / "spanish" / "template.pptx")
     hit = [f for f in findings
            if f["type"] == "OFF_CANVAS" and "SECTION" in f["text"].upper()]
-    assert hit, f"expected the stray SECTION 1.2 box; got {findings}"
-    assert "left=-71" in hit[0]["detail"]
+    assert hit == [], f"SECTION 1.2 box regressed off-canvas: {hit}"
 
 
-def test_physics_and_intsci_share_offslide_closing_button():
-    # Both share a template family; slide 20 button extends to 21.7in > 20.0.
+def test_physics_and_intsci_closing_button_is_on_canvas():
+    # Both share a template family; slide 20 "FOR" button was 1.7 in off the
+    # right edge. Now moved on-canvas; slide 20 must have no off-canvas boxes.
     for subject in ("physics", "integrated_science"):
         findings = lint_deck(SUBJ / subject / "template.pptx")
         off = [f for f in findings if f["type"] == "OFF_CANVAS" and f["slide"] == 20]
-        assert off, f"{subject} slide 20 off-canvas button not detected"
+        assert off == [], f"{subject} slide 20 off-canvas button regressed: {off}"
 
 
-def test_chemistry_has_two_offslide_buttons():
+def test_chemistry_has_no_offslide_buttons():
+    # Was: two off-slide buttons (slide 4 BACK to 24.4in, slide 17 to 22.5in).
+    # Both moved on-canvas; the template must now be off-canvas clean.
     findings = lint_deck(SUBJ / "chemistry" / "template.pptx")
     off = [f for f in findings if f["type"] == "OFF_CANVAS"]
-    assert len(off) >= 2, f"expected chemistry's 2 off-slide buttons; got {off}"
+    assert off == [], f"chemistry off-slide buttons regressed: {off}"
 
 
 # --------------------------------------------------------------------------
