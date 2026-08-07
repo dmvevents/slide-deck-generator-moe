@@ -39,7 +39,7 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 | **integrated_science** | ⚠ 1 | 1 crowded closing box · ~~1 off-slide button~~ ✅ fixed (commit 6952171) |
 | **physics** | ✅ clean | ~~1 off-slide button~~ ✅ fixed (commit 6952171) — now linter-clean AND audit-clean |
 | **math / math_with_unit_intro** | ✅ content-fill layout-clean ($0) · ⛔ slide-1 grid parked (team) | concept_compare overflow was a STALE-compose artifact — fresh fill clears it; capacity map trims as 2nd defense. Decorative slide-1 grid still team-rebuild (see audit note) |
-| **life_science / …_unit_intro** | ✅ layout-clean ($0, fixture) | end-to-end fill+audit proven CLEAN on a deterministic fixture (see audit note) |
+| **life_science / …_unit_intro** | ⚠ short-content clean · ⛔ array-field overflow at full length ($0) | CLEAN on a short osmosis fixture, but a full-coverage max-length stress shows the array-field capacity gap (comparison.rows[], investigation.steps[], key_points.points[]) + 3 unmapped scalars + 1 optimistic scalar cap. Pipeline capacity-map work, not template geometry (see 2026-08-08 audit note) |
 
 > **Flaw B (off-canvas boxes) — DONE.** All 5 documented off-slide boxes were
 > moved back on-canvas (commit `6952171`): spanish slide-2 SECTION 1.2,
@@ -232,6 +232,69 @@ the map trims as a second defense); life_science composes clean on a determinist
 No geometry/template rebuild was done (team-owned, premise false). Still open and SEPARATE:
 long history-timeline `entries[].description` (array field, not map-covered) and the
 decorative math slide-1 cover grid (team-rebuild, excluded from generation).
+
+### Audit results — Life Science + Math variants, FULL-COVERAGE stress (2026-08-08, $0)
+
+The 2026-08-07 life_science note above ("proven layout-clean, 0 overflow") was measured on a
+**minimal short-content** osmosis fixture touching only 4 slide types. A **full-coverage
+fixture** — all 11 slide types, every text field padded to (or near) its schema-stated max —
+driven through the REAL pipeline (`validate_and_fix` scalar-trim + the compose-time
+`set_lines` fitter, truncating stub, **$0/no-key/no-network**) exposes structural gaps the
+short fixture never reached. This is the honest upper-bound audit; the earlier "CLEAN" was
+fixture-scoped, not a guarantee.
+
+- **`life_science` full-coverage: 15 overflow + 11 real collision** after the pipeline (down
+  from 18/11 raw — scalar-trim cleared 3). The residual concentrates on the two ARRAY-heavy
+  slides, exactly the [[slide-overlap-audit-gap]] array class the scalar-only map skips:
+  - **Slide 5 (`comparison`) — 6 overflow + 4 collision.** `comparison.rows[].a` / `.b`
+    (TextBox 17/31/33/34/36/37) — 3 rows × 2 columns of up-to-120-char cells in short boxes
+    (24–47pt), text 96pt. **Array-of-object subfield, unmapped → untrimmed.** Same root cause
+    and fix pattern as the math `history.entries[].description` gap just closed (commit
+    `93e8f2f`): needs per-element caps via `derive_array_caps.py`.
+  - **Slide 7 (`investigation`) — 6 overflow + 7 collision.** `investigation.steps[].step_body`
+    (TextBox 20/23/26/29/32) — 5 method steps × up-to-180-char bodies; **array, unmapped.**
+    Plus `investigation.aim` (TextBox 33) — a **SCALAR missing from the map entirely**.
+  - **Slide 4 (`key_points`) — 1 overflow.** `key_points.points[]` (TextBox 29) — array of 3
+    × 110-char points; **array, unmapped.**
+  - **Slide 8 (`results_analysis`) — 1 overflow.** `results_analysis.intro` (TextBox 9) — a
+    **MAPPED scalar that still overflows after trim**: its char-model cap is 105 but 120→105
+    chars of real prose still renders 28.5pt over the box. The width-blind `box_capacity`
+    estimate is optimistic for this narrow box (same width-blindness that made the math array
+    caps need auditor-bisection, not the char model). The cap should be tightened / re-derived
+    against the auditor.
+  - **Slide 11 (`thank_you`) — 1 overflow.** `thank_you.blurb` (TextBox 20) — a **SCALAR
+    missing from the map** (as is `quiz.blurb`). At 220 chars it overflows; unmapped so
+    untrimmed.
+- **Scalars MISSING from the life_science map:** `investigation.aim`, `quiz.blurb`,
+  `thank_you.blurb`. These are one-line additions to `build_capacity_maps.py`'s output (the
+  AST extractor missed them — worth checking why; likely a helper-call fill idiom).
+- **Array subfields with NO caps (the bulk of the gap):** `comparison.rows[].a/.b`,
+  `investigation.steps[].step_body`, `key_points.points[]`, `objectives.outcomes[]`,
+  `results_analysis.analysis_prompts[]`, `summary_checklist.definitions/quick_review/checklist[]`.
+  These are the life_science analog of the math timeline array field — the SAME structural
+  seam, now confirmed present across a second subject family. `derive_array_caps.py` is the
+  ready tool (add life_science descriptors + bisect against the auditor).
+
+- **`math` committed deck: 2 overflow, 0 real collision** — unchanged, both the documented
+  `concept_compare.a_body/.b_body` (slide 3, ~4.7pt excess, stale-compose artifact; fresh fill
+  + map-trim clears them, see 2026-08-07 note).
+- **`math_with_unit_intro` committed deck: 6 overflow, 2 real collision.** Breakdown, all
+  accounted for: (a) 2 = same `concept_compare` scalars (slide 6, mirror of math slide 3);
+  (b) 3 = **decorative slide-1 COVER grid** (TextBox 10 "MATHEMATICS", 13, 40 — the ~55-box
+  team-rebuild grid, excluded from generation, false positives); (c) **1 NEW, minor: slide 3
+  (`introduction`) TextBox 11 = the decorative numeral "100" in a 0.6in box, 2.7pt excess** —
+  chrome, not content fill, same class as the cover grid. The 707 "collisions" are the
+  intended equation-grid adjacency the real/noise filter already excludes. **No new
+  content-fill defect in the math variants** beyond the documented set.
+
+**Revised bottom line (2026-08-08):** the life_science "layout-clean" claim holds ONLY for
+short content; under full-length content it has the **same array-field overflow gap** the math
+timeline had, plus 3 unmapped scalars and 1 mapped-but-optimistic scalar cap. This is not a
+template-geometry (team-owned) defect — it is the pipeline capacity-map gap, fixable at $0 with
+the existing `derive_array_caps.py` + `build_capacity_maps.py` tooling (per-element array caps +
+the 3 missing scalars + re-derive `results_analysis.intro`). Logged here as the next in-scope
+capacity-map work item; no code fix applied in this pass (audit-only). Math variants carry no
+new content-fill defect (only decorative-chrome false positives already owned by the team).
 
 ---
 
