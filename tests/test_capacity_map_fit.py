@@ -287,3 +287,130 @@ def test_array_trim_invokes_rewrite_per_overlong_element():
     vf.validate_and_fix(_history_content(_LONG_DESCS), str(MATH_TMPL),
                         MATH_MAP, client=Recorder())
     assert len(calls) >= over, (len(calls), over)
+
+
+# ==========================================================================
+# LIFE SCIENCE full-coverage capacity-map gap.
+#
+# The prior "life_science layout-clean" verdict was short-content-scoped. A
+# FULL-length deck (every field packed toward its schema max) overflows across
+# multiple slide types via THREE mechanisms the scalar-only map missed:
+#   * array-of-OBJECT subfields: comparison.rows[].a / .b (slide 5),
+#     investigation.steps[].step_body (slide 7)
+#   * array-of-STRING elements:  key_points.points[] (slide 4)
+#   * scalar boxes whose width-blind box_capacity estimate is optimistic
+#     (results_analysis.intro, connect_recall.subheading, concept.detail_heading,
+#      comparison.intro) + 3 scalars the AST extractor never mapped at all
+#     (investigation.aim, quiz.blurb, thank_you.blurb).
+#
+# The map now carries auditor-bisected element_caps (arrays) and char_cap
+# clamps (scalars), derived by derive_array_caps.py --subject life_science.
+# This fixture drives a full dense deck through validate_and_fix and proves the
+# composed deck has ZERO overflow -- the whole gap closed, not just one field.
+# ==========================================================================
+LS_TMPL = SUBJ / "life_science" / "template.pptx"
+LS_MAP = json.loads((SUBJ / "life_science" / "field_capacity_map.json").read_text())
+
+# The SAME diverse register set the derivation bisects against (no single prose
+# register is provably the tallest wrap). Caps derived as safe-for-all-registers
+# are proven here against each register: the dense deck must clear for every one.
+from derive_array_caps import _LS_REGISTERS as _LS_REGS  # noqa: E402
+
+
+def _ls_prose(reg, n):
+    s = reg
+    while len(s) < n:
+        s += " " + reg
+    return s[:n].rstrip()
+
+
+def _ls_dense_content(reg=_LS_REGS[0]):
+    """Full 11-slide life_science deck with every field packed to schema max,
+    using prose from register `reg`."""
+    def p(n):
+        return _ls_prose(reg, n)
+    return {"slides": [
+        {"slide_type": "objectives", "fields": {
+            "goal_statement": p(240), "outcomes": [p(40)] * 4}},
+        {"slide_type": "connect_recall", "fields": {
+            "subheading": p(40), "recall_body": p(420)}},
+        {"slide_type": "concept", "fields": {
+            "topic_word": p(18), "definition": p(260),
+            "detail_heading": p(60), "detail_body": p(280)}},
+        {"slide_type": "key_points", "fields": {
+            "heading": p(40), "points": [p(110), p(110), p(110)]}},
+        {"slide_type": "comparison", "fields": {
+            "header_line1": p(26), "header_line2": p(26), "intro": p(150),
+            "col_a_label": p(26), "col_b_label": p(26), "caption": p(60),
+            "rows": [{"feature": p(22), "a": p(120), "b": p(120)} for _ in range(3)]}},
+        {"slide_type": "worked_example", "fields": {
+            "example_body": p(420), "misconception": p(300)}},
+        {"slide_type": "investigation", "fields": {
+            "title": p(45), "aim": p(170), "materials": p(90),
+            "steps": [{"step_title": p(30), "step_body": p(180)} for _ in range(5)]}},
+        {"slide_type": "results_analysis", "fields": {
+            "intro": p(120), "columns": [p(12)] * 3,
+            "analysis_prompts": [p(40)] * 4}},
+        {"slide_type": "summary_checklist", "fields": {
+            "definitions": [p(40)] * 3, "quick_review": [p(40)] * 4,
+            "checklist": [p(40)] * 3}},
+        {"slide_type": "quiz", "fields": {"blurb": p(140)}},
+        {"slide_type": "thank_you", "fields": {"blurb": p(220)}},
+    ]}
+
+
+def test_ls_map_has_array_and_scalar_caps():
+    # array element_caps present for the 4 overflowing array fields
+    for key, n in [("comparison.rows[].a", 3), ("comparison.rows[].b", 3),
+                   ("investigation.steps[].step_body", 5),
+                   ("key_points.points[]", 3)]:
+        e = LS_MAP.get(key)
+        assert e, f"{key} missing from life_science map"
+        assert len(e["element_boxes"]) == n, (key, e["element_boxes"])
+        assert len(e["element_caps"]) == n, (key, e["element_caps"])
+    # scalar char_cap clamps present (incl. the 3 the AST never mapped)
+    for key in ("results_analysis.intro", "investigation.aim", "quiz.blurb",
+                "thank_you.blurb", "connect_recall.subheading",
+                "concept.detail_heading", "comparison.intro"):
+        e = LS_MAP.get(key)
+        assert e and isinstance(e.get("char_cap"), int), (key, e)
+
+
+def test_ls_full_deck_overflows_before_trim(tmp_path):
+    # Tripwire: the untrimmed dense deck genuinely overflows, so "0 after trim"
+    # below is a real fix, not a vacuous pass. (Register 0 is the tallest-wrap.)
+    out = tmp_path / "ls_raw.pptx"
+    app.load_fill_module("life_science").fill_deck_from_content(
+        _ls_dense_content(), str(LS_TMPL), str(out))
+    overflows, _real, _noise = _real_findings(str(out))
+    assert overflows, "dense fixture does not overflow before trim"
+
+
+@pytest.mark.parametrize("reg_idx", range(len(_LS_REGS)))
+def test_ls_full_deck_clears_via_map(tmp_path, reg_idx):
+    # The caps are derived as safe-for-ALL-registers; prove the composed full
+    # deck has ZERO overflow for EACH register in the diverse set, not just one.
+    content = _ls_dense_content(_LS_REGS[reg_idx])
+    fixed = vf.validate_and_fix(content, str(LS_TMPL), LS_MAP,
+                                client=_TruncStub())
+
+    out = tmp_path / f"ls_trimmed_{reg_idx}.pptx"
+    app.load_fill_module("life_science").fill_deck_from_content(
+        fixed, str(LS_TMPL), str(out))
+    overflows, _real, _noise = _real_findings(str(out))
+    assert overflows == [], (
+        f"register {reg_idx}: life_science boxes still overflow after map trim: "
+        + str([(f["slide"], f.get("box"), f.get("excess_pt")) for f in overflows]))
+    assert "_flagged_for_manual_review" not in fixed, fixed.get("_flagged_for_manual_review")
+
+
+def test_ls_string_array_is_trimmed_in_place():
+    # key_points.points[] is an array of STRINGS (not objects) -- guards the
+    # partition("[]") path that trims value[idx] directly.
+    caps = LS_MAP["key_points.points[]"]["element_caps"]
+    content = _ls_dense_content()
+    fixed = vf.validate_and_fix(content, str(LS_TMPL), LS_MAP, client=_TruncStub())
+    pts = next(b["fields"]["points"] for b in fixed["slides"]
+               if b["slide_type"] == "key_points")
+    for i, cap in enumerate(caps):
+        assert isinstance(pts[i], str) and len(pts[i]) <= cap, (i, pts[i], cap)

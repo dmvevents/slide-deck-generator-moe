@@ -39,7 +39,7 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 | **integrated_science** | ⚠ 1 | 1 crowded closing box · ~~1 off-slide button~~ ✅ fixed (commit 6952171) |
 | **physics** | ✅ clean | ~~1 off-slide button~~ ✅ fixed (commit 6952171) — now linter-clean AND audit-clean |
 | **math / math_with_unit_intro** | ✅ content-fill layout-clean ($0) · ⛔ slide-1 grid parked (team) | concept_compare overflow was a STALE-compose artifact — fresh fill clears it; capacity map trims as 2nd defense. Decorative slide-1 grid still team-rebuild (see audit note) |
-| **life_science / …_unit_intro** | ⚠ short-content clean · ⛔ array-field overflow at full length ($0) | CLEAN on a short osmosis fixture, but a full-coverage max-length stress shows the array-field capacity gap (comparison.rows[], investigation.steps[], key_points.points[]) + 3 unmapped scalars + 1 optimistic scalar cap. Pipeline capacity-map work, not template geometry (see 2026-08-08 audit note) |
+| **life_science / …_unit_intro** | ✅ full-length clean ($0) | Full-coverage max-length stress: 18–19 overflow → **0** after `validate_and_fix`, across 3 prose registers (2026-08-08). Capacity-map gap CLOSED — array `element_caps` (comparison.rows[], investigation.steps[], key_points.points[]) + `char_cap` clamps for 7 scalars (incl. the 3 the AST missed). See RESOLVED note below. |
 
 > **Flaw B (off-canvas boxes) — DONE.** All 5 documented off-slide boxes were
 > moved back on-canvas (commit `6952171`): spanish slide-2 SECTION 1.2,
@@ -295,6 +295,34 @@ the existing `derive_array_caps.py` + `build_capacity_maps.py` tooling (per-elem
 the 3 missing scalars + re-derive `results_analysis.intro`). Logged here as the next in-scope
 capacity-map work item; no code fix applied in this pass (audit-only). Math variants carry no
 new content-fill defect (only decorative-chrome false positives already owned by the team).
+
+### RESOLVED — life_science pipeline capacity-map gap CLOSED ($0, 2026-08-08)
+
+The gap above is now fixed at $0 (no API spend, local commit only). Evidence: a full-length dense
+deck (every field packed toward its schema max) goes from **18–19 overflow → 0 overflow, 0 real
+collision, 0 manual-review flags** after `validate_and_fix`, proven across **three diverse prose
+registers** (medium real words, long domain words, and math's `_WORST_PROSE`). What changed:
+
+- **`validate_and_fix.py`** — the array-trim matcher now uses `partition("[]")` instead of
+  `partition("[].")`, so it handles BOTH array-of-object (`comparison.rows[].a`, trims `elem[sub]`)
+  AND array-of-string (`key_points.points[]`, trims `value[idx]` in place). Scalar entries may
+  now carry an auditor-bisected `char_cap`; the fitter clamps to `min(box_capacity_estimate,
+  char_cap)` — the fix for boxed-in cells where the width-blind char estimate is optimistic.
+- **`derive_array_caps.py --subject life_science`** — builds a full 11-slide dense deck and
+  bisects each target box against the REAL geometry auditor, taking the MAX rendered height over a
+  DIVERSE register set (no single prose register is provably the tallest wrap — the math "long
+  words wrap shorter" lesson, deepened: life_science found a medium-word register a full line
+  taller than `_WORST_PROSE`). Derived: per-element array `element_caps` for the 4 array fields
+  + `char_cap` clamps for 7 scalars — the 4 optimistic mapped scalars (`results_analysis.intro`,
+  `connect_recall.subheading`, `concept.detail_heading`, `comparison.intro`) AND the 3 the AST
+  never mapped (`investigation.aim`, `quiz.blurb`, `thank_you.blurb`; missed because `aim` uses an
+  f-string prefix and the two blurbs bind the slide inline as `slides[off+N]`).
+- **`tests/test_capacity_map_fit.py`** — +6 life_science tests: map-shape assertions, a tripwire
+  proving the untrimmed deck overflows, a string-array in-place-trim guard, and the full-deck
+  clears-to-0-overflow proof PARAMETRIZED over all three registers. Math array/scalar maps are
+  byte-identical (no regression); full suite 53 passed.
+
+Push/PR + deck regeneration (live API spend) remain PARKED for Anton.
 
 ---
 

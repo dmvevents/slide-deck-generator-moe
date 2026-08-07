@@ -98,33 +98,44 @@ def validate_and_fix(content: dict, template_path: str, field_capacity_map: dict
     for block in content["slides"]:
         slide_type = block["slide_type"]
 
-        # -- array-of-object text subfields (e.g. history.entries[].description).
-        # Each element position maps to its own box with its own real capacity;
-        # the scalar loop below skips non-str values by design, so these are
-        # handled here. Map key format: "slide_type.array_field[].subfield" with
-        # {"element_boxes": [...], "element_caps": [int, ...]}.
+        # -- array text fields. Each element position maps to its own box with
+        # its own real capacity; the scalar loop below skips non-str values by
+        # design, so these are handled here. Two map-key shapes are supported:
+        #   "slide_type.array_field[].subfield"  -> array-of-OBJECT (each element
+        #       is a dict; the given subfield string is trimmed, e.g.
+        #       comparison.rows[].a, history.entries[].description)
+        #   "slide_type.array_field[]"           -> array-of-STRING (each element
+        #       is itself the string, e.g. key_points.points[])
+        # Both carry {"element_boxes": [...], "element_caps": [int, ...]}.
         for field_name, value in list(block["fields"].items()):
             if not isinstance(value, list):
                 continue
             for arr_key, arr_entry in field_capacity_map.items():
-                prefix, sep, sub = arr_key.partition("[].")
+                prefix, sep, sub = arr_key.partition("[]")
                 if not sep or prefix != f"{slide_type}.{field_name}":
                     continue
+                sub = sub.lstrip(".")  # ".subfield" -> "subfield"; "" for str arrays
                 caps = arr_entry.get("element_caps") or []
                 for idx, elem in enumerate(value):
                     if idx >= len(caps):
                         break  # more elements than boxes -> extras aren't rendered
-                    if not isinstance(elem, dict) or sub not in elem:
-                        continue
-                    sub_val = elem[sub]
+                    if sub:  # array-of-object: trim elem[sub]
+                        if not isinstance(elem, dict) or sub not in elem:
+                            continue
+                        sub_val = elem[sub]
+                    else:    # array-of-string: the element IS the string
+                        sub_val = elem
                     if not isinstance(sub_val, str) or len(sub_val) <= caps[idx]:
                         continue
                     trimmed, still_over = _trim(sub_val, caps[idx])
-                    elem[sub] = trimmed
+                    if sub:
+                        elem[sub] = trimmed
+                    else:
+                        value[idx] = trimmed
                     if still_over:
                         flagged_for_review.append({
                             "slide_type": slide_type,
-                            "field": f"{field_name}[{idx}].{sub}",
+                            "field": f"{field_name}[{idx}]" + (f".{sub}" if sub else ""),
                             "original_length": len(sub_val), "limit": caps[idx],
                             "best_attempt_length": len(trimmed),
                         })
@@ -151,6 +162,14 @@ def validate_and_fix(content: dict, template_path: str, field_capacity_map: dict
                 continue
 
             limit = cap["max_chars_at_current_font"]
+
+            # box_capacity's char estimate is WIDTH-BLIND: for boxed-in cells it
+            # can be optimistic (says N fits, real font-wrap overflows). When the
+            # map carries an auditor-bisected `char_cap` for this field, clamp to
+            # it -- proven-safe against the real geometry auditor, never looser.
+            hard_cap = map_entry.get("char_cap")
+            if isinstance(hard_cap, int):
+                limit = min(limit, hard_cap)
 
             if len(value) <= limit:
                 continue  # fits comfortably, nothing to do
