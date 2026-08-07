@@ -1,0 +1,37 @@
+# run.md — subjects/math/
+
+All commands run from the **repo root** with the project venv (`.venv/bin/python`, py3.11).
+
+## 1. Lint the template (OFF_CANVAS / SCAFFOLD_TEXT — $0, no model)
+
+```bash
+.venv/bin/python lint_template.py subjects/math/template.pptx
+```
+Verified result: 51 OFF_CANVAS — decorative number-grid + off-canvas 'Table of content'/'Page' boxes.
+
+## 2. Compose + audit the bundled example (offline, no model)
+
+```bash
+# No example_content.json — cannot compose offline. Provide one first.
+```
+Expected: n/a (parked).
+
+## 3. Regression via pytest (offline)
+
+```bash
+# skipped by tests/ — no example_content.json for this subject
+```
+
+## 4. Live model smoke (one small generation, costs $)
+
+```bash
+# PARKED: do not run — template needs rebuild (see docs/MATH_NOTES.md)
+```
+Prints a `VERDICT: PASS/FAIL` line. Use to confirm creds/model access before a batch.
+
+## 5. Production batch for this subject
+
+```bash
+.venv/bin/python run_batch.py --input ./lessons/math --subject math --unit 1 --output ./decks/math
+```
+See `../../AGENT_RUNBOOK.md` §4 for S3 and manifest variants.
