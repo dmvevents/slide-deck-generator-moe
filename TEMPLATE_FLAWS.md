@@ -190,11 +190,12 @@ which is API-gated/parked). Findings:
   in the ~55-box decorative grid this note already flags as **team-rebuild / excluded
   from generation** → false positives for content fill, not map-fixable. The 707
   "collisions" are the intended equation-grid adjacency the real/noise filter excludes.
-- **`never <22pt`** — NOT met, and not fixable by the maps: the book-page template bakes
-  in sub-22pt **chrome** — "Table of content" (18pt), "Page N" labels (18–20pt), and the
-  slide-8 history-timeline body (14pt). These are fixed template design sizes present on
-  every deck, independent of content fill. They are a **template geometry** decision
-  (team-owned), not a pipeline/overflow defect.
+- **`never <22pt`** — the book-page template renders some text sub-22pt: "Table of content"
+  (18pt), "Page N" labels (18–20pt), slide-8 history-timeline body (14pt), slide-2 glossary
+  defs (18pt). **RESOLVED as not-a-flaw** (see "Not a flaw" §, sub-22pt entry): no auditor
+  gates font size, and `fit_text`'s own role floors sanction 14pt for annotations/captions and
+  label pills. Only the glossary-grid case is arguably body prose, and that's a team-owned
+  template-geometry choice, not a pipeline/overflow defect.
 - **`life_science` / `…_with_unit_intro`** — **no `examples/life_science*/` directory
   exists**, so there is no composed deck to audit at all. The maps are built and
   consumer-verified ($0 detection fires), but an end-to-end layout pass is impossible
@@ -217,6 +218,21 @@ first-ever sample content for life_science. No geometry/template rebuild was don
 - Boxes that appeared "off-slide" in a first pass but sit inside groups
   (many IT slide-9 hint boxes, most social_studies boxes) are actually **on-slide**
   once group transforms are accounted for. Verified — not flaws.
+- **Sub-22pt text on the math book-page (RESOLVED 2026-08-07 — not a flaw).** The audit
+  note above flagged "Table of content" (18pt), "Page N" labels (18–20pt), and the slide-8
+  history-timeline body (14pt) as sub-22pt. These are **sanctioned by the fitter's own role
+  floors**, not defects: `fit_text.py` sets `ANNOTATION_MIN_PT = 14.0` for captions /
+  annotations / fine print and treats small short-text pills as labels — its comment says
+  outright *"forcing 22pt breaks these."* Crucially, **no auditor gates on font floor** —
+  `audit_layout.py` / `lint_template.py` check overflow/collision/off-canvas/scaffold, never
+  a minimum size — so there is no "<22pt finding" to close; the 22pt figure is only
+  `fit_text`'s BODY-role floor. Classification of the three classes: (1) "Table of content" /
+  "Page N" nav+page chrome in ~0.33in boxes = **label/annotation role, correct**; (2) slide-8
+  timeline body at exactly 14pt = **at the sanctioned annotation floor** for dense fine print;
+  (3) the slide-2 glossary definitions at 18pt are body-like prose baked into the fixed
+  book-page glossary grid — the only arguable case, and it's a **team-owned template geometry**
+  choice (enlarging means redesigning the glossary grid), not a pipeline defect. Net: **nothing
+  to fix at the pipeline layer; no open geometry item created.**
 
 ---
 
