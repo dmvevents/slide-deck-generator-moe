@@ -178,3 +178,112 @@ def test_stub_rewrite_contract_is_exercised():
     vf.validate_and_fix(content, str(MATH_TMPL), MATH_MAP, client=Recorder())
     assert calls, "rewrite path never invoked for over-limit content"
     assert all("under" in p and "characters" in p for p in calls)
+
+
+# --------------------------------------------------------------------------
+# 4. ARRAY-of-object subfields: math history.entries[].description overflows
+#    its ~38-char-estimate boxes when descriptions run long. The scalar map
+#    skips arrays by design; the per-element array caps
+#    (history.entries[].description -> element_caps) trim each element to its
+#    OWN box capacity, and the composed timeline no longer overflows.
+#
+#    Ground truth for the six desc boxes was bisected against the REAL geometry
+#    auditor with worst-case long-word prose and all siblings at the schema max
+#    (derive_array_caps.py): worst=[63,63,63,115,140,115]; caps subtract a
+#    2-char safety margin -> [61,61,61,113,138,113]. This fixture feeds all six
+#    descriptions well over their box (120-char schema-max prose) and proves
+#    0 overflow after the trim.
+# --------------------------------------------------------------------------
+_ARR_KEY = "history.entries[].description"
+
+# Real, over-long timeline descriptions (each ~110-135 chars) — the kind of
+# copy a model emits when asked for "up to 120 chars" and overshoots.
+_LONG_DESCS = [
+    "Babylonian astronomers recorded planetary positions using a base-sixty "
+    "number system with remarkable long-term observational accuracy overall.",
+    "Pythagoras and his followers studied the numerical ratios underlying "
+    "musical harmony and the geometric relationships found throughout nature.",
+    "Archimedes approximated pi, computed areas under curves, and anticipated "
+    "the integral calculus through his ingenious geometric method of exhaustion.",
+    "Brahmagupta formalized zero as a genuine number and stated the arithmetic "
+    "rules for operating with negative quantities in seventh-century India.",
+    "Fibonacci introduced Hindu-Arabic numerals to medieval Europe and thereby "
+    "transformed commercial calculation, bookkeeping, and record-keeping practice.",
+    "Contemporary mathematicians extend abstraction into topology, cryptography, "
+    "and machine learning, embedding deep theory inside everyday technology today.",
+]
+
+
+def _history_content(descs):
+    return {"slides": [{"slide_type": "history", "fields": {
+        "title": "History of Mathematics",
+        "entries": [{"era": str(i), "description": descs[i]}
+                    for i in range(len(descs))]}}]}
+
+
+def test_array_field_present_in_map():
+    entry = MATH_MAP.get(_ARR_KEY)
+    assert entry, f"{_ARR_KEY} missing from the math capacity map"
+    assert entry["slide_index"] == 7
+    assert len(entry["element_boxes"]) == 6
+    assert len(entry["element_caps"]) == 6
+    # top row is boxed-in below by the bottom row (small caps ~55); bottom row
+    # has free growth room to the slide edge (large caps >=100). Exact values
+    # are bisected against the auditor by derive_array_caps.py.
+    top, bottom = entry["element_caps"][:3], entry["element_caps"][3:]
+    assert all(c <= 65 for c in top), top
+    assert all(c >= 100 for c in bottom), bottom
+
+
+def test_history_timeline_overflows_before_trim(tmp_path):
+    # Tripwire: the untrimmed long descriptions genuinely overflow the timeline,
+    # so the "0 after trim" result below is a real fix, not a vacuous pass.
+    out = tmp_path / "history_raw.pptx"
+    app.load_fill_module("math").fill_deck_from_content(
+        _history_content(_LONG_DESCS), str(MATH_TMPL), str(out))
+    overflows, _real, _noise = _real_findings(str(out))
+    desc_boxes = set(MATH_MAP[_ARR_KEY]["element_boxes"])
+    bad = [f for f in overflows if f["slide"] == 8 and f.get("box") in desc_boxes]
+    assert bad, "fixture does not overflow before trim — not a valid regression"
+
+
+def test_history_timeline_clears_via_array_map_trim(tmp_path):
+    caps = MATH_MAP[_ARR_KEY]["element_caps"]
+    assert any(len(_LONG_DESCS[i]) > caps[i] for i in range(6)), "fixture not over cap"
+
+    content = _history_content(_LONG_DESCS)
+    fixed = vf.validate_and_fix(content, str(MATH_TMPL), MATH_MAP,
+                                client=_TruncStub())
+
+    # every element trimmed to its own box cap
+    out_entries = fixed["slides"][0]["fields"]["entries"]
+    for i in range(6):
+        assert len(out_entries[i]["description"]) <= caps[i], (
+            i, len(out_entries[i]["description"]), caps[i])
+    assert "_flagged_for_manual_review" not in fixed, fixed.get("_flagged_for_manual_review")
+
+    # composed timeline no longer overflows any description box
+    out = tmp_path / "history_trimmed.pptx"
+    app.load_fill_module("math").fill_deck_from_content(
+        fixed, str(MATH_TMPL), str(out))
+    overflows, _real, _noise = _real_findings(str(out))
+    desc_boxes = set(MATH_MAP[_ARR_KEY]["element_boxes"])
+    bad = [f for f in overflows if f["slide"] == 8 and f.get("box") in desc_boxes]
+    assert bad == [], f"timeline desc boxes still overflow after array trim: {bad}"
+
+
+def test_array_trim_invokes_rewrite_per_overlong_element():
+    # Guards against a vacuous pass: the per-element rewrite must actually fire,
+    # once per element that exceeds its cap.
+    calls = []
+
+    class Recorder(_TruncStub):
+        def generate_one(self, system, prompt):
+            calls.append(prompt)
+            return super().generate_one(system, prompt)
+
+    caps = MATH_MAP[_ARR_KEY]["element_caps"]
+    over = sum(1 for i in range(6) if len(_LONG_DESCS[i]) > caps[i])
+    vf.validate_and_fix(_history_content(_LONG_DESCS), str(MATH_TMPL),
+                        MATH_MAP, client=Recorder())
+    assert len(calls) >= over, (len(calls), over)

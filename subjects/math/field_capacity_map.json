@@ -75,5 +75,24 @@
     "slide_index": 7,
     "box_name": "TextBox 3"
   },
-  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+  "_comment": "Scalar 'slide_type.field' entries auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same method as ela). Array-of-object subfields use the 'slide_type.array_field[].subfield' form with element_boxes/element_caps, derived by derive_array_caps.py (per-element caps bisected against the real geometry auditor with worst-case prose + siblings at schema max, minus a safety margin). Regenerate if the template or fill.py changes.",
+  "history.entries[].description": {
+    "slide_index": 7,
+    "element_boxes": [
+      "TextBox 11",
+      "TextBox 16",
+      "TextBox 21",
+      "TextBox 26",
+      "TextBox 31",
+      "TextBox 36"
+    ],
+    "element_caps": [
+      55,
+      55,
+      55,
+      114,
+      138,
+      114
+    ]
+  }
 }

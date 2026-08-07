@@ -85,12 +85,54 @@ def validate_and_fix(content: dict, template_path: str, field_capacity_map: dict
 
     flagged_for_review = []
 
+    def _trim(text, limit):
+        """Shorten `text` to <= limit chars via up to max_retries targeted
+        rewrites; fall back to the best attempt. Returns (result, still_over)."""
+        current = text
+        for _ in range(max_retries):
+            current = rewrite_to_fit(_get_client(), current, limit)
+            if len(current) <= limit:
+                return current, False
+        return current, len(current) > limit
+
     for block in content["slides"]:
         slide_type = block["slide_type"]
+
+        # -- array-of-object text subfields (e.g. history.entries[].description).
+        # Each element position maps to its own box with its own real capacity;
+        # the scalar loop below skips non-str values by design, so these are
+        # handled here. Map key format: "slide_type.array_field[].subfield" with
+        # {"element_boxes": [...], "element_caps": [int, ...]}.
+        for field_name, value in list(block["fields"].items()):
+            if not isinstance(value, list):
+                continue
+            for arr_key, arr_entry in field_capacity_map.items():
+                prefix, sep, sub = arr_key.partition("[].")
+                if not sep or prefix != f"{slide_type}.{field_name}":
+                    continue
+                caps = arr_entry.get("element_caps") or []
+                for idx, elem in enumerate(value):
+                    if idx >= len(caps):
+                        break  # more elements than boxes -> extras aren't rendered
+                    if not isinstance(elem, dict) or sub not in elem:
+                        continue
+                    sub_val = elem[sub]
+                    if not isinstance(sub_val, str) or len(sub_val) <= caps[idx]:
+                        continue
+                    trimmed, still_over = _trim(sub_val, caps[idx])
+                    elem[sub] = trimmed
+                    if still_over:
+                        flagged_for_review.append({
+                            "slide_type": slide_type,
+                            "field": f"{field_name}[{idx}].{sub}",
+                            "original_length": len(sub_val), "limit": caps[idx],
+                            "best_attempt_length": len(trimmed),
+                        })
+
         for field_name, value in list(block["fields"].items()):
             if not isinstance(value, str):
                 continue  # only checking simple string fields here;
-                          # array/object fields need their own per-item logic
+                          # array/object fields handled in the block above
 
             key = f"{slide_type}.{field_name}"
             if key not in field_capacity_map:
