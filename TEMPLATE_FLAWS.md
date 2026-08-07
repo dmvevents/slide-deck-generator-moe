@@ -37,8 +37,8 @@ Canvas size for all templates: **20.0 × 11.25 in** (16:9 widescreen).
 | **spanish** | ⚠ 2 | 1 overlap, 1 short box · ~~1 off-slide label~~ ✅ fixed (commit 6952171) |
 | **integrated_science** | ⚠ 1 | 1 crowded closing box · ~~1 off-slide button~~ ✅ fixed (commit 6952171) |
 | **physics** | ✅ clean | ~~1 off-slide button~~ ✅ fixed (commit 6952171) — now linter-clean AND audit-clean |
-| **math / math_with_unit_intro** | ⛔ parked | full rebuild by team (see note) |
-| **life_science / …_unit_intro** | ❓ untested | no sample content yet — audit after content exists |
+| **math / math_with_unit_intro** | ⛔ parked (geometry) · ✅ maps built | decorative slide-1 grid = team rebuild; content-fill now has capacity maps (see audit note) |
+| **life_science / …_unit_intro** | ❓ untested | maps built, but NO composed example deck exists → still un-auditable (see audit note) |
 
 > **Flaw B (off-canvas boxes) — DONE.** All 5 documented off-slide boxes were
 > moved back on-canvas (commit `6952171`): spanish slide-2 SECTION 1.2,
@@ -166,6 +166,45 @@ auto-healer misread it catastrophically (it tried 721 "fixes"). These should be
 **rebuilt from scratch by the team** using the same box structure as a working
 subject (e.g. integrated_science) rather than patched. Until then they are
 excluded from generation.
+
+### Audit results — math / life_science capacity maps (2026-08-07, $0)
+
+Capacity maps were built for all four subjects (commit `b958b46`) and the geometry
+gate run end-to-end on the committed example decks. **Honest verdict: maps are
+correct and wired, but the committed decks CANNOT yet demonstrate "pass" — they are
+stale** (composed 15:23, *before* the maps existed; maps act only at compose time,
+which is API-gated/parked). Findings:
+
+- **Canvas confirmed 20.00 × 23.38 in** (book-page), not 16:9 — matches the
+  "linter-bug / not a rebuild" finding. The 20×11.25 stated elsewhere in this doc
+  is wrong for math.
+- **`math`** — geometry gate: **2 overflow, 0 real collision**. Both overflows are
+  the *mapped scalars* `concept_compare.a_body` / `.b_body` (4.7pt excess), and both
+  are **already at the 22pt body floor** (21.99pt). The $0 fitter cannot shrink them
+  (floor-bound) — this is exactly the case the **capacity map** exists for: trim the
+  copy *before* fill. Confirms the map targets the right boxes; proving the fix
+  requires a recompose (parked spend).
+- **`math_with_unit_intro`** — 6 overflow, 2 real collision. Breakdown: 2 are the same
+  floor-bound `concept_compare` scalars; **4 are the decorative slide-1 COVER** —
+  `MATHEMATICS` at 202pt, `Form 1` at 67pt, decorative `a²+b²=c²` / `2³=8`. Those live
+  in the ~55-box decorative grid this note already flags as **team-rebuild / excluded
+  from generation** → false positives for content fill, not map-fixable. The 707
+  "collisions" are the intended equation-grid adjacency the real/noise filter excludes.
+- **`never <22pt`** — NOT met, and not fixable by the maps: the book-page template bakes
+  in sub-22pt **chrome** — "Table of content" (18pt), "Page N" labels (18–20pt), and the
+  slide-8 history-timeline body (14pt). These are fixed template design sizes present on
+  every deck, independent of content fill. They are a **template geometry** decision
+  (team-owned), not a pipeline/overflow defect.
+- **`life_science` / `…_with_unit_intro`** — **no `examples/life_science*/` directory
+  exists**, so there is no composed deck to audit at all. The maps are built and
+  consumer-verified ($0 detection fires), but an end-to-end layout pass is impossible
+  until sample content is composed (API-gated). Row stays ❓ untested by evidence.
+
+**Bottom line:** the capacity-map pipeline work for math/life_science is complete and
+QA-verified ($0). A clean end-to-end *layout* pass cannot be claimed from the current
+artifacts — it needs one recompose-through-the-maps (parked API spend) for math, and
+first-ever sample content for life_science. No geometry/template rebuild was done
+(team-owned, premise false).
 
 ---
 
