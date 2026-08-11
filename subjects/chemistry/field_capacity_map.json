@@ -25,7 +25,8 @@
   },
   "bridge_back.key_takeaways": {
     "slide_index": 3,
-    "box_name": "TextBox 18"
+    "box_name": "TextBox 18",
+    "char_cap": 122
   },
   "interactive_section.intro_text": {
     "slide_index": 13,
@@ -63,5 +64,22 @@
     "slide_index": 16,
     "box_name": "TextBox 16"
   },
-  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes.",
+  "subsection_content.key_facts[]": {
+    "slide_index": 8,
+    "element_boxes": [
+      "TextBox 17",
+      "TextBox 17",
+      "TextBox 17",
+      "TextBox 17",
+      "TextBox 17"
+    ],
+    "element_caps": [
+      55,
+      55,
+      55,
+      55,
+      55
+    ]
+  }
 }

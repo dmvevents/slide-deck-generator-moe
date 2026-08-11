@@ -89,7 +89,8 @@
   },
   "living_vs_nonliving.examples_body": {
     "slide_index": 10,
-    "box_name": "TextBox 16"
+    "box_name": "TextBox 16",
+    "char_cap": 163
   },
   "mrs_gren_summary.body": {
     "slide_index": 12,
@@ -115,5 +116,10 @@
     "slide_index": 18,
     "box_name": "TextBox 8"
   },
-  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes.",
+  "life_process_pair.key_facts_body": {
+    "slide_index": 8,
+    "box_name": "TextBox 14",
+    "char_cap": 210
+  }
 }

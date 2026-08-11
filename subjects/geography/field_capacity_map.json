@@ -113,7 +113,8 @@
   },
   "check_understanding.options": {
     "slide_index": 16,
-    "box_name": "TextBox 15"
+    "box_name": "TextBox 15",
+    "char_cap": 95
   },
   "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
 }

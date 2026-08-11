@@ -57,7 +57,8 @@
   },
   "examples.a_body": {
     "slide_index": 5,
-    "box_name": "TextBox 11"
+    "box_name": "TextBox 11",
+    "char_cap": 168
   },
   "examples.b_heading": {
     "slide_index": 5,
@@ -65,7 +66,8 @@
   },
   "examples.b_body": {
     "slide_index": 5,
-    "box_name": "TextBox 16"
+    "box_name": "TextBox 16",
+    "char_cap": 158
   },
   "practice.title": {
     "slide_index": 6,

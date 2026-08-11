@@ -67,5 +67,10 @@
     "slide_index": 18,
     "box_name": "TextBox 8"
   },
-  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes.",
+  "concept_with_sidebar.body": {
+    "slide_index": 10,
+    "box_name": "TextBox 16",
+    "char_cap": 287
+  }
 }
