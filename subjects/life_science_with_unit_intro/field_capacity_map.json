@@ -81,7 +81,94 @@
   },
   "results_analysis.intro": {
     "slide_index": 9,
-    "box_name": "TextBox 9"
+    "box_name": "TextBox 9",
+    "char_cap": 94
   },
-  "_comment": "Auto-derived by build_capacity_maps.py from fill.py's scalar field->box wiring (same field->box method as ela's hand-built map). Scalar string fields only -- arrays/objects are checked per-item elsewhere. Regenerate if the template or fill.py changes."
+  "connect_recall.subheading": {
+    "slide_index": 3,
+    "box_name": "TextBox 26",
+    "char_cap": 29
+  },
+  "concept.detail_heading": {
+    "slide_index": 4,
+    "box_name": "TextBox 19",
+    "char_cap": 41
+  },
+  "comparison.intro": {
+    "slide_index": 6,
+    "box_name": "TextBox 28",
+    "char_cap": 89
+  },
+  "investigation.aim": {
+    "slide_index": 8,
+    "box_name": "TextBox 33",
+    "char_cap": 129
+  },
+  "quiz.blurb": {
+    "slide_index": 11,
+    "box_name": "TextBox 16",
+    "char_cap": 173
+  },
+  "thank_you.blurb": {
+    "slide_index": 12,
+    "box_name": "TextBox 20",
+    "char_cap": 150
+  },
+  "_comment": "Scalar 'slide_type.field' entries auto-derived by build_capacity_maps.py from fill.py's field->box wiring. A scalar entry may carry an auditor-bisected 'char_cap' when box_capacity.py's width-blind char estimate is optimistic for that boxed-in cell (validate_and_fix clamps to min(estimate, char_cap)); char_caps + the 3 scalars the AST missed (investigation.aim, quiz.blurb, thank_you.blurb) were added by derive_array_caps.py --subject life_science and ported here with slide_index adjusted by +2 offset for the unit intro prefix. Array text fields use 'slide_type.array_field[].subfield' (array-of-object) or 'slide_type.array_field[]' (array-of-string) with element_boxes/element_caps, per-element caps bisected against the real geometry auditor with worst-case prose + siblings at schema max, minus a safety margin. Regenerate if the template or fill.py changes.",
+  "comparison.rows[].a": {
+    "slide_index": 6,
+    "element_boxes": [
+      "TextBox 17",
+      "TextBox 33",
+      "TextBox 36"
+    ],
+    "element_caps": [
+      61,
+      31,
+      61
+    ]
+  },
+  "comparison.rows[].b": {
+    "slide_index": 6,
+    "element_boxes": [
+      "TextBox 31",
+      "TextBox 34",
+      "TextBox 37"
+    ],
+    "element_caps": [
+      31,
+      61,
+      95
+    ]
+  },
+  "investigation.steps[].step_body": {
+    "slide_index": 8,
+    "element_boxes": [
+      "TextBox 20",
+      "TextBox 23",
+      "TextBox 26",
+      "TextBox 29",
+      "TextBox 32"
+    ],
+    "element_caps": [
+      106,
+      151,
+      111,
+      70,
+      76
+    ]
+  },
+  "key_points.points[]": {
+    "slide_index": 5,
+    "element_boxes": [
+      "TextBox 29",
+      "TextBox 27",
+      "TextBox 28"
+    ],
+    "element_caps": [
+      98,
+      78,
+      167
+    ]
+  }
 }

@@ -310,6 +310,8 @@ def test_array_trim_invokes_rewrite_per_overlong_element():
 # ==========================================================================
 LS_TMPL = SUBJ / "life_science" / "template.pptx"
 LS_MAP = json.loads((SUBJ / "life_science" / "field_capacity_map.json").read_text())
+LS_WUI_TMPL = SUBJ / "life_science_with_unit_intro" / "template.pptx"
+LS_WUI_MAP = json.loads((SUBJ / "life_science_with_unit_intro" / "field_capacity_map.json").read_text())
 
 # The SAME diverse register set the derivation bisects against (no single prose
 # register is provably the tallest wrap). Caps derived as safe-for-all-registers
@@ -324,12 +326,12 @@ def _ls_prose(reg, n):
     return s[:n].rstrip()
 
 
-def _ls_dense_content(reg=_LS_REGS[0]):
+def _ls_dense_content(reg=_LS_REGS[0], unit_intro=False):
     """Full 11-slide life_science deck with every field packed to schema max,
-    using prose from register `reg`."""
+    using prose from register `reg`. If unit_intro=True, prepends unit cover + intro."""
     def p(n):
         return _ls_prose(reg, n)
-    return {"slides": [
+    slides = [
         {"slide_type": "objectives", "fields": {
             "goal_statement": p(240), "outcomes": [p(40)] * 4}},
         {"slide_type": "connect_recall", "fields": {
@@ -356,7 +358,15 @@ def _ls_dense_content(reg=_LS_REGS[0]):
             "checklist": [p(40)] * 3}},
         {"slide_type": "quiz", "fields": {"blurb": p(140)}},
         {"slide_type": "thank_you", "fields": {"blurb": p(220)}},
-    ]}
+    ]
+    if unit_intro:
+        slides = [
+            {"slide_type": "unit_cover", "fields": {
+                "unit_title": p(60), "unit_blurb": p(200)}},
+            {"slide_type": "lesson_intro", "fields": {
+                "topic": p(60), "intro": p(300)}},
+        ] + slides
+    return {"slides": slides}
 
 
 def test_ls_map_has_array_and_scalar_caps():
@@ -386,20 +396,29 @@ def test_ls_full_deck_overflows_before_trim(tmp_path):
     assert overflows, "dense fixture does not overflow before trim"
 
 
-@pytest.mark.parametrize("reg_idx", range(len(_LS_REGS)))
-def test_ls_full_deck_clears_via_map(tmp_path, reg_idx):
+@pytest.mark.parametrize("subject,reg_idx", [
+    ("life_science", i) for i in range(len(_LS_REGS))
+] + [
+    ("life_science_with_unit_intro", i) for i in range(len(_LS_REGS))
+])
+def test_ls_full_deck_clears_via_map(tmp_path, subject, reg_idx):
     # The caps are derived as safe-for-ALL-registers; prove the composed full
     # deck has ZERO overflow for EACH register in the diverse set, not just one.
-    content = _ls_dense_content(_LS_REGS[reg_idx])
-    fixed = vf.validate_and_fix(content, str(LS_TMPL), LS_MAP,
+    # Tests both life_science and life_science_with_unit_intro.
+    is_wui = subject == "life_science_with_unit_intro"
+    tmpl = LS_WUI_TMPL if is_wui else LS_TMPL
+    cap_map = LS_WUI_MAP if is_wui else LS_MAP
+
+    content = _ls_dense_content(_LS_REGS[reg_idx], unit_intro=is_wui)
+    fixed = vf.validate_and_fix(content, str(tmpl), cap_map,
                                 client=_TruncStub())
 
-    out = tmp_path / f"ls_trimmed_{reg_idx}.pptx"
-    app.load_fill_module("life_science").fill_deck_from_content(
-        fixed, str(LS_TMPL), str(out))
+    out = tmp_path / f"{subject}_trimmed_{reg_idx}.pptx"
+    app.load_fill_module(subject).fill_deck_from_content(
+        fixed, str(tmpl), str(out))
     overflows, _real, _noise = _real_findings(str(out))
     assert overflows == [], (
-        f"register {reg_idx}: life_science boxes still overflow after map trim: "
+        f"{subject} register {reg_idx}: boxes still overflow after map trim: "
         + str([(f["slide"], f.get("box"), f.get("excess_pt")) for f in overflows]))
     assert "_flagged_for_manual_review" not in fixed, fixed.get("_flagged_for_manual_review")
 
